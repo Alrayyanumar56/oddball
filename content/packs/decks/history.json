@@ -487,16 +487,6 @@
       "familySafe": true
     },
     {
-      "id": "history-the-wright-brothers",
-      "text": "The Wright brothers",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "history-the-first-space-selfie",
       "text": "The first space selfie",
       "tier": "normal",
