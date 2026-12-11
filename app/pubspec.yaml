@@ -1,0 +1,33 @@
+name: party_games
+description: "Turn any gathering into a game night on one phone."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # State management and navigation (same as the course reference app)
+  get: ^4.6.6
+  # REST calls to the Party Games API (taught in Lecture 4)
+  http: ^1.2.2
+  # Local persistence: groups, settings, history, shuffle bags, event outbox
+  shared_preferences: ^2.3.2
+  # Cached content and audio files
+  path_provider: ^2.1.4
+  # Reverse Audio Battle: microphone recording and playback
+  record: ^6.0.0
+  audioplayers: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/content/
+    - assets/content/decks/
