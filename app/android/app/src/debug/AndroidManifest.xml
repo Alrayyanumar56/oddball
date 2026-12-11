@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Debug builds only: allow plain HTTP to the local API (http://10.0.2.2:5080).
+         Release builds talk to the HTTPS API on Render. -->
+    <application android:usesCleartextTraffic="true" />
+</manifest>
