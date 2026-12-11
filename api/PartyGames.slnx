@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PartyGames.Api/PartyGames.Api.csproj" />
+  </Folder>
+</Solution>

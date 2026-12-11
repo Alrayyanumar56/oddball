@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PartyGames.Api</RootNamespace>
+  </PropertyGroup>
+
+  <!--
+    OfflineBuild=true builds the API with no NuGet packages: EF Core and the API
+    reference UI are left out and only the in-memory store is available.
+    Used where NuGet is unreachable:  dotnet build -p:OfflineBuild=true
+  -->
+  <PropertyGroup Condition="'$(OfflineBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);OFFLINE_BUILD</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(OfflineBuild)' != 'true'">
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.*" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.*" />
+    <PackageReference Include="Scalar.AspNetCore" Version="2.*" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(OfflineBuild)' == 'true'">
+    <Compile Remove="Data/Ef/**" />
+  </ItemGroup>
+
+</Project>
