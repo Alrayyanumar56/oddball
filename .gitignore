@@ -1,0 +1,35 @@
+# Build output
+bin/
+obj/
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+# IDE
+.idea/
+.vs/
+.vscode/
+*.iml
+*.user
+*.suo
+
+# Local data and secrets
+*.db
+*.db-shm
+*.db-wal
+.env
+appsettings.Development.local.json
+android/key.properties
+*.jks
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Overnight build runner state
+.runner/
