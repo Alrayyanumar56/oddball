@@ -1,0 +1,1071 @@
+{
+  "key": "everyday-items",
+  "name": "Everyday Items",
+  "label": "Guess the Item",
+  "game": "guess-it",
+  "version": 1,
+  "items": [
+    {
+      "id": "everyday-items-toothbrush",
+      "text": "Toothbrush",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-umbrella",
+      "text": "Umbrella",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-doorknob",
+      "text": "Doorknob",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-remote-control",
+      "text": "Remote control",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-phone-charger",
+      "text": "Phone charger",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-pillow",
+      "text": "Pillow",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-blanket",
+      "text": "Blanket",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-mirror",
+      "text": "Mirror",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-scissors",
+      "text": "Scissors",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-stapler",
+      "text": "Stapler",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-pencil",
+      "text": "Pencil",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-eraser",
+      "text": "Eraser",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-backpack",
+      "text": "Backpack",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-wallet",
+      "text": "Wallet",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-keys",
+      "text": "Keys",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-sunglasses",
+      "text": "Sunglasses",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-wristwatch",
+      "text": "Wristwatch",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-ceiling-fan",
+      "text": "Ceiling fan",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-light-bulb",
+      "text": "Light bulb",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-kettle",
+      "text": "Kettle",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-microwave",
+      "text": "Microwave",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-fridge",
+      "text": "Fridge",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-washing-machine",
+      "text": "Washing machine",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-iron",
+      "text": "Iron",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-hair-dryer",
+      "text": "Hair dryer",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-comb",
+      "text": "Comb",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-soap",
+      "text": "Soap",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-shampoo",
+      "text": "Shampoo",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-towel",
+      "text": "Towel",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-slippers",
+      "text": "Slippers",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-socks",
+      "text": "Socks",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-belt",
+      "text": "Belt",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-cap",
+      "text": "Cap",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-shoelace",
+      "text": "Shoelace",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-water-bottle",
+      "text": "Water bottle",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-mug",
+      "text": "Mug",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-spoon",
+      "text": "Spoon",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-fork",
+      "text": "Fork",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-plate",
+      "text": "Plate",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-frying-pan",
+      "text": "Frying pan",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-rolling-pin",
+      "text": "Rolling pin",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-broom",
+      "text": "Broom",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-mop",
+      "text": "Mop",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-bucket",
+      "text": "Bucket",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-trash-can",
+      "text": "Trash can",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-candle",
+      "text": "Candle",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-matchbox",
+      "text": "Matchbox",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-calculator",
+      "text": "Calculator",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-calendar",
+      "text": "Calendar",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-alarm-clock",
+      "text": "Alarm clock",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-headphones",
+      "text": "Headphones",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-laptop",
+      "text": "Laptop",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-keyboard",
+      "text": "Keyboard",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-computer-mouse",
+      "text": "Computer mouse",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-usb-stick",
+      "text": "USB stick",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-power-bank",
+      "text": "Power bank",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-extension-cord",
+      "text": "Extension cord",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-paper-clip",
+      "text": "Paper clip",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-rubber-band",
+      "text": "Rubber band",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-sticky-tape",
+      "text": "Sticky tape",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-glue-stick",
+      "text": "Glue stick",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-envelope",
+      "text": "Envelope",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-coin",
+      "text": "Coin",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-credit-card",
+      "text": "Credit card",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-passport",
+      "text": "Passport",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-ladder",
+      "text": "Ladder",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-hammer",
+      "text": "Hammer",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-screwdriver",
+      "text": "Screwdriver",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-tape-measure",
+      "text": "Tape measure",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-flashlight",
+      "text": "Flashlight",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-battery",
+      "text": "Battery",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-paintbrush",
+      "text": "Paintbrush",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-vase",
+      "text": "Vase",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-curtain",
+      "text": "Curtain",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-doormat",
+      "text": "Doormat",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-coat-hanger",
+      "text": "Coat hanger",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-shopping-cart",
+      "text": "Shopping cart",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-traffic-cone",
+      "text": "Traffic cone",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-tissue-box",
+      "text": "Tissue box",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-toilet-paper",
+      "text": "Toilet paper",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-band-aid",
+      "text": "Band-aid",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-thermometer",
+      "text": "Thermometer",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-tweezers",
+      "text": "Tweezers",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-nail-clipper",
+      "text": "Nail clipper",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-pressure-cooker",
+      "text": "Pressure cooker",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-charpai",
+      "text": "Charpai",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-lunchbox",
+      "text": "Lunchbox",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-car-keys",
+      "text": "Car keys",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-tv-remote",
+      "text": "TV remote",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-lava-lamp",
+      "text": "Lava lamp",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-typewriter",
+      "text": "Typewriter",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-fax-machine",
+      "text": "Fax machine",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-floppy-disk",
+      "text": "Floppy disk",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-cassette-tape",
+      "text": "Cassette tape",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-sundial",
+      "text": "Sundial",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-hourglass",
+      "text": "Hourglass",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-fire-extinguisher",
+      "text": "Fire extinguisher",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-snow-globe",
+      "text": "Snow globe",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-metronome",
+      "text": "Metronome",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-rotary-phone",
+      "text": "Rotary phone",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-a-spoon-with-holes-in-it",
+      "text": "A spoon with holes in it",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-a-remote-control-for-the-sun",
+      "text": "A remote control for the sun",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-a-ladder-to-the-moon",
+      "text": "A ladder to the Moon",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-glasses-with-windshield-wipers",
+      "text": "Glasses with windshield wipers",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-a-pillow-made-of-bricks",
+      "text": "A pillow made of bricks",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-an-umbrella-that-only-works-indoors",
+      "text": "An umbrella that only works indoors",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    }
+  ]
+}

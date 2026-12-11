@@ -1,0 +1,1012 @@
+{
+  "key": "celebrities",
+  "name": "Famous People",
+  "label": "Guess the Celebrity",
+  "game": "guess-it",
+  "version": 1,
+  "items": [
+    {
+      "id": "celebrities-cristiano-ronaldo",
+      "text": "Cristiano Ronaldo",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-lionel-messi",
+      "text": "Lionel Messi",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-taylor-swift",
+      "text": "Taylor Swift",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-mrbeast",
+      "text": "MrBeast",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-elon-musk",
+      "text": "Elon Musk",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-shah-rukh-khan",
+      "text": "Shah Rukh Khan",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-babar-azam",
+      "text": "Babar Azam",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-wasim-akram",
+      "text": "Wasim Akram",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-virat-kohli",
+      "text": "Virat Kohli",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-atif-aslam",
+      "text": "Atif Aslam",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-ali-zafar",
+      "text": "Ali Zafar",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-fawad-khan",
+      "text": "Fawad Khan",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-mahira-khan",
+      "text": "Mahira Khan",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-arijit-singh",
+      "text": "Arijit Singh",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-amitabh-bachchan",
+      "text": "Amitabh Bachchan",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-salman-khan",
+      "text": "Salman Khan",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-nusrat-fateh-ali-khan",
+      "text": "Nusrat Fateh Ali Khan",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-jahangir-khan",
+      "text": "Jahangir Khan",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-shoaib-akhtar",
+      "text": "Shoaib Akhtar",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-arshad-nadeem",
+      "text": "Arshad Nadeem",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-sachin-tendulkar",
+      "text": "Sachin Tendulkar",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-ms-dhoni",
+      "text": "MS Dhoni",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-albert-einstein",
+      "text": "Albert Einstein",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-isaac-newton",
+      "text": "Isaac Newton",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-leonardo-da-vinci",
+      "text": "Leonardo da Vinci",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-muhammad-ali",
+      "text": "Muhammad Ali",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-michael-jordan",
+      "text": "Michael Jordan",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-usain-bolt",
+      "text": "Usain Bolt",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-serena-williams",
+      "text": "Serena Williams",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-roger-federer",
+      "text": "Roger Federer",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-lebron-james",
+      "text": "LeBron James",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-neymar",
+      "text": "Neymar",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-kylian-mbappe",
+      "text": "Kylian Mbappe",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-zinedine-zidane",
+      "text": "Zinedine Zidane",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-dwayne-the-rock-johnson",
+      "text": "Dwayne \"The Rock\" Johnson",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-tom-cruise",
+      "text": "Tom Cruise",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-will-smith",
+      "text": "Will Smith",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-keanu-reeves",
+      "text": "Keanu Reeves",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-leonardo-dicaprio",
+      "text": "Leonardo DiCaprio",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-jackie-chan",
+      "text": "Jackie Chan",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-rowan-atkinson",
+      "text": "Rowan Atkinson",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-gordon-ramsay",
+      "text": "Gordon Ramsay",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-beyonce",
+      "text": "Beyonce",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-rihanna",
+      "text": "Rihanna",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-justin-bieber",
+      "text": "Justin Bieber",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-ed-sheeran",
+      "text": "Ed Sheeran",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-billie-eilish",
+      "text": "Billie Eilish",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-drake",
+      "text": "Drake",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-eminem",
+      "text": "Eminem",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-bill-gates",
+      "text": "Bill Gates",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-mark-zuckerberg",
+      "text": "Mark Zuckerberg",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-steve-jobs",
+      "text": "Steve Jobs",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-walt-disney",
+      "text": "Walt Disney",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-charlie-chaplin",
+      "text": "Charlie Chaplin",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-michael-jackson",
+      "text": "Michael Jackson",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-freddie-mercury",
+      "text": "Freddie Mercury",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-pewdiepie",
+      "text": "PewDiePie",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-khaby-lame",
+      "text": "Khaby Lame",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-ishowspeed",
+      "text": "IShowSpeed",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-selena-gomez",
+      "text": "Selena Gomez",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-zendaya",
+      "text": "Zendaya",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-tom-holland",
+      "text": "Tom Holland",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-dua-lipa",
+      "text": "Dua Lipa",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-shakira",
+      "text": "Shakira",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-adele",
+      "text": "Adele",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-snoop-dogg",
+      "text": "Snoop Dogg",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-jeff-bezos",
+      "text": "Jeff Bezos",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-stephen-hawking",
+      "text": "Stephen Hawking",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-neil-armstrong",
+      "text": "Neil Armstrong",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-marie-curie",
+      "text": "Marie Curie",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-nikola-tesla",
+      "text": "Nikola Tesla",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-pablo-picasso",
+      "text": "Pablo Picasso",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-william-shakespeare",
+      "text": "William Shakespeare",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-mozart",
+      "text": "Mozart",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-allama-iqbal",
+      "text": "Allama Iqbal",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-abdul-sattar-edhi",
+      "text": "Abdul Sattar Edhi",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-bruce-lee",
+      "text": "Bruce Lee",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-jungkook",
+      "text": "Jungkook",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-lady-gaga",
+      "text": "Lady Gaga",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-johnny-depp",
+      "text": "Johnny Depp",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-kevin-hart",
+      "text": "Kevin Hart",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-ronaldinho",
+      "text": "Ronaldinho",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-david-beckham",
+      "text": "David Beckham",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-napoleon-bonaparte",
+      "text": "Napoleon Bonaparte",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-cleopatra",
+      "text": "Cleopatra",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-genghis-khan",
+      "text": "Genghis Khan",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-christopher-columbus",
+      "text": "Christopher Columbus",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-galileo-galilei",
+      "text": "Galileo Galilei",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-frida-kahlo",
+      "text": "Frida Kahlo",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-ibn-battuta",
+      "text": "Ibn Battuta",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-alexander-the-great",
+      "text": "Alexander the Great",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-ada-lovelace",
+      "text": "Ada Lovelace",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-al-khwarizmi",
+      "text": "Al-Khwarizmi",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-the-person-sitting-on-your-left",
+      "text": "The person sitting on your left",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-your-future-self",
+      "text": "Your future self",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-the-inventor-of-homework",
+      "text": "The inventor of homework",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-santa-claus",
+      "text": "Santa Claus",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-the-first-person-who-ever-sneezed",
+      "text": "The first person who ever sneezed",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-whoever-is-holding-this-phone",
+      "text": "Whoever is holding this phone",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    }
+  ]
+}

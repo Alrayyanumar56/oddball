@@ -1,0 +1,763 @@
+{
+  "key": "history",
+  "name": "History",
+  "label": "Guess the Historical Moment",
+  "game": "guess-it",
+  "version": 1,
+  "items": [
+    {
+      "id": "history-the-moon-landing",
+      "text": "The Moon landing",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-fall-of-the-berlin-wall",
+      "text": "The fall of the Berlin Wall",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-invention-of-the-internet",
+      "text": "The invention of the internet",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-wright-brothers-first-flight",
+      "text": "The Wright brothers' first flight",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-titanic-sinking",
+      "text": "The Titanic sinking",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-discovery-of-fire",
+      "text": "The discovery of fire",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-invention-of-the-wheel",
+      "text": "The invention of the wheel",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-building-the-pyramids",
+      "text": "Building the pyramids",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-pakistan-s-independence-in-1947",
+      "text": "Pakistan's independence in 1947",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-iphone-launch",
+      "text": "The first iPhone launch",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-email-ever-sent",
+      "text": "The first email ever sent",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-columbus-reaching-the-americas",
+      "text": "Columbus reaching the Americas",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-invention-of-the-printing-press",
+      "text": "The invention of the printing press",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-discovery-of-penicillin",
+      "text": "The discovery of penicillin",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-photograph",
+      "text": "The first photograph",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-dinosaurs-going-extinct",
+      "text": "Dinosaurs going extinct",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-ice-age",
+      "text": "The Ice Age",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-great-fire-of-london",
+      "text": "The Great Fire of London",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-modern-olympics",
+      "text": "The first modern Olympics",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-end-of-world-war-ii",
+      "text": "The end of World War II",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-nelson-mandela-leaving-prison",
+      "text": "Nelson Mandela leaving prison",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-invention-of-the-light-bulb",
+      "text": "The invention of the light bulb",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-invention-of-the-telephone",
+      "text": "The invention of the telephone",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-car",
+      "text": "The first car",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-climb-of-mount-everest",
+      "text": "The first climb of Mount Everest",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-launch-of-sputnik",
+      "text": "The launch of Sputnik",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-covid-19-lockdowns",
+      "text": "The COVID-19 lockdowns",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-y2k-bug-panic",
+      "text": "The Y2K bug panic",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-launch-of-wikipedia",
+      "text": "The launch of Wikipedia",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-youtube-s-first-video",
+      "text": "YouTube's first video",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-launch-of-facebook",
+      "text": "The launch of Facebook",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-minecraft-s-release",
+      "text": "Minecraft's release",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-pluto-losing-its-planet-status",
+      "text": "Pluto losing its planet status",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-photo-of-a-black-hole",
+      "text": "The first photo of a black hole",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-dolly-the-cloned-sheep",
+      "text": "Dolly the cloned sheep",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-chernobyl-disaster",
+      "text": "The Chernobyl disaster",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-pompeii-and-mount-vesuvius",
+      "text": "Pompeii and Mount Vesuvius",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-building-the-great-wall-of-china",
+      "text": "Building the Great Wall of China",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-heart-transplant",
+      "text": "The first heart transplant",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-polio-vaccine",
+      "text": "The polio vaccine",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-invention-of-television",
+      "text": "The invention of television",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-text-message",
+      "text": "The first text message",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-invention-of-the-radio",
+      "text": "The invention of the radio",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-computer",
+      "text": "The first computer",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-gold-rush",
+      "text": "The Gold Rush",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-cricket-world-cup",
+      "text": "The first Cricket World Cup",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-fifa-world-cup",
+      "text": "The first FIFA World Cup",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-opening-of-the-suez-canal",
+      "text": "The opening of the Suez Canal",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-space-selfie",
+      "text": "The first space selfie",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-building-of-the-taj-mahal",
+      "text": "The building of the Taj Mahal",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-mughal-empire",
+      "text": "The Mughal Empire",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-industrial-revolution",
+      "text": "The Industrial Revolution",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-invention-of-paper",
+      "text": "The invention of paper",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-airplane-flight-across-the-atlantic",
+      "text": "The first airplane flight across the Atlantic",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-fall-of-the-roman-empire",
+      "text": "The fall of the Roman Empire",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-olympics-in-ancient-greece",
+      "text": "The first Olympics in ancient Greece",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-invention-of-the-steam-engine",
+      "text": "The invention of the steam engine",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-discovering-electricity",
+      "text": "Discovering electricity",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-splitting-the-atom",
+      "text": "Splitting the atom",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-moon-rover",
+      "text": "The first moon rover",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-chatgpt-release",
+      "text": "The first ChatGPT release",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-tunguska-explosion",
+      "text": "The Tunguska explosion",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-dancing-plague-of-1518",
+      "text": "The Dancing Plague of 1518",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-great-emu-war",
+      "text": "The Great Emu War",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-great-molasses-flood",
+      "text": "The Great Molasses Flood",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-library-of-alexandria-burning",
+      "text": "The Library of Alexandria burning",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-year-without-a-summer",
+      "text": "The Year Without a Summer",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-defenestration-of-prague",
+      "text": "The Defenestration of Prague",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-indus-valley-civilisation",
+      "text": "The Indus Valley civilisation",
+      "tier": "wild",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-time-someone-said-bro",
+      "text": "The first time someone said bro",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-invention-of-homework",
+      "text": "The invention of homework",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-day-the-first-meme-was-made",
+      "text": "The day the first meme was made",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-argument-about-pineapple-on-pizza",
+      "text": "The first argument about pineapple on pizza",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-first-person-to-lose-the-tv-remote",
+      "text": "The first person to lose the TV remote",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-day-monday-was-invented",
+      "text": "The day Monday was invented",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "version": 1,
+  "themes": [
+    {
+      "key": "money",
+      "name": "Money",
+      "unitKind": "currency",
+      "scale": "log",
+      "reveal": "Your money",
+      "intro": "Everyone gets to grill the holder about what this money can do.",
+      "ranges": [
+        {
+          "region": "PK",
+          "min": 100,
+          "max": 10000000,
+          "wildMin": 1,
+          "wildMax": 500000000
+        },
+        {
+          "region": "IN",
+          "min": 100,
+          "max": 10000000,
+          "wildMin": 1,
+          "wildMax": 500000000
+        },
+        {
+          "region": "US",
+          "min": 1,
+          "max": 1000000,
+          "wildMin": 0.05,
+          "wildMax": 50000000
+        },
+        {
+          "region": "GB",
+          "min": 1,
+          "max": 1000000,
+          "wildMin": 0.05,
+          "wildMax": 50000000
+        },
+        {
+          "region": "AE",
+          "min": 5,
+          "max": 4000000,
+          "wildMin": 0.25,
+          "wildMax": 200000000
+        },
+        {
+          "region": "INTL",
+          "min": 1,
+          "max": 1000000,
+          "wildMin": 0.05,
+          "wildMax": 50000000
+        }
+      ],
+      "chaos": [
+        {
+          "id": "chaos-money-broke",
+          "value": 0,
+          "relativeTo": null,
+          "flavour": "Not a single coin. Completely broke.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-money-sofa",
+          "value": 0.005,
+          "relativeTo": "min",
+          "flavour": "Found it under the sofa cushions.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-money-half-coin",
+          "value": 0.01,
+          "relativeTo": "min",
+          "flavour": "Half a coin. The other half is in the washing machine.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-money-oil-wells",
+          "value": 100,
+          "relativeTo": "max",
+          "flavour": "Your pocket money comes from oil wells.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-money-island",
+          "value": 1000,
+          "relativeTo": "max",
+          "flavour": "You own a small island and a smaller island next to it.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-money-moon",
+          "value": 100000,
+          "relativeTo": "max",
+          "flavour": "You could buy the Moon. Twice.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-money-football-club",
+          "value": 500,
+          "relativeTo": "max",
+          "flavour": "Enough to buy a football club and still eat out.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-money-candy",
+          "value": 0.02,
+          "relativeTo": "min",
+          "flavour": "Exactly enough for one piece of candy.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-money-debt",
+          "value": 0.001,
+          "relativeTo": "min",
+          "flavour": "Technically money. Practically nothing.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-money-dragon",
+          "value": 2000,
+          "relativeTo": "max",
+          "flavour": "You sleep on a pile of gold like a dragon.",
+          "familySafe": true,
+          "tier": "chaos"
+        }
+      ]
+    },
+    {
+      "key": "salary",
+      "name": "Salary",
+      "unitKind": "currency",
+      "scale": "log",
+      "reveal": "Your monthly salary",
+      "period": "a month",
+      "intro": "Ask what kind of life this salary pays for.",
+      "ranges": [
+        {
+          "region": "PK",
+          "min": 10000,
+          "max": 2000000,
+          "wildMin": 100,
+          "wildMax": 100000000
+        },
+        {
+          "region": "IN",
+          "min": 8000,
+          "max": 2000000,
+          "wildMin": 100,
+          "wildMax": 100000000
+        },
+        {
+          "region": "US",
+          "min": 300,
+          "max": 100000,
+          "wildMin": 1,
+          "wildMax": 10000000
+        },
+        {
+          "region": "GB",
+          "min": 300,
+          "max": 80000,
+          "wildMin": 1,
+          "wildMax": 8000000
+        },
+        {
+          "region": "AE",
+          "min": 1500,
+          "max": 300000,
+          "wildMin": 10,
+          "wildMax": 30000000
+        },
+        {
+          "region": "INTL",
+          "min": 300,
+          "max": 100000,
+          "wildMin": 1,
+          "wildMax": 10000000
+        }
+      ],
+      "chaos": [
+        {
+          "id": "chaos-salary-exposure",
+          "value": 0,
+          "relativeTo": null,
+          "flavour": "You work for exposure. Lots of exposure.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-salary-chocolate-coins",
+          "value": 0.01,
+          "relativeTo": "min",
+          "flavour": "Paid in chocolate coins.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-salary-one-coin",
+          "value": 0.001,
+          "relativeTo": "min",
+          "flavour": "Your boss pays you one coin and a handshake.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-salary-ceo",
+          "value": 100,
+          "relativeTo": "max",
+          "flavour": "CEO of absolutely everything.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-salary-breathing",
+          "value": 1000,
+          "relativeTo": "max",
+          "flavour": "You get paid to breathe. Professionally.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-salary-royal",
+          "value": 300,
+          "relativeTo": "max",
+          "flavour": "Royal family salary. Crown included.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-salary-intern",
+          "value": 0.05,
+          "relativeTo": "min",
+          "flavour": "Unpaid intern, but they give you free tea.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-salary-astronaut",
+          "value": 50,
+          "relativeTo": "max",
+          "flavour": "Space pirate salary.",
+          "familySafe": true,
+          "tier": "chaos"
+        }
+      ]
+    },
+    {
+      "key": "age",
+      "name": "Age",
+      "unitKind": "years",
+      "scale": "linear",
+      "reveal": "Your age",
+      "intro": "Answer every question as if you are this age.",
+      "ranges": [
+        {
+          "region": "INTL",
+          "min": 5,
+          "max": 90,
+          "wildMin": 1,
+          "wildMax": 112
+        }
+      ],
+      "chaos": [
+        {
+          "id": "chaos-age-jinn",
+          "value": 250,
+          "relativeTo": null,
+          "flavour": "You are a jinn. Very old, very mysterious.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-pyramids",
+          "value": 4500,
+          "relativeTo": null,
+          "flavour": "You helped build the pyramids.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-earth",
+          "value": 4500000000,
+          "relativeTo": null,
+          "flavour": "You are planet Earth. Happy birthday.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-vampire",
+          "value": 900,
+          "relativeTo": null,
+          "flavour": "Vampire. You avoid garlic naan.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-tortoise",
+          "value": 190,
+          "relativeTo": null,
+          "flavour": "Tortoise energy. Slow but wise.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-stone-age",
+          "value": 12000,
+          "relativeTo": null,
+          "flavour": "Stone Age survivor. You invented the wheel, then sat on it.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-newborn",
+          "value": 0,
+          "relativeTo": null,
+          "flavour": "Born five minutes ago. Already has opinions.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-toddler-boss",
+          "value": 2,
+          "relativeTo": null,
+          "flavour": "Toddler who runs a company.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-dinosaur",
+          "value": 66000000,
+          "relativeTo": null,
+          "flavour": "You remember the dinosaurs. You were one.",
+          "familySafe": true,
+          "tier": "chaos"
+        }
+      ]
+    },
+    {
+      "key": "weight",
+      "name": "Weight",
+      "unitKind": "weight",
+      "scale": "linear",
+      "reveal": "Your weight",
+      "intro": "Answer as if you weigh this much.",
+      "ranges": [
+        {
+          "region": "INTL",
+          "min": 3,
+          "max": 150,
+          "wildMin": 0.5,
+          "wildMax": 350
+        }
+      ],
+      "chaos": [
+        {
+          "id": "chaos-weight-feather",
+          "value": 0.01,
+          "relativeTo": null,
+          "flavour": "You are as light as a feather.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-weight-sandwich",
+          "value": 0.3,
+          "relativeTo": null,
+          "flavour": "Basically a sandwich.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-weight-ghost",
+          "value": 0,
+          "relativeTo": null,
+          "flavour": "You are a ghost. The scale says nothing.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-weight-small-car",
+          "value": 1200,
+          "relativeTo": null,
+          "flavour": "You weigh as much as a small car.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-weight-elephant",
+          "value": 6000,
+          "relativeTo": null,
+          "flavour": "Elephant mode activated.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-weight-blue-whale",
+          "value": 150000,
+          "relativeTo": null,
+          "flavour": "Blue whale. Please do not sit on the sofa.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-weight-house-cat",
+          "value": 4,
+          "relativeTo": null,
+          "flavour": "House cat energy.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-weight-moon-rock",
+          "value": 2000000,
+          "relativeTo": null,
+          "flavour": "You are a small asteroid.",
+          "familySafe": true,
+          "tier": "chaos"
+        }
+      ]
+    }
+  ]
+}
