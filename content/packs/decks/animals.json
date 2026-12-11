@@ -1,0 +1,1009 @@
+{
+  "key": "animals",
+  "name": "Animals",
+  "label": "Guess the Animal",
+  "game": "guess-it",
+  "version": 1,
+  "items": [
+    {
+      "id": "animals-lion",
+      "text": "Lion",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-tiger",
+      "text": "Tiger",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-elephant",
+      "text": "Elephant",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-giraffe",
+      "text": "Giraffe",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-zebra",
+      "text": "Zebra",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-monkey",
+      "text": "Monkey",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-gorilla",
+      "text": "Gorilla",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-kangaroo",
+      "text": "Kangaroo",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-panda",
+      "text": "Panda",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-koala",
+      "text": "Koala",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-brown-bear",
+      "text": "Brown bear",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-wolf",
+      "text": "Wolf",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-fox",
+      "text": "Fox",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-rabbit",
+      "text": "Rabbit",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-squirrel",
+      "text": "Squirrel",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-deer",
+      "text": "Deer",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-horse",
+      "text": "Horse",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-donkey",
+      "text": "Donkey",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-cow",
+      "text": "Cow",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-goat",
+      "text": "Goat",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-sheep",
+      "text": "Sheep",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-camel",
+      "text": "Camel",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-pig",
+      "text": "Pig",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-dog",
+      "text": "Dog",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-cat",
+      "text": "Cat",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-hamster",
+      "text": "Hamster",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-mouse",
+      "text": "Mouse",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-bat",
+      "text": "Bat",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-owl",
+      "text": "Owl",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-eagle",
+      "text": "Eagle",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-parrot",
+      "text": "Parrot",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-pigeon",
+      "text": "Pigeon",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-crow",
+      "text": "Crow",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-peacock",
+      "text": "Peacock",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-penguin",
+      "text": "Penguin",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-flamingo",
+      "text": "Flamingo",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-ostrich",
+      "text": "Ostrich",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-chicken",
+      "text": "Chicken",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-duck",
+      "text": "Duck",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-swan",
+      "text": "Swan",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-shark",
+      "text": "Shark",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-whale",
+      "text": "Whale",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-dolphin",
+      "text": "Dolphin",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-octopus",
+      "text": "Octopus",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-jellyfish",
+      "text": "Jellyfish",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-crab",
+      "text": "Crab",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-lobster",
+      "text": "Lobster",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-starfish",
+      "text": "Starfish",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-turtle",
+      "text": "Turtle",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-crocodile",
+      "text": "Crocodile",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-snake",
+      "text": "Snake",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-lizard",
+      "text": "Lizard",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-frog",
+      "text": "Frog",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-butterfly",
+      "text": "Butterfly",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-bee",
+      "text": "Bee",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-ant",
+      "text": "Ant",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-spider",
+      "text": "Spider",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-mosquito",
+      "text": "Mosquito",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-cockroach",
+      "text": "Cockroach",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-snail",
+      "text": "Snail",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-earthworm",
+      "text": "Earthworm",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-hippo",
+      "text": "Hippo",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-rhino",
+      "text": "Rhino",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-cheetah",
+      "text": "Cheetah",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-leopard",
+      "text": "Leopard",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-polar-bear",
+      "text": "Polar bear",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-seal",
+      "text": "Seal",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-sloth",
+      "text": "Sloth",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-hedgehog",
+      "text": "Hedgehog",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-beaver",
+      "text": "Beaver",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-raccoon",
+      "text": "Raccoon",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-skunk",
+      "text": "Skunk",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-goldfish",
+      "text": "Goldfish",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-buffalo",
+      "text": "Buffalo",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-gecko",
+      "text": "Gecko",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-hummingbird",
+      "text": "Hummingbird",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-woodpecker",
+      "text": "Woodpecker",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-seahorse",
+      "text": "Seahorse",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-bull",
+      "text": "Bull",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-puppy",
+      "text": "Puppy",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-kitten",
+      "text": "Kitten",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-markhor",
+      "text": "Markhor",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-platypus",
+      "text": "Platypus",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-axolotl",
+      "text": "Axolotl",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-narwhal",
+      "text": "Narwhal",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-pangolin",
+      "text": "Pangolin",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-okapi",
+      "text": "Okapi",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-capybara",
+      "text": "Capybara",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-tardigrade",
+      "text": "Tardigrade",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-anglerfish",
+      "text": "Anglerfish",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-blobfish",
+      "text": "Blobfish",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-mantis-shrimp",
+      "text": "Mantis shrimp",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-komodo-dragon",
+      "text": "Komodo dragon",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-naked-mole-rat",
+      "text": "Naked mole rat",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-a-cat-that-barks",
+      "text": "A cat that barks",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-a-flying-cow",
+      "text": "A flying cow",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-a-shark-with-legs",
+      "text": "A shark with legs",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-a-goat-that-does-your-homework",
+      "text": "A goat that does your homework",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-a-dinosaur-wearing-a-raincoat",
+      "text": "A dinosaur wearing a raincoat",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-a-penguin-on-holiday-in-the-desert",
+      "text": "A penguin on holiday in the desert",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    }
+  ]
+}
