@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "regions": [
+    { "code": "PK", "name": "Pakistan", "currencySymbol": "Rs", "currencyCode": "PKR", "numberStyle": "lakh", "unitSystem": "metric", "defaultLocale": "en" },
+    { "code": "IN", "name": "India", "currencySymbol": "₹", "currencyCode": "INR", "numberStyle": "lakh", "unitSystem": "metric", "defaultLocale": "en" },
+    { "code": "US", "name": "United States", "currencySymbol": "$", "currencyCode": "USD", "numberStyle": "western", "unitSystem": "imperial", "defaultLocale": "en" },
+    { "code": "GB", "name": "United Kingdom", "currencySymbol": "£", "currencyCode": "GBP", "numberStyle": "western", "unitSystem": "metric", "defaultLocale": "en" },
+    { "code": "AE", "name": "United Arab Emirates", "currencySymbol": "AED", "currencyCode": "AED", "numberStyle": "western", "unitSystem": "metric", "defaultLocale": "en" },
+    { "code": "INTL", "name": "International", "currencySymbol": "$", "currencyCode": "USD", "numberStyle": "western", "unitSystem": "metric", "defaultLocale": "en" }
+  ]
+}
