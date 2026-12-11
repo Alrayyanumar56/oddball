@@ -1,0 +1,2095 @@
+{
+  "version": 1,
+  "pairs": [
+    {
+      "id": "pair-tea-coffee",
+      "a": "Tea",
+      "b": "Coffee",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-cat-dog",
+      "a": "Cat",
+      "b": "Dog",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-pizza-burger",
+      "a": "Pizza",
+      "b": "Burger",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-football-cricket",
+      "a": "Football",
+      "b": "Cricket",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-sun-moon",
+      "a": "Sun",
+      "b": "Moon",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-beach-desert",
+      "a": "Beach",
+      "b": "Desert",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-pen-pencil",
+      "a": "Pen",
+      "b": "Pencil",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-bus-train",
+      "a": "Bus",
+      "b": "Train",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-doctor-nurse",
+      "a": "Doctor",
+      "b": "Nurse",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-rain-snow",
+      "a": "Rain",
+      "b": "Snow",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-phone-tablet",
+      "a": "Phone",
+      "b": "Tablet",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-netflix-youtube",
+      "a": "Netflix",
+      "b": "YouTube",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-mango-papaya",
+      "a": "Mango",
+      "b": "Papaya",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-lion-tiger",
+      "a": "Lion",
+      "b": "Tiger",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-spoon-fork",
+      "a": "Spoon",
+      "b": "Fork",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-shirt-t-shirt",
+      "a": "Shirt",
+      "b": "T-shirt",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-sofa-bed",
+      "a": "Sofa",
+      "b": "Bed",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-facebook-instagram",
+      "a": "Facebook",
+      "b": "Instagram",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-whatsapp-telegram",
+      "a": "WhatsApp",
+      "b": "Telegram",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-pilot-astronaut",
+      "a": "Pilot",
+      "b": "Astronaut",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-guitar-violin",
+      "a": "Guitar",
+      "b": "Violin",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-piano-keyboard",
+      "a": "Piano",
+      "b": "Keyboard",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-ice-cream-frozen-yogurt",
+      "a": "Ice cream",
+      "b": "Frozen yogurt",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-biryani-pulao",
+      "a": "Biryani",
+      "b": "Pulao",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-samosa-pakora",
+      "a": "Samosa",
+      "b": "Pakora",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-wedding-engagement",
+      "a": "Wedding",
+      "b": "Engagement",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-birthday-anniversary",
+      "a": "Birthday",
+      "b": "Anniversary",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-laptop-desktop-computer",
+      "a": "Laptop",
+      "b": "Desktop computer",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-rabbit-hamster",
+      "a": "Rabbit",
+      "b": "Hamster",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-shark-dolphin",
+      "a": "Shark",
+      "b": "Dolphin",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-eagle-hawk",
+      "a": "Eagle",
+      "b": "Hawk",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-mountain-hill",
+      "a": "Mountain",
+      "b": "Hill",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-river-lake",
+      "a": "River",
+      "b": "Lake",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-car-taxi",
+      "a": "Car",
+      "b": "Taxi",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-bicycle-motorbike",
+      "a": "Bicycle",
+      "b": "Motorbike",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-airport-train-station",
+      "a": "Airport",
+      "b": "Train station",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-hospital-clinic",
+      "a": "Hospital",
+      "b": "Clinic",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-hotel-hostel",
+      "a": "Hotel",
+      "b": "Hostel",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-library-bookshop",
+      "a": "Library",
+      "b": "Bookshop",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-cinema-theatre",
+      "a": "Cinema",
+      "b": "Theatre",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-zoo-safari-park",
+      "a": "Zoo",
+      "b": "Safari park",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-sunglasses-glasses",
+      "a": "Sunglasses",
+      "b": "Glasses",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-shoes-slippers",
+      "a": "Shoes",
+      "b": "Slippers",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-socks-gloves",
+      "a": "Socks",
+      "b": "Gloves",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-hat-helmet",
+      "a": "Hat",
+      "b": "Helmet",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-pillow-cushion",
+      "a": "Pillow",
+      "b": "Cushion",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-fridge-freezer",
+      "a": "Fridge",
+      "b": "Freezer",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-oven-microwave",
+      "a": "Oven",
+      "b": "Microwave",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-kettle-teapot",
+      "a": "Kettle",
+      "b": "Teapot",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-toothbrush-hairbrush",
+      "a": "Toothbrush",
+      "b": "Hairbrush",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-soap-shampoo",
+      "a": "Soap",
+      "b": "Shampoo",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-towel-napkin",
+      "a": "Towel",
+      "b": "Napkin",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-thunder-lightning",
+      "a": "Thunder",
+      "b": "Lightning",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-volcano-earthquake",
+      "a": "Volcano",
+      "b": "Earthquake",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-ghost-zombie",
+      "a": "Ghost",
+      "b": "Zombie",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-vampire-werewolf",
+      "a": "Vampire",
+      "b": "Werewolf",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-superman-batman",
+      "a": "Superman",
+      "b": "Batman",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-iron-man-spider-man",
+      "a": "Iron Man",
+      "b": "Spider-Man",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-messi-ronaldo",
+      "a": "Messi",
+      "b": "Ronaldo",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-mario-luigi",
+      "a": "Mario",
+      "b": "Luigi",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-tom-jerry",
+      "a": "Tom",
+      "b": "Jerry",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-doraemon-pokemon",
+      "a": "Doraemon",
+      "b": "Pokemon",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-minecraft-roblox",
+      "a": "Minecraft",
+      "b": "Roblox",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-playstation-xbox",
+      "a": "PlayStation",
+      "b": "Xbox",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-apple-samsung",
+      "a": "Apple",
+      "b": "Samsung",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-nike-adidas",
+      "a": "Nike",
+      "b": "Adidas",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-kfc-mcdonald-s",
+      "a": "KFC",
+      "b": "McDonald's",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-coke-pepsi",
+      "a": "Coke",
+      "b": "Pepsi",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-monday-friday",
+      "a": "Monday",
+      "b": "Friday",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-morning-night",
+      "a": "Morning",
+      "b": "Night",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-summer-winter",
+      "a": "Summer",
+      "b": "Winter",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-breakfast-lunch",
+      "a": "Breakfast",
+      "b": "Lunch",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-exam-quiz",
+      "a": "Exam",
+      "b": "Quiz",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-homework-assignment",
+      "a": "Homework",
+      "b": "Assignment",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-uncle-aunty",
+      "a": "Uncle",
+      "b": "Aunty",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-brother-cousin",
+      "a": "Brother",
+      "b": "Cousin",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-baby-toddler",
+      "a": "Baby",
+      "b": "Toddler",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-grandma-grandpa",
+      "a": "Grandma",
+      "b": "Grandpa",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-king-prince",
+      "a": "King",
+      "b": "Prince",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-queen-princess",
+      "a": "Queen",
+      "b": "Princess",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-castle-palace",
+      "a": "Castle",
+      "b": "Palace",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-pirate-ninja",
+      "a": "Pirate",
+      "b": "Ninja",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-robot-alien",
+      "a": "Robot",
+      "b": "Alien",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-rocket-airplane",
+      "a": "Rocket",
+      "b": "Airplane",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-spaceship-ufo",
+      "a": "Spaceship",
+      "b": "UFO",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-moon-mars",
+      "a": "Moon",
+      "b": "Mars",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-star-planet",
+      "a": "Star",
+      "b": "Planet",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-gold-silver",
+      "a": "Gold",
+      "b": "Silver",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-diamond-pearl",
+      "a": "Diamond",
+      "b": "Pearl",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-chocolate-candy",
+      "a": "Chocolate",
+      "b": "Candy",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-cake-pie",
+      "a": "Cake",
+      "b": "Pie",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-donut-bagel",
+      "a": "Donut",
+      "b": "Bagel",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-pasta-noodles",
+      "a": "Pasta",
+      "b": "Noodles",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-rice-bread",
+      "a": "Rice",
+      "b": "Bread",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-chicken-turkey",
+      "a": "Chicken",
+      "b": "Turkey",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-fish-shrimp",
+      "a": "Fish",
+      "b": "Shrimp",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-apple-pear",
+      "a": "Apple",
+      "b": "Pear",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-lemon-lime",
+      "a": "Lemon",
+      "b": "Lime",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-orange-tangerine",
+      "a": "Orange",
+      "b": "Tangerine",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-strawberry-cherry",
+      "a": "Strawberry",
+      "b": "Cherry",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-watermelon-melon",
+      "a": "Watermelon",
+      "b": "Melon",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-salt-sugar",
+      "a": "Salt",
+      "b": "Sugar",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-honey-syrup",
+      "a": "Honey",
+      "b": "Syrup",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-milk-yogurt",
+      "a": "Milk",
+      "b": "Yogurt",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-butter-cheese",
+      "a": "Butter",
+      "b": "Cheese",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-juice-soda",
+      "a": "Juice",
+      "b": "Soda",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-water-ice",
+      "a": "Water",
+      "b": "Ice",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-fire-candle",
+      "a": "Fire",
+      "b": "Candle",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-sand-snow",
+      "a": "Sand",
+      "b": "Snow",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-swimming-surfing",
+      "a": "Swimming",
+      "b": "Surfing",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-running-walking",
+      "a": "Running",
+      "b": "Walking",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-dancing-singing",
+      "a": "Dancing",
+      "b": "Singing",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-drawing-painting",
+      "a": "Drawing",
+      "b": "Painting",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-reading-writing",
+      "a": "Reading",
+      "b": "Writing",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-sleeping-napping",
+      "a": "Sleeping",
+      "b": "Napping",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-crying-laughing",
+      "a": "Crying",
+      "b": "Laughing",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-shouting-whispering",
+      "a": "Shouting",
+      "b": "Whispering",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-teacher-tutor",
+      "a": "Teacher",
+      "b": "Tutor",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-police-officer-security-guard",
+      "a": "Police officer",
+      "b": "Security guard",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-chef-waiter",
+      "a": "Chef",
+      "b": "Waiter",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-barber-hairdresser",
+      "a": "Barber",
+      "b": "Hairdresser",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-actor-singer",
+      "a": "Actor",
+      "b": "Singer",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-youtuber-tiktoker",
+      "a": "YouTuber",
+      "b": "TikToker",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-football-basketball",
+      "a": "Football",
+      "b": "Basketball",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-cricket-baseball",
+      "a": "Cricket",
+      "b": "Baseball",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-tennis-badminton",
+      "a": "Tennis",
+      "b": "Badminton",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-chess-ludo",
+      "a": "Chess",
+      "b": "Ludo",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-carrom-snooker",
+      "a": "Carrom",
+      "b": "Snooker",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-kite-balloon",
+      "a": "Kite",
+      "b": "Balloon",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-umbrella-raincoat",
+      "a": "Umbrella",
+      "b": "Raincoat",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-map-compass",
+      "a": "Map",
+      "b": "Compass",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-calendar-diary",
+      "a": "Calendar",
+      "b": "Diary",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-bag-suitcase",
+      "a": "Bag",
+      "b": "Suitcase",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-wallet-purse",
+      "a": "Wallet",
+      "b": "Purse",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-key-lock",
+      "a": "Key",
+      "b": "Lock",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-door-window",
+      "a": "Door",
+      "b": "Window",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-stairs-elevator",
+      "a": "Stairs",
+      "b": "Elevator",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-garden-farm",
+      "a": "Garden",
+      "b": "Farm",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-tree-bush",
+      "a": "Tree",
+      "b": "Bush",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-rose-tulip",
+      "a": "Rose",
+      "b": "Tulip",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-spider-ant",
+      "a": "Spider",
+      "b": "Ant",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-bee-wasp",
+      "a": "Bee",
+      "b": "Wasp",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-butterfly-moth",
+      "a": "Butterfly",
+      "b": "Moth",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-frog-toad",
+      "a": "Frog",
+      "b": "Toad",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-crocodile-alligator",
+      "a": "Crocodile",
+      "b": "Alligator",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-horse-donkey",
+      "a": "Horse",
+      "b": "Donkey",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-cow-buffalo",
+      "a": "Cow",
+      "b": "Buffalo",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-sheep-goat",
+      "a": "Sheep",
+      "b": "Goat",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-camel-llama",
+      "a": "Camel",
+      "b": "Llama",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-panda-koala",
+      "a": "Panda",
+      "b": "Koala",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-penguin-duck",
+      "a": "Penguin",
+      "b": "Duck",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-owl-parrot",
+      "a": "Owl",
+      "b": "Parrot",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-crow-pigeon",
+      "a": "Crow",
+      "b": "Pigeon",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-chai-coffee",
+      "a": "Chai",
+      "b": "Coffee",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-lassi-milkshake",
+      "a": "Lassi",
+      "b": "Milkshake",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-rickshaw-taxi",
+      "a": "Rickshaw",
+      "b": "Taxi",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-eidi-pocket-money",
+      "a": "Eidi",
+      "b": "Pocket money",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-mehndi-barat",
+      "a": "Mehndi",
+      "b": "Barat",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-nihari-haleem",
+      "a": "Nihari",
+      "b": "Haleem",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-paratha-naan",
+      "a": "Paratha",
+      "b": "Naan",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-jalebi-gulab-jamun",
+      "a": "Jalebi",
+      "b": "Gulab jamun",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-cricket-bat-hockey-stick",
+      "a": "Cricket bat",
+      "b": "Hockey stick",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-selfie-group-photo",
+      "a": "Selfie",
+      "b": "Group photo",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-email-text-message",
+      "a": "Email",
+      "b": "Text message",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-alarm-clock-wristwatch",
+      "a": "Alarm clock",
+      "b": "Wristwatch",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-earphones-headphones",
+      "a": "Earphones",
+      "b": "Headphones",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-charger-power-bank",
+      "a": "Charger",
+      "b": "Power bank",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-lift-escalator",
+      "a": "Lift",
+      "b": "Escalator",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-bridge-tunnel",
+      "a": "Bridge",
+      "b": "Tunnel",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-ship-submarine",
+      "a": "Ship",
+      "b": "Submarine",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-helicopter-drone",
+      "a": "Helicopter",
+      "b": "Drone",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-fireworks-sparklers",
+      "a": "Fireworks",
+      "b": "Sparklers",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-circus-funfair",
+      "a": "Circus",
+      "b": "Funfair",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-magician-clown",
+      "a": "Magician",
+      "b": "Clown",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-detective-spy",
+      "a": "Detective",
+      "b": "Spy",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-pyramid-sphinx",
+      "a": "Pyramid",
+      "b": "Sphinx",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-island-peninsula",
+      "a": "Island",
+      "b": "Peninsula",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-jungle-forest",
+      "a": "Jungle",
+      "b": "Forest",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-hurricane-tornado",
+      "a": "Hurricane",
+      "b": "Tornado",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-fog-smoke",
+      "a": "Fog",
+      "b": "Smoke",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-shadow-reflection",
+      "a": "Shadow",
+      "b": "Reflection",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-photo-painting",
+      "a": "Photo",
+      "b": "Painting",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-song-poem",
+      "a": "Song",
+      "b": "Poem",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-movie-tv-series",
+      "a": "Movie",
+      "b": "TV series",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-comic-cartoon",
+      "a": "Comic",
+      "b": "Cartoon",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-hero-villain",
+      "a": "Hero",
+      "b": "Villain",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-wizard-witch",
+      "a": "Wizard",
+      "b": "Witch",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-dragon-dinosaur",
+      "a": "Dragon",
+      "b": "Dinosaur",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "pair-unicorn-pegasus",
+      "a": "Unicorn",
+      "b": "Pegasus",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    }
+  ]
+}
