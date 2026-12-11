@@ -1,0 +1,759 @@
+{
+  "key": "sports-moments",
+  "name": "Sports Moments",
+  "label": "Guess the Sports Moment",
+  "game": "guess-it",
+  "version": 1,
+  "items": [
+    {
+      "id": "sports-moments-messi-lifting-the-world-cup",
+      "text": "Messi lifting the World Cup",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-ronaldo-s-siuuu-celebration",
+      "text": "Ronaldo's Siuuu celebration",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-usain-bolt-s-lightning-pose",
+      "text": "Usain Bolt's lightning pose",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-pakistan-winning-the-1992-cricket-world-cup",
+      "text": "Pakistan winning the 1992 Cricket World Cup",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-pakistan-winning-the-2009-t20-world-cup",
+      "text": "Pakistan winning the 2009 T20 World Cup",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-arshad-nadeem-s-olympic-gold-javelin-throw",
+      "text": "Arshad Nadeem's Olympic gold javelin throw",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-india-winning-the-2011-world-cup",
+      "text": "India winning the 2011 World Cup",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-maradona-s-hand-of-god-goal",
+      "text": "Maradona's Hand of God goal",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-penalty-shootout",
+      "text": "A penalty shootout",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-cricket-super-over",
+      "text": "A cricket super over",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-hat-trick",
+      "text": "A hat-trick",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-last-second-buzzer-beater",
+      "text": "A last-second buzzer beater",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-photo-finish",
+      "text": "A photo finish",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-michael-phelps-winning-8-golds-in-one-olympics",
+      "text": "Michael Phelps winning 8 golds in one Olympics",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-leicester-city-winning-the-premier-league",
+      "text": "Leicester City winning the Premier League",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-germany-beating-brazil-7-1",
+      "text": "Germany beating Brazil 7-1",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-shoaib-akhtar-bowling-at-100-mph",
+      "text": "Shoaib Akhtar bowling at 100 mph",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-shahid-afridi-s-37-ball-century",
+      "text": "Shahid Afridi's 37-ball century",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-yuvraj-singh-s-six-sixes-in-an-over",
+      "text": "Yuvraj Singh's six sixes in an over",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-golden-goal",
+      "text": "A golden goal",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-an-own-goal",
+      "text": "An own goal",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-lighting-the-olympic-flame",
+      "text": "Lighting the Olympic flame",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-crossing-a-marathon-finish-line",
+      "text": "Crossing a marathon finish line",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-kobe-bryant-scoring-81-points",
+      "text": "Kobe Bryant scoring 81 points",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-boxer-s-knockout-punch",
+      "text": "A boxer's knockout punch",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-goalkeeper-saving-a-penalty",
+      "text": "A goalkeeper saving a penalty",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-bicycle-kick-goal",
+      "text": "A bicycle kick goal",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-cricket-no-ball-on-a-wicket",
+      "text": "A cricket no-ball on a wicket",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-red-card-in-a-final",
+      "text": "A red card in a final",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-winning-a-formula-1-race",
+      "text": "Winning a Formula 1 race",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-tennis-match-point",
+      "text": "A tennis match point",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-slam-dunk",
+      "text": "A slam dunk",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-world-record-broken",
+      "text": "A world record broken",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-team-lifting-a-trophy",
+      "text": "A team lifting a trophy",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-rain-delayed-cricket-match",
+      "text": "A rain-delayed cricket match",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-var-review",
+      "text": "A VAR review",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-free-kick-into-the-top-corner",
+      "text": "A free kick into the top corner",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-wicketkeeper-stumping",
+      "text": "Wicketkeeper stumping",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-golf-hole-in-one",
+      "text": "A golf hole-in-one",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-marathon-runner-collapsing-at-the-finish",
+      "text": "A marathon runner collapsing at the finish",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-champions-bus-parade",
+      "text": "A champions' bus parade",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-serena-williams-winning-a-grand-slam",
+      "text": "Serena Williams winning a Grand Slam",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-michael-schumacher-winning-a-championship",
+      "text": "Michael Schumacher winning a championship",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-zidane-s-world-cup-final-headbutt",
+      "text": "Zidane's World Cup final headbutt",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-messi-and-ronaldo-on-the-same-pitch",
+      "text": "Messi and Ronaldo on the same pitch",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-the-all-blacks-haka",
+      "text": "The All Blacks haka",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-pele-scoring-1-000-goals",
+      "text": "Pele scoring 1,000 goals",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-wimbledon-strawberries-and-cream",
+      "text": "Wimbledon strawberries and cream",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-the-super-bowl-halftime-show",
+      "text": "The Super Bowl halftime show",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-mascot-dancing-in-the-stands",
+      "text": "A mascot dancing in the stands",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-mexican-wave-in-a-stadium",
+      "text": "A Mexican wave in a stadium",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-streaker-running-onto-the-pitch",
+      "text": "A streaker running onto the pitch",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": false
+    },
+    {
+      "id": "sports-moments-inzamam-running-out-his-partner",
+      "text": "Inzamam running out his partner",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-misbah-s-scoop-shot-in-the-2007-final",
+      "text": "Misbah's scoop shot in the 2007 final",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-babar-azam-s-cover-drive",
+      "text": "Babar Azam's cover drive",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-fielder-catching-on-the-boundary-rope",
+      "text": "A fielder catching on the boundary rope",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-cricket-drs-overturn",
+      "text": "A cricket DRS overturn",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-wrestler-jumping-off-the-top-rope",
+      "text": "A wrestler jumping off the top rope",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-swimmer-touching-the-wall-first",
+      "text": "A swimmer touching the wall first",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-skier-crashing-on-a-jump",
+      "text": "A skier crashing on a jump",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-the-miracle-on-ice",
+      "text": "The Miracle on Ice",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-jesse-owens-at-the-1936-olympics",
+      "text": "Jesse Owens at the 1936 Olympics",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-derek-redmond-finishing-with-his-father",
+      "text": "Derek Redmond finishing with his father",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-the-rumble-in-the-jungle",
+      "text": "The Rumble in the Jungle",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-tiger-woods-2019-masters-comeback",
+      "text": "Tiger Woods' 2019 Masters comeback",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-the-underarm-bowling-incident",
+      "text": "The Underarm bowling incident",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-goalkeeper-scoring-from-his-own-box",
+      "text": "A goalkeeper scoring from his own box",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-bob-beamon-s-long-jump",
+      "text": "Bob Beamon's long jump",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-cricket-match-played-on-the-moon",
+      "text": "A cricket match played on the Moon",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-referee-getting-a-red-card",
+      "text": "A referee getting a red card",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-football-with-two-balls-at-once",
+      "text": "Football with two balls at once",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-penalty-taken-by-the-team-bus",
+      "text": "A penalty taken by the team bus",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-the-olympics-of-napping",
+      "text": "The Olympics of napping",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-a-marathon-run-backwards",
+      "text": "A marathon run backwards",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    }
+  ]
+}
