@@ -1,0 +1,17 @@
+# Render Blueprint: New > Blueprint > pick this repository.
+# Set Storage__ConnectionString to the Aiven PostgreSQL connection string when Render asks.
+services:
+  - type: web
+    name: party-games-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: Storage__Provider
+        value: Postgres
+      - key: Storage__ConnectionString
+        sync: false
+      - key: Admin__Key
+        generateValue: true
