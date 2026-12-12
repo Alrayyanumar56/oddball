@@ -25,9 +25,5 @@ class GameInfo {
   /// Three short lines shown on the rules card before the first block.
   final List<String> rules;
 
-  bool fits(int playerCount) {
-    if (playerCount < minPlayers || playerCount > maxPlayers) return false;
-    // With exactly two players, prefer games built for two; the others still fit if allowed.
-    return true;
-  }
+  bool fits(int playerCount) => playerCount >= minPlayers && playerCount <= maxPlayers;
 }
