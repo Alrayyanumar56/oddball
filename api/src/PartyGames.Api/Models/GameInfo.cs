@@ -12,7 +12,7 @@ public static class GameCatalog
         new("odd-one-out", "Odd One Out", "secret-word", 4, 12, "bluff", false),
         new("reverse-audio", "Reverse Audio Battle", "audio", 2, 12, "audio", false),
         new("stop-timer", "Stop the Timer", "reflex", 2, 12, "reflex", false),
-        new("word-chain", "Word Chain", "turn-timer", 2, 12, "reflex", false),
+        new("word-chain", "Word Chain", "turn-timer", 3, 12, "reflex", false),
         new("poison-pass", "Poison Pass", "hidden-pick", 3, 8, "bluff", false),
         new("math-rush", "Math Rush", "reflex", 3, 12, "reflex", false),
         new("number-duel", "Number Duel", "hidden-value", 2, 2, "talk", true),
