@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import '../app/theme.dart';
 import '../controllers/night_controller.dart';
 import '../games/game_catalog.dart';
-import '../models/game_info.dart';
 import '../widgets/count_up_text.dart';
 import '../widgets/press_scale.dart';
 import 'game_host_screen.dart';
@@ -14,13 +13,6 @@ import 'players_screen.dart';
 /// During a night it shows only games that fit tonight's group.
 class LibraryScreen extends StatelessWidget {
   const LibraryScreen({super.key});
-
-  static const Map<Energy, IconData> _icons = {
-    Energy.talk: Icons.forum_outlined,
-    Energy.bluff: Icons.theater_comedy_outlined,
-    Energy.reflex: Icons.bolt_outlined,
-    Energy.audio: Icons.graphic_eq_rounded,
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -45,14 +37,16 @@ class LibraryScreen extends StatelessWidget {
                   : Get.to(() => PlayersScreen(startGameKey: game.key)),
               child: Container(
                 padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(20)),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: AppColors.outline, width: 1.5),
+                ),
                 child: Row(
                   children: [
-                    Container(
-                      width: 52,
-                      height: 52,
-                      decoration: BoxDecoration(color: AppColors.surfaceHigh, borderRadius: BorderRadius.circular(16)),
-                      child: Icon(_icons[game.energy], color: AppColors.primary),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Image.asset(GameStyle.tileArt(game.key), width: 64, height: 64, fit: BoxFit.cover, cacheWidth: 200),
                     ),
                     const SizedBox(width: 14),
                     Expanded(

@@ -5,32 +5,111 @@ import '../app/theme.dart';
 import '../controllers/groups_controller.dart';
 import '../controllers/night_controller.dart';
 import '../controllers/settings_controller.dart';
+import '../games/game_catalog.dart';
+import '../models/game_info.dart';
 import '../models/player.dart';
 import '../services/sync_service.dart';
 import '../widgets/oddball_logo.dart';
-import '../widgets/big_button.dart';
 import '../widgets/player_avatar.dart';
 import '../widgets/press_scale.dart';
 import 'game_host_screen.dart';
 import 'history_screen.dart';
-import 'library_screen.dart';
 import 'packs_screen.dart';
 import 'players_screen.dart';
 import 'settings_screen.dart';
 
-/// Entry screen. A returning group starts in two taps: tap the group, tap Play.
-class HomeScreen extends StatelessWidget {
+/// Entry screen (DESIGN.md "Home"): one big start button for the chosen group,
+/// the saved groups as chips, then every game as an illustrated tile.
+/// Packs, History and Settings live in the burger menu.
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
-  void _startWith(PlayerGroup group) {
-    final night = Get.find<NightController>();
-    Get.find<GroupsController>().touch(group.id);
-    night.startNight(group.players, familyMode: Get.find<SettingsController>().familyMode.value);
-    Get.to(() => GameHostScreen(gameKey: night.nextGame()));
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final GroupsController _groups = Get.find<GroupsController>();
+  final NightController _night = Get.find<NightController>();
+
+  /// The group the start button and the tiles play with. Null means "the most recent one".
+  String? _selectedId;
+
+  PlayerGroup? get _selected {
+    if (_groups.groups.isEmpty) return null;
+    return _groups.groups.firstWhereOrNull((g) => g.id == _selectedId) ?? _groups.groups.first;
   }
 
-  Future<void> _confirmDelete(BuildContext context, PlayerGroup group) async {
-    final delete = await showDialog<bool>(
+  void _beginNight(PlayerGroup group) {
+    _groups.touch(group.id);
+    _night.startNight(group.players, familyMode: Get.find<SettingsController>().familyMode.value);
+  }
+
+  void _startNight() {
+    if (_night.active.value) {
+      Get.to(() => GameHostScreen(gameKey: _night.nextGame()));
+      return;
+    }
+    final group = _selected;
+    if (group == null) {
+      Get.to(() => const PlayersScreen());
+      return;
+    }
+    _beginNight(group);
+    Get.to(() => GameHostScreen(gameKey: _night.nextGame()));
+  }
+
+  void _playGame(GameInfo game) {
+    if (_night.active.value && game.fits(_night.players.length)) {
+      Get.to(() => GameHostScreen(gameKey: game.key));
+      return;
+    }
+    final group = _selected;
+    if (group != null && game.fits(group.players.length)) {
+      _beginNight(group);
+      Get.to(() => GameHostScreen(gameKey: game.key));
+      return;
+    }
+    // No group yet, or this group is the wrong size for the game: pick players first.
+    Get.to(() => PlayersScreen(startGameKey: game.key));
+  }
+
+  Future<void> _groupOptions(PlayerGroup group) async {
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppColors.background,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(group.name, style: Theme.of(context).textTheme.headlineMedium),
+              const SizedBox(height: 4),
+              Text(group.players.map((p) => p.name).join(', '), style: Theme.of(context).textTheme.bodyMedium),
+              const SizedBox(height: 18),
+              _SheetAction(icon: Icons.edit_rounded, label: 'Edit group', onTap: () => Navigator.pop(context, 'edit')),
+              const SizedBox(height: 10),
+              _SheetAction(
+                icon: Icons.delete_outline_rounded,
+                label: 'Delete group',
+                color: AppColors.danger,
+                onTap: () => Navigator.pop(context, 'delete'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (!mounted || choice == null) return;
+    if (choice == 'edit') {
+      Get.to(() => PlayersScreen(editGroup: group));
+      return;
+    }
+    final sure = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.surface,
@@ -42,87 +121,217 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
     );
-    if (delete == true) {
-      Get.find<GroupsController>().delete(group.id);
-      Get.snackbar('Group deleted', group.name, snackPosition: SnackPosition.BOTTOM);
+    if (sure == true) {
+      _groups.delete(group.id);
+      if (_selectedId == group.id) setState(() => _selectedId = null);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final groups = Get.find<GroupsController>();
-    final night = Get.find<NightController>();
     final sync = Get.find<SyncService>();
     return Scaffold(
+      endDrawer: const _MenuDrawer(),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                const Expanded(child: OddballWordmark()),
-                IconButton(
-                  tooltip: 'Settings',
-                  onPressed: () => Get.to(() => const SettingsScreen()),
-                  icon: const Icon(Icons.tune_rounded, size: 26, color: AppColors.muted),
+        child: Obx(() {
+          final groups = _groups.groups.toList();
+          final selected = _selected;
+          final nightOn = _night.active.value;
+          return CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 12, 0),
+                sliver: SliverToBoxAdapter(
+                  child: Row(
+                    children: [
+                      const Expanded(child: OddballWordmark()),
+                      Builder(
+                        builder: (context) => _RoundIconButton(
+                          icon: Icons.menu_rounded,
+                          tooltip: 'Menu',
+                          onTap: () => Scaffold.of(context).openEndDrawer(),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            Text('Party games for one phone. Pass it round, keep your secret, guess the rest.',
-                style: text.bodyLarge?.copyWith(color: AppColors.muted)),
-            const SizedBox(height: 10),
-            Obx(() => _SyncLine(status: sync.status.value)),
-            const SizedBox(height: 32),
-            Obx(() {
-              if (!night.active.value) return const SizedBox.shrink();
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: BigButton(
-                  label: 'Continue tonight (${night.players.length} players)',
-                  icon: Icons.play_arrow_rounded,
-                  onPressed: () => Get.to(() => GameHostScreen(gameKey: night.nextGame())),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+                sliver: SliverToBoxAdapter(child: _SyncLine(status: sync.status.value)),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+                sliver: SliverToBoxAdapter(
+                  child: _StartButton(
+                    title: nightOn ? 'CONTINUE TONIGHT' : 'START A GAME NIGHT',
+                    detail: nightOn
+                        ? '${_night.players.length} players · next game picked for you'
+                        : selected == null
+                            ? 'Add your players to begin'
+                            : '${selected.name} · ${selected.players.length} players',
+                    onTap: _startNight,
+                  ),
                 ),
-              );
-            }),
-            Obx(() => BigButton(
-                  label: groups.groups.isEmpty ? 'Start a game night' : 'New group',
-                  icon: groups.groups.isEmpty ? Icons.play_arrow_rounded : Icons.group_add_outlined,
-                  style: night.active.value || groups.groups.isNotEmpty ? BigButtonStyle.secondary : BigButtonStyle.primary,
-                  onPressed: () => Get.to(() => const PlayersScreen()),
-                )),
-            Obx(() {
-              if (groups.groups.isEmpty) return const SizedBox(height: 28);
-              return Padding(
-                padding: const EdgeInsets.only(top: 32, bottom: 28),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 26, 20, 10),
+                sliver: SliverToBoxAdapter(child: Text('Groups', style: text.titleLarge)),
+              ),
+              SliverToBoxAdapter(
+                child: SizedBox(
+                  height: 52,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    children: [
+                      for (final g in groups)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 10),
+                          child: _GroupChip(
+                            group: g,
+                            selected: g.id == selected?.id,
+                            onTap: () => setState(() => _selectedId = g.id),
+                            onLongPress: () => _groupOptions(g),
+                          ),
+                        ),
+                      _NewGroupChip(onTap: () => Get.to(() => const PlayersScreen())),
+                    ],
+                  ),
+                ),
+              ),
+              if (groups.isNotEmpty)
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+                  sliver: SliverToBoxAdapter(child: Text('Hold a group to edit it.', style: text.bodyMedium?.copyWith(fontSize: 13))),
+                ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 26, 20, 12),
+                sliver: SliverToBoxAdapter(child: Text('Pick a game', style: text.titleLarge)),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+                sliver: SliverGrid.builder(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 14,
+                    crossAxisSpacing: 14,
+                    childAspectRatio: 0.86,
+                  ),
+                  itemCount: GameCatalog.all.length,
+                  itemBuilder: (context, i) {
+                    final game = GameCatalog.all[i];
+                    return _GameTile(game: game, onTap: () => _playGame(game));
+                  },
+                ),
+              ),
+            ],
+          );
+        }),
+      ),
+    );
+  }
+}
+
+/// The main action: a chunky red-orange block with a solid darker lip.
+class _StartButton extends StatelessWidget {
+  const _StartButton({required this.title, required this.detail, required this.onTap});
+
+  final String title;
+  final String detail;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return PressScale(
+      onTap: onTap,
+      semanticsLabel: '$title. $detail',
+      child: Container(
+        decoration: BoxDecoration(color: AppColors.primaryShade, borderRadius: BorderRadius.circular(26)),
+        padding: const EdgeInsets.only(bottom: 6),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(20, 18, 16, 18),
+          decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(26)),
+          child: Row(
+            children: [
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Your groups', style: text.titleLarge),
-                    const SizedBox(height: 2),
-                    Text('Tap a group to start. Hold to edit.', style: text.bodyMedium),
-                    const SizedBox(height: 12),
-                    for (var i = 0; i < groups.groups.length; i++)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
-                        child: _GroupTile(
-                          group: groups.groups[i],
-                          onTap: () => _startWith(groups.groups[i]),
-                          onEdit: () => Get.to(() => PlayersScreen(editGroup: groups.groups[i])),
-                          onDelete: () => _confirmDelete(context, groups.groups[i]),
-                        ),
-                      ),
+                    Text(title,
+                        style: const TextStyle(
+                            fontFamily: AppTheme.font, fontSize: 24, fontWeight: FontWeight.w800, color: Colors.white, height: 1.05)),
+                    const SizedBox(height: 6),
+                    Text(detail,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            fontFamily: AppTheme.font, fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFFFFE3D9))),
                   ],
                 ),
-              );
-            }),
-            _MenuList(items: [
-              _MenuItem(Icons.grid_view_rounded, 'All games', 'Pick one game yourselves', () => Get.to(() => const LibraryScreen())),
-              _MenuItem(Icons.style_outlined, 'Word packs', 'Your own words, shared by code', () => Get.to(() => const PacksScreen())),
-              _MenuItem(Icons.emoji_events_outlined, 'History', 'Past nights and winners', () => Get.to(() => const HistoryScreen())),
-            ]),
+              ),
+              Container(
+                width: 52,
+                height: 52,
+                decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                child: const Icon(Icons.play_arrow_rounded, color: AppColors.primary, size: 34),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GroupChip extends StatelessWidget {
+  const _GroupChip({required this.group, required this.selected, required this.onTap, required this.onLongPress});
+
+  final PlayerGroup group;
+  final bool selected;
+  final VoidCallback onTap;
+  final VoidCallback onLongPress;
+
+  @override
+  Widget build(BuildContext context) {
+    final shown = group.players.take(3).toList();
+    return PressScale(
+      onTap: onTap,
+      onLongPress: onLongPress,
+      semanticsLabel: '${group.name}${selected ? ', selected' : ''}',
+      child: AnimatedContainer(
+        duration: Motion.of(context, Motion.quick),
+        curve: Motion.easeOut,
+        padding: const EdgeInsets.fromLTRB(8, 6, 16, 6),
+        decoration: BoxDecoration(
+          color: selected ? AppColors.ink : AppColors.surface,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: selected ? AppColors.ink : AppColors.outline, width: 1.5),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: 24.0 + (shown.length - 1) * 14,
+              height: 28,
+              child: Stack(
+                children: [
+                  for (var i = 0; i < shown.length; i++)
+                    Positioned(left: i * 14.0, top: 2, child: PlayerAvatar(name: shown[i].name, size: 24)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              group.name,
+              style: TextStyle(
+                fontFamily: AppTheme.font,
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+                color: selected ? Colors.white : AppColors.ink,
+              ),
+            ),
           ],
         ),
       ),
@@ -130,7 +339,210 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-/// One quiet line under the tagline: a dot that says online or offline, then the detail.
+class _NewGroupChip extends StatelessWidget {
+  const _NewGroupChip({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return PressScale(
+      onTap: onTap,
+      semanticsLabel: 'New group',
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: AppColors.surfaceHigh,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: AppColors.outline, width: 1.5),
+        ),
+        child: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.add_rounded, size: 20, color: AppColors.ink),
+            SizedBox(width: 6),
+            Text('New group', style: TextStyle(fontFamily: AppTheme.font, fontSize: 15, fontWeight: FontWeight.w800)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One game: its illustration, its colour on the name label, and the player count.
+class _GameTile extends StatelessWidget {
+  const _GameTile({required this.game, required this.onTap});
+
+  final GameInfo game;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = GameStyle.of(game.key);
+    final players = game.isDuo ? '2 players' : '${game.minPlayers}–${game.maxPlayers}';
+    return PressScale(
+      onTap: onTap,
+      semanticsLabel: '${game.name}, $players',
+      child: Container(
+        decoration: BoxDecoration(color: AppColors.ink, borderRadius: BorderRadius.circular(26)),
+        padding: const EdgeInsets.only(bottom: 5),
+        child: Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: style.color,
+            borderRadius: BorderRadius.circular(26),
+            border: Border.all(color: AppColors.ink, width: 2.5),
+          ),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(GameStyle.tileArt(game.key), fit: BoxFit.cover, cacheWidth: 400),
+              Positioned(
+                left: 0,
+                top: 0,
+                right: 28,
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
+                  decoration: BoxDecoration(
+                    color: style.color,
+                    borderRadius: const BorderRadius.only(bottomRight: Radius.circular(18)),
+                  ),
+                  child: Text(
+                    game.name.toUpperCase(),
+                    maxLines: 2,
+                    style: TextStyle(
+                      fontFamily: AppTheme.font,
+                      fontSize: 14,
+                      height: 1.05,
+                      fontWeight: FontWeight.w800,
+                      color: style.ink,
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 10,
+                bottom: 10,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(999)),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.person_rounded, size: 14, color: AppColors.ink),
+                      const SizedBox(width: 3),
+                      Text(players,
+                          style: const TextStyle(fontFamily: AppTheme.font, fontSize: 12, fontWeight: FontWeight.w800)),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RoundIconButton extends StatelessWidget {
+  const _RoundIconButton({required this.icon, required this.tooltip, required this.onTap});
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: PressScale(
+        onTap: onTap,
+        semanticsLabel: tooltip,
+        child: Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.outline, width: 1.5),
+          ),
+          child: Icon(icon, color: AppColors.ink, size: 26),
+        ),
+      ),
+    );
+  }
+}
+
+/// The burger menu: the places you visit rarely.
+class _MenuDrawer extends StatelessWidget {
+  const _MenuDrawer();
+
+  @override
+  Widget build(BuildContext context) {
+    void go(Widget Function() page) {
+      Navigator.pop(context);
+      Get.to(page);
+    }
+
+    return Drawer(
+      backgroundColor: AppColors.background,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(28))),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Menu', style: Theme.of(context).textTheme.headlineMedium),
+              const SizedBox(height: 18),
+              _SheetAction(icon: Icons.style_rounded, label: 'Word packs', onTap: () => go(() => const PacksScreen())),
+              const SizedBox(height: 10),
+              _SheetAction(icon: Icons.emoji_events_rounded, label: 'History', onTap: () => go(() => const HistoryScreen())),
+              const SizedBox(height: 10),
+              _SheetAction(icon: Icons.tune_rounded, label: 'Settings', onTap: () => go(() => const SettingsScreen())),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SheetAction extends StatelessWidget {
+  const _SheetAction({required this.icon, required this.label, required this.onTap, this.color = AppColors.ink});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return PressScale(
+      onTap: onTap,
+      semanticsLabel: label,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: AppColors.outline, width: 1.5),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: color),
+            const SizedBox(width: 14),
+            Text(label, style: TextStyle(fontFamily: AppTheme.font, fontSize: 17, fontWeight: FontWeight.w800, color: color)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One quiet line under the header: a dot that says online or offline, then the detail.
 class _SyncLine extends StatelessWidget {
   const _SyncLine({required this.status});
 
@@ -148,127 +560,10 @@ class _SyncLine extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         Expanded(
-          child: Text(status, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 13)),
+          child: Text(status,
+              maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 13)),
         ),
       ],
-    );
-  }
-}
-
-class _MenuItem {
-  const _MenuItem(this.icon, this.label, this.detail, this.onTap);
-
-  final IconData icon;
-  final String label;
-  final String detail;
-  final VoidCallback onTap;
-}
-
-/// The secondary places, as one card of rows instead of a row of look-alike tiles.
-class _MenuList extends StatelessWidget {
-  const _MenuList({required this.items});
-
-  final List<_MenuItem> items;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.outline.withValues(alpha: 0.6)),
-      ),
-      child: Column(
-        children: [
-          for (var i = 0; i < items.length; i++) ...[
-            if (i > 0) const Divider(height: 1, indent: 64, color: AppColors.outline),
-            PressScale(
-              onTap: items[i].onTap,
-              semanticsLabel: items[i].label,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                child: Row(
-                  children: [
-                    Icon(items[i].icon, color: AppColors.primary, size: 26),
-                    const SizedBox(width: 22),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(items[i].label, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-                          Text(items[i].detail, style: text.bodyMedium?.copyWith(fontSize: 13)),
-                        ],
-                      ),
-                    ),
-                    const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _GroupTile extends StatelessWidget {
-  const _GroupTile({required this.group, required this.onTap, required this.onEdit, required this.onDelete});
-
-  final PlayerGroup group;
-  final VoidCallback onTap;
-  final VoidCallback onEdit;
-  final VoidCallback onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    return PressScale(
-      onTap: onTap,
-      onLongPress: onEdit,
-      semanticsLabel: 'Play with ${group.name}',
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppColors.outline.withValues(alpha: 0.6)),
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 76,
-              height: 36,
-              child: Stack(
-                children: [
-                  for (var i = 0; i < group.players.length && i < 3; i++)
-                    Positioned(left: i * 20.0, child: PlayerAvatar(name: group.players[i].name, size: 36)),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(group.name, style: Theme.of(context).textTheme.titleLarge),
-                  Text(group.players.map((p) => p.name).join(', '),
-                      maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodyMedium),
-                ],
-              ),
-            ),
-            PopupMenuButton<String>(
-              tooltip: 'Group options',
-              color: AppColors.surfaceHigh,
-              onSelected: (choice) => choice == 'edit' ? onEdit() : onDelete(),
-              itemBuilder: (_) => const [
-                PopupMenuItem(value: 'edit', child: Text('Edit')),
-                PopupMenuItem(value: 'delete', child: Text('Delete')),
-              ],
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

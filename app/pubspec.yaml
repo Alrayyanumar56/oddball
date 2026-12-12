@@ -33,6 +33,8 @@ flutter:
     - assets/content/
     - assets/content/decks/
     - assets/brand/
+    - assets/art/tiles/
+    - assets/art/scenes/
   fonts:
     - family: Bricolage
       fonts:
