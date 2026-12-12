@@ -710,7 +710,7 @@
     {
       "id": "food-lollipop",
       "text": "Lollipop",
-      "tier": "normal",
+      "tier": "wild",
       "regions": [
         "*"
       ],
@@ -1089,8 +1089,175 @@
       "familySafe": true
     },
     {
-      "id": "food-an-invisible-sandwich",
-      "text": "An invisible sandwich",
+      "id": "food-hot-cheetos",
+      "text": "Hot Cheetos",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-mountain-dew-code-red",
+      "text": "Mountain Dew Code Red",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-a-big-mac-with-no-bun",
+      "text": "A Big Mac with no bun",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-gulab-jamun-with-ice-cream",
+      "text": "Gulab jamun with ice cream",
+      "tier": "wild",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-paan",
+      "text": "Paan",
+      "tier": "wild",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-rooh-afza",
+      "text": "Rooh Afza",
+      "tier": "wild",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-bournvita",
+      "text": "Bournvita",
+      "tier": "wild",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-kurkure",
+      "text": "Kurkure",
+      "tier": "wild",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-pop-tarts",
+      "text": "Pop-Tarts",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-pickle-juice",
+      "text": "Pickle juice",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-chicken-parm-big-crispy",
+      "text": "Chicken Parm Big Crispy",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-honey-straight-from-the-jar",
+      "text": "Honey straight from the jar",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-a-single-grape",
+      "text": "A single grape",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-cold-leftover-pizza",
+      "text": "Cold leftover pizza",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-shezan-mango-juice",
+      "text": "Shezan mango juice",
+      "tier": "wild",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-nimko",
+      "text": "Nimko",
+      "tier": "wild",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-krabby-patty",
+      "text": "Krabby Patty",
       "tier": "chaos",
       "regions": [
         "*"
@@ -1099,8 +1266,8 @@
       "familySafe": true
     },
     {
-      "id": "food-pizza-delivered-by-a-pigeon",
-      "text": "Pizza delivered by a pigeon",
+      "id": "food-butterbeer",
+      "text": "Butterbeer",
       "tier": "chaos",
       "regions": [
         "*"
@@ -1109,8 +1276,8 @@
       "familySafe": true
     },
     {
-      "id": "food-a-burger-the-size-of-a-car",
-      "text": "A burger the size of a car",
+      "id": "food-scooby-snacks",
+      "text": "Scooby Snacks",
       "tier": "chaos",
       "regions": [
         "*"
@@ -1119,8 +1286,8 @@
       "familySafe": true
     },
     {
-      "id": "food-toothpaste-flavoured-ice-cream",
-      "text": "Toothpaste-flavoured ice cream",
+      "id": "food-lembas-bread",
+      "text": "Lembas bread",
       "tier": "chaos",
       "regions": [
         "*"
@@ -1129,8 +1296,8 @@
       "familySafe": true
     },
     {
-      "id": "food-cereal-with-orange-juice-instead-of-milk",
-      "text": "Cereal with orange juice instead of milk",
+      "id": "food-popeye-s-spinach",
+      "text": "Popeye's spinach",
       "tier": "chaos",
       "regions": [
         "*"
@@ -1139,8 +1306,28 @@
       "familySafe": true
     },
     {
-      "id": "food-soup-you-eat-with-a-fork",
-      "text": "Soup you eat with a fork",
+      "id": "food-remy-s-ratatouille",
+      "text": "Remy's ratatouille",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-a-senzu-bean",
+      "text": "A Senzu bean",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-chocolate-frog-from-hogwarts",
+      "text": "Chocolate Frog from Hogwarts",
       "tier": "chaos",
       "regions": [
         "*"

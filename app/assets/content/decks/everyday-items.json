@@ -1008,8 +1008,190 @@
       "familySafe": true
     },
     {
-      "id": "everyday-items-a-spoon-with-holes-in-it",
-      "text": "A spoon with holes in it",
+      "id": "everyday-items-vaseline",
+      "text": "Vaseline",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-gta-6-case",
+      "text": "GTA 6 case",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-airpods-just-one",
+      "text": "AirPods (just one)",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-a-single-sock",
+      "text": "A single sock",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-nokia-3310",
+      "text": "Nokia 3310",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-vicks-vaporub",
+      "text": "Vicks VapoRub",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-tiger-balm",
+      "text": "Tiger Balm",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-a-broken-charger",
+      "text": "A broken charger",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-fevicol",
+      "text": "Fevicol",
+      "tier": "wild",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-dettol",
+      "text": "Dettol",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-hajmola",
+      "text": "Hajmola",
+      "tier": "wild",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-the-tv-remote",
+      "text": "The TV remote",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-ps5-controller",
+      "text": "PS5 controller",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-stanley-cup",
+      "text": "Stanley cup",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-labubu",
+      "text": "Labubu",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-rubik-s-cube",
+      "text": "Rubik's cube",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-mouse",
+      "text": "Mouse",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-expired-coupon",
+      "text": "Expired coupon",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-infinity-gauntlet",
+      "text": "Infinity Gauntlet",
       "tier": "chaos",
       "regions": [
         "*"
@@ -1018,8 +1200,8 @@
       "familySafe": true
     },
     {
-      "id": "everyday-items-a-remote-control-for-the-sun",
-      "text": "A remote control for the sun",
+      "id": "everyday-items-thor-s-hammer",
+      "text": "Thor's hammer",
       "tier": "chaos",
       "regions": [
         "*"
@@ -1028,8 +1210,8 @@
       "familySafe": true
     },
     {
-      "id": "everyday-items-a-ladder-to-the-moon",
-      "text": "A ladder to the Moon",
+      "id": "everyday-items-harry-potter-s-wand",
+      "text": "Harry Potter's wand",
       "tier": "chaos",
       "regions": [
         "*"
@@ -1038,8 +1220,8 @@
       "familySafe": true
     },
     {
-      "id": "everyday-items-glasses-with-windshield-wipers",
-      "text": "Glasses with windshield wipers",
+      "id": "everyday-items-the-one-ring",
+      "text": "The One Ring",
       "tier": "chaos",
       "regions": [
         "*"
@@ -1048,8 +1230,8 @@
       "familySafe": true
     },
     {
-      "id": "everyday-items-a-pillow-made-of-bricks",
-      "text": "A pillow made of bricks",
+      "id": "everyday-items-captain-america-s-shield",
+      "text": "Captain America's shield",
       "tier": "chaos",
       "regions": [
         "*"
@@ -1058,8 +1240,28 @@
       "familySafe": true
     },
     {
-      "id": "everyday-items-an-umbrella-that-only-works-indoors",
-      "text": "An umbrella that only works indoors",
+      "id": "everyday-items-a-pok-ball",
+      "text": "A Poké Ball",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-doraemon-s-anywhere-door",
+      "text": "Doraemon's Anywhere Door",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-a-nimbus-2000",
+      "text": "A Nimbus 2000",
       "tier": "chaos",
       "regions": [
         "*"
