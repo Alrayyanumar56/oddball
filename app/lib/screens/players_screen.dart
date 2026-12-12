@@ -83,7 +83,7 @@ class _PlayersScreenState extends State<PlayersScreen> {
       return;
     }
     if (_editing) {
-      groups.update(widget.editGroup!.copyWith(name: _groupController.text.trim(), players: _players));
+      groups.updateGroup(widget.editGroup!.copyWith(name: _groupController.text.trim(), players: _players));
       Get.back();
       Get.snackbar('Group saved', _groupController.text.trim(), snackPosition: SnackPosition.BOTTOM);
       return;

@@ -32,7 +32,7 @@ class GroupsController extends GetxController {
     return group;
   }
 
-  void update(PlayerGroup group) {
+  void updateGroup(PlayerGroup group) {
     final index = groups.indexWhere((g) => g.id == group.id);
     if (index < 0) return;
     groups[index] = group.copyWith(updatedAt: DateTime.now());
