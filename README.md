@@ -1,5 +1,7 @@
 # Oddball
 
+![Oddball](docs/brand/wordmark.png)
+
 Turn any gathering into a game night on one phone. Add names, tap Play, and the app deals secrets, runs turns, scores rounds and picks the next game.
 
 > Mobile Application Development, Project 2 (Fall 2026), Riphah International University.
@@ -58,3 +60,4 @@ _Added after the first device run._
 - SDLC document (requirements, design, diagrams, test plan): linked from [`docs/README.md`](docs/README.md)
 - Course requirement mapping: [`docs/course-requirements.md`](docs/course-requirements.md)
 - Report material and CCPC matrix: [`docs/report-notes.md`](docs/report-notes.md)
+- Design (Figma file, tokens, logo): [`docs/design.md`](docs/design.md)
