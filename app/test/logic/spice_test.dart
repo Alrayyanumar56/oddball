@@ -4,82 +4,50 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:oddball/logic/spice.dart';
 import 'package:oddball/models/content.dart';
 
+Map<Tier, double> shares(Spice spice, {int rounds = 20000, int seed = 11}) {
+  final rng = Random(seed);
+  final counts = {for (final t in Tier.values) t: 0};
+  for (var i = 0; i < rounds; i++) {
+    final round = spice.startRound();
+    final tier = round.pickTier(rng, playerId: 'p${i % 6}');
+    counts[tier] = counts[tier]! + 1;
+    round.finish();
+  }
+  return {for (final e in counts.entries) e.key: e.value / rounds};
+}
+
 void main() {
-  test('starts low and rises by 0.1 per block up to 1', () {
+  test('wild and chaos show up from the very first round, with no warm-up', () {
+    final s = shares(Spice());
+    expect(s[Tier.chaos], closeTo(Spice.chaosShare, 0.015));
+    expect(s[Tier.wild], closeTo(Spice.wildShare, 0.015));
+  });
+
+  test('the odds do not change as blocks finish', () {
     final spice = Spice();
-    expect(spice.level, closeTo(0.3, 1e-9));
-    for (var i = 0; i < 20; i++) {
+    final before = shares(spice, seed: 3);
+    for (var i = 0; i < 10; i++) {
       spice.blockFinished();
     }
-    expect(spice.level, closeTo(1.0, 1e-9));
+    final after = shares(spice, seed: 3);
+    expect(after[Tier.chaos], closeTo(before[Tier.chaos]!, 1e-9));
   });
 
-  test('family mode caps the level at 0.6', () {
-    final spice = Spice(familyMode: true);
-    for (var i = 0; i < 20; i++) {
-      spice.blockFinished();
-    }
-    expect(spice.level, closeTo(0.6, 1e-9));
-  });
-
-  test('tier shares follow the level', () {
-    final spice = Spice()..level = 0.4;
-    final rng = Random(11);
-    var wild = 0;
-    const rounds = 20000;
-    for (var i = 0; i < rounds; i++) {
-      final round = spice.startRound();
-      if (round.pickTier(rng, playerId: 'p${i % 6}') == Tier.wild) wild++;
-      round.finish();
-    }
-    // Below the pity threshold the shares are the plain formula: wild = 0.15 x 0.4 = 6%.
-    expect(wild / rounds, closeTo(0.06, 0.015));
-  });
-
-  test('allows at most one chaos card per round', () {
-    final spice = Spice()..level = 1.0;
+  test('two players in the same round can both get chaos', () {
+    final spice = Spice();
     final rng = Random(12);
-    for (var r = 0; r < 200; r++) {
+    var doubleChaos = false;
+    for (var r = 0; r < 500 && !doubleChaos; r++) {
       final round = spice.startRound();
-      var chaos = 0;
-      for (var p = 0; p < 10; p++) {
-        if (round.pickTier(rng, playerId: 'p$p') == Tier.chaos) chaos++;
-      }
-      expect(chaos, lessThanOrEqualTo(1));
+      final a = round.pickTier(rng, playerId: 'a');
+      final b = round.pickTier(rng, playerId: 'b');
+      doubleChaos = a == Tier.chaos && b == Tier.chaos;
     }
+    expect(doubleChaos, isTrue);
   });
 
-  test('never gives the same player chaos in two rounds running', () {
-    final spice = Spice()..level = 1.0;
-    final rng = Random(13);
-    String? lastChaosPlayer;
-    for (var r = 0; r < 500; r++) {
-      final round = spice.startRound();
-      final tier = round.pickTier(rng, playerId: 'solo');
-      if (tier == Tier.chaos) {
-        expect(lastChaosPlayer, isNot('solo'));
-        lastChaosPlayer = 'solo';
-      } else {
-        lastChaosPlayer = null;
-      }
-      round.finish();
-    }
-  });
-
-  test('guarantees chaos after four quiet rounds when spicy', () {
-    final spice = Spice()..level = 0.8;
-    final rng = Random(14);
-    var quiet = 0;
-    for (var r = 0; r < 300; r++) {
-      final round = spice.startRound();
-      final tier = round.pickTier(rng, playerId: 'p${r % 5}');
-      round.finish();
-      if (tier == Tier.chaos) {
-        quiet = 0;
-      } else {
-        quiet++;
-      }
-      expect(quiet, lessThanOrEqualTo(Spice.pityRounds));
-    }
+  test('family mode gives fewer chaos cards', () {
+    final s = shares(Spice(familyMode: true));
+    expect(s[Tier.chaos], closeTo(Spice.familyChaosShare, 0.015));
   });
 }
