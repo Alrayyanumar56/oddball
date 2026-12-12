@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
+import '../logic/undercover.dart';
 import '../services/api_client.dart';
 import '../services/storage_service.dart';
 
@@ -21,6 +22,9 @@ class SettingsController extends GetxController {
   final haptics = true.obs;
   final apiBaseUrl = ApiClient.defaultBaseUrl.obs;
 
+  /// Odd One Out: may Mr. White give the first clue? Off unless the group changes it.
+  final whiteFirst = WhiteFirst.off.obs;
+
   /// Locales whose content can be dealt.
   Set<String> get locales => romanUrdu.value ? {'en', 'ur-Latn'} : {'en'};
 
@@ -32,6 +36,7 @@ class SettingsController extends GetxController {
       familyMode.value = (saved['familyMode'] as bool?) ?? false;
       haptics.value = (saved['haptics'] as bool?) ?? true;
       apiBaseUrl.value = (saved['apiBaseUrl'] as String?) ?? ApiClient.defaultBaseUrl;
+      whiteFirst.value = WhiteFirst.values.asNameMap()[saved['whiteFirst']] ?? WhiteFirst.off;
     } else {
       regionCode.value = _detectRegion();
       romanUrdu.value = regionCode.value == 'PK';
@@ -45,6 +50,7 @@ class SettingsController extends GetxController {
         'familyMode': familyMode.value,
         'haptics': haptics.value,
         'apiBaseUrl': apiBaseUrl.value,
+        'whiteFirst': whiteFirst.value.name,
       });
 
   void setRegion(String code) {
@@ -59,6 +65,11 @@ class SettingsController extends GetxController {
 
   void setFamilyMode(bool value) {
     familyMode.value = value;
+    save();
+  }
+
+  void setWhiteFirst(WhiteFirst value) {
+    whiteFirst.value = value;
     save();
   }
 
