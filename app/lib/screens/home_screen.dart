@@ -7,6 +7,7 @@ import '../controllers/night_controller.dart';
 import '../controllers/settings_controller.dart';
 import '../models/player.dart';
 import '../services/sync_service.dart';
+import '../widgets/oddball_logo.dart';
 import '../widgets/big_button.dart';
 import '../widgets/count_up_text.dart';
 import '../widgets/player_avatar.dart';
@@ -61,7 +62,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             Row(
               children: [
-                Expanded(child: Text('Party\nGames', style: text.displayLarge)),
+                const Expanded(child: OddballWordmark()),
                 IconButton(
                   tooltip: 'Settings',
                   onPressed: () => Get.to(() => const SettingsScreen()),
@@ -70,7 +71,7 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            Text('Turn any gathering into a game night on one phone.', style: text.bodyLarge?.copyWith(color: AppColors.muted)),
+            Text('Party games for one phone. Pass it round, keep your secret, guess the rest.', style: text.bodyLarge?.copyWith(color: AppColors.muted)),
             const SizedBox(height: 6),
             Obx(() => Text(sync.status.value, style: text.bodyMedium)),
             const SizedBox(height: 28),
@@ -211,7 +212,7 @@ class _Tile extends StatelessWidget {
           children: [
             Icon(icon, color: AppColors.primary, size: 28),
             const SizedBox(height: 8),
-            Text(label, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700)),
+            Text(label, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800)),
           ],
         ),
       ),
