@@ -327,7 +327,11 @@ class _ReverseAudioGameState extends State<ReverseAudioGame> {
               PhaseHeader(title: 'Who said it first?', body: '${_speaker.name} decides.'),
               const SizedBox(height: 20),
               PlayerPicker(
-                names: {for (final p in ctx.players.where((p) => p.id != _speaker.id && p.id != _copycat.id)) p.id: p.name},
+                names: {
+                  // With only two players the copycat is the one who guesses.
+                  for (final p in ctx.players.where((p) => p.id != _speaker.id && (ctx.players.length == 2 || p.id != _copycat.id)))
+                    p.id: p.name,
+                },
                 onPick: _guessed,
                 extraLabel: 'Nobody, actually',
                 onExtra: () => _guessed(null),
