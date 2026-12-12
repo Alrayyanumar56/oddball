@@ -13,8 +13,8 @@ import '../phase_switcher.dart';
 enum _Phase { passHider, hide, passPicker, pick, turnResult, end }
 
 /// Don't Eat the Poison (duo) and Poison Pass (group), SDLC 4.8.
-/// One player hides two poison cards among six; the next player picks cards
-/// one at a time and can stop whenever they like. Poison costs a life.
+/// One player hides four poison cards in a 6 by 4 board; the next player picks
+/// cards one at a time and can stop whenever they like. Poison costs a life.
 class PoisonGame extends StatefulWidget {
   const PoisonGame({super.key, required this.ctx});
 
@@ -27,8 +27,10 @@ class PoisonGame extends StatefulWidget {
 class _PoisonGameState extends State<PoisonGame> {
   GameContext get ctx => widget.ctx;
 
-  static const int cards = 6;
-  static const int bombs = 2;
+  static const int rows = 6;
+  static const int columns = 4;
+  static const int cards = rows * columns;
+  static const int bombs = 4;
   static const int startLives = 3;
 
   late final List<Player> _order = List.of(ctx.players)..shuffle(ctx.rng);
@@ -131,26 +133,42 @@ class _PoisonGameState extends State<PoisonGame> {
     );
   }
 
+  /// The board fills the space it is given: six rows of four, square cards.
   Widget _board({required bool hiding}) {
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: 3,
-      mainAxisSpacing: 12,
-      crossAxisSpacing: 12,
-      children: [
-        for (var i = 0; i < cards; i++)
-          _Card(
-            state: hiding
-                ? (_bombs.contains(i) ? _CardState.bomb : _CardState.hidden)
-                : !_opened.contains(i)
-                    ? _CardState.hidden
-                    : _bombs.contains(i)
-                        ? _CardState.bomb
-                        : _CardState.safe,
-            onTap: hiding ? () => _toggleBomb(i) : () => _open(i),
+    const gap = 8.0;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final side = ((box.maxWidth - gap * (columns - 1)) / columns)
+            .clamp(0.0, (box.maxHeight - gap * (rows - 1)) / rows)
+            .toDouble();
+        return Center(
+          child: SizedBox(
+            width: side * columns + gap * (columns - 1),
+            height: side * rows + gap * (rows - 1),
+            child: GridView.count(
+              physics: const NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.zero,
+              crossAxisCount: columns,
+              mainAxisSpacing: gap,
+              crossAxisSpacing: gap,
+              children: [
+                for (var i = 0; i < cards; i++)
+                  _Card(
+                    size: side,
+                    state: hiding
+                        ? (_bombs.contains(i) ? _CardState.bomb : _CardState.hidden)
+                        : !_opened.contains(i)
+                            ? _CardState.hidden
+                            : _bombs.contains(i)
+                                ? _CardState.bomb
+                                : _CardState.safe,
+                    onTap: hiding ? () => _toggleBomb(i) : () => _open(i),
+                  ),
+              ],
+            ),
           ),
-      ],
+        );
+      },
     );
   }
 
@@ -168,16 +186,19 @@ class _PoisonGameState extends State<PoisonGame> {
           padding: const EdgeInsets.all(24),
           child: Column(
             children: [
-              PhaseHeader(title: 'Hide $bombs poison cards', body: 'Tap two cards. ${_picker.name} will pick from these.'),
-              const SizedBox(height: 24),
-              _board(hiding: true),
-              const Spacer(),
+              PhaseHeader(
+                title: 'Hide $bombs poison cards',
+                body: 'Tap four cards (${_bombs.length} of $bombs). ${_picker.name} will pick from this board.',
+              ),
+              const SizedBox(height: 16),
+              Expanded(child: _board(hiding: true)),
+              const SizedBox(height: 16),
               BigButton(label: 'Done hiding', onPressed: _bombs.length == bombs ? () => _go(_Phase.passPicker) : null),
             ],
           ),
         );
       case _Phase.passPicker:
-        return PassPhoneGate(name: _picker.name, hint: 'Two of the six cards are poison.', onReady: () => _go(_Phase.pick));
+        return PassPhoneGate(name: _picker.name, hint: '$bombs of the $cards cards are poison. Stop whenever you like.', onReady: () => _go(_Phase.pick));
       case _Phase.pick:
         return Padding(
           padding: const EdgeInsets.all(24),
@@ -194,9 +215,9 @@ class _PoisonGameState extends State<PoisonGame> {
               ),
               const SizedBox(height: 8),
               Text('Safe cards this turn: $_turnSafe', style: text.titleMedium),
-              const SizedBox(height: 24),
-              _board(hiding: false),
-              const Spacer(),
+              const SizedBox(height: 16),
+              Expanded(child: _board(hiding: false)),
+              const SizedBox(height: 16),
               BigButton(
                 label: 'Stop and keep $_turnSafe',
                 style: BigButtonStyle.secondary,
@@ -268,9 +289,10 @@ class _PoisonGameState extends State<PoisonGame> {
 enum _CardState { hidden, safe, bomb }
 
 class _Card extends StatelessWidget {
-  const _Card({required this.state, required this.onTap});
+  const _Card({required this.state, required this.onTap, required this.size});
 
   final _CardState state;
+  final double size;
   final VoidCallback onTap;
 
   @override
@@ -286,8 +308,8 @@ class _Card extends StatelessWidget {
       child: AnimatedContainer(
         duration: Motion.of(context, Motion.reveal),
         curve: Motion.easeOut,
-        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(20)),
-        child: Icon(icon, size: 40, color: state == _CardState.hidden ? AppColors.muted : AppColors.background),
+        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(size * 0.22)),
+        child: Icon(icon, size: size * 0.45, color: state == _CardState.hidden ? AppColors.muted : AppColors.background),
       ),
     );
   }
