@@ -45,12 +45,23 @@ class _PoisonGameState extends State<PoisonGame> {
 
   List<Player> get _alive => _order.where((p) => (_lives[p.id] ?? 0) > 0).toList();
 
+  /// Fixed at the start of each turn, so a player losing their last life
+  /// does not shift who the screen is talking about mid-turn.
+  late Player _picker;
+  late Player _hider;
+
+  @override
+  void initState() {
+    super.initState();
+    _seatTurn();
+  }
+
   /// Pickers take turns among living players; the hider is the living player before them.
-  Player get _picker => _alive[_turn % _alive.length];
-  Player get _hider {
+  void _seatTurn() {
     final alive = _alive;
     final index = _turn % alive.length;
-    return alive[(index - 1 + alive.length) % alive.length];
+    _picker = alive[index];
+    _hider = alive[(index - 1 + alive.length) % alive.length];
   }
 
   void _go(_Phase phase) => setState(() => _phase = phase);
@@ -92,14 +103,17 @@ class _PoisonGameState extends State<PoisonGame> {
   }
 
   void _nextTurn() {
-    final pickerWasAlive = (_lives[_picker.id] ?? 0) > 0;
+    final pickerSurvived = (_lives[_picker.id] ?? 0) > 0;
     setState(() {
-      if (pickerWasAlive) _turn++;
+      // If the picker just died, the living list shrank and the same index
+      // already points at the next player, so the turn counter stays put.
+      if (pickerSurvived) _turn++;
       _bombs.clear();
       _opened.clear();
       _hitPoison = false;
       _turnSafe = 0;
       final done = _alive.length <= 1 || _turn >= _maxTurns;
+      if (!done) _seatTurn();
       _phase = done ? _Phase.end : _Phase.passHider;
     });
   }
