@@ -20,8 +20,9 @@ import 'number_text.dart';
 enum _Phase { passDeal, dealReveal, asking, hunt, huntResult, passDuel, duelGuess, results }
 
 /// Guess the Number, Everyone Holds format (SDLC 4.2, format B).
-/// Every player holds a number. Players question each other in laps; after
-/// each lap the group hunts for the richest or the poorest. A correct pick
+/// Every player holds a number. In each lap every player asks one question, and
+/// everyone else answers that same question in turn, so answers can be compared
+/// side by side. After each lap the group hunts for the richest or the poorest. A correct pick
 /// knocks that player out. The last two play a final guessing duel.
 class EveryoneHoldsGame extends StatefulWidget {
   const EveryoneHoldsGame({super.key, required this.ctx, required this.themeKey});
@@ -45,8 +46,9 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
   _Phase _phase = _Phase.passDeal;
   int _dealIndex = 0;
   int _lap = 0;
-  List<(Player asker, Player target)> _pairs = [];
-  int _pairIndex = 0;
+  List<Player> _askers = [];
+  int _askerIndex = 0;
+  String? _idea;
   bool _huntHigh = true;
   Player? _accused;
   bool _accusedCorrect = false;
@@ -72,11 +74,27 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
 
   void _go(_Phase phase) => setState(() => _phase = phase);
 
-  /// Each alive player asks one other alive player; nobody asks themselves.
+  /// Every alive player gets one turn to ask, in a fresh random order each lap.
   void _buildLap() {
-    final order = List.of(_alive)..shuffle(ctx.rng);
-    _pairs = [for (var i = 0; i < order.length; i++) (order[i], order[(i + 1) % order.length])];
-    _pairIndex = 0;
+    _askers = List.of(_alive)..shuffle(ctx.rng);
+    _askerIndex = 0;
+    _idea = null;
+  }
+
+  /// The players who answer the current question, starting with the one after the asker.
+  List<Player> get _answerers {
+    final asker = _askers[_askerIndex];
+    final start = _alive.indexWhere((p) => p.id == asker.id);
+    return [for (var i = 1; i < _alive.length; i++) _alive[(start + i) % _alive.length]];
+  }
+
+  /// A question idea for this theme, only when asked for.
+  void _suggest() {
+    var ideas = ctx.content.promptsFor(widget.themeKey, ctx.regionCode, ctx.familyMode);
+    if (ideas.isEmpty) ideas = ctx.content.promptsFor('number', ctx.regionCode, ctx.familyMode);
+    ideas.remove(_idea);
+    if (ideas.isEmpty) return;
+    setState(() => _idea = ideas[ctx.rng.nextInt(ideas.length)]);
   }
 
   void _afterDealReveal() {
@@ -91,9 +109,12 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
     }
   }
 
-  void _nextPair() {
-    if (_pairIndex < _pairs.length - 1) {
-      setState(() => _pairIndex++);
+  void _nextAsker() {
+    if (_askerIndex < _askers.length - 1) {
+      setState(() {
+        _askerIndex++;
+        _idea = null;
+      });
     } else {
       setState(() {
         _huntHigh = ctx.rng.nextBool();
@@ -172,7 +193,7 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
       title: 'Everyone holds: ${_theme.name}',
       progress: '${_alive.length} left',
       child: PhaseSwitcher(
-        phaseKey: '$_phase-$_dealIndex-$_lap-$_pairIndex-$_duelIndex',
+        phaseKey: '$_phase-$_dealIndex-$_lap-$_askerIndex-$_duelIndex',
         child: _body(context, high, low),
       ),
     );
@@ -216,42 +237,70 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
           ),
         );
       case _Phase.asking:
-        final (asker, target) = _pairs[_pairIndex];
-        return Padding(
+        final asker = _askers[_askerIndex];
+        final answerers = _answerers;
+        return SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               PhaseHeader(
                 title: 'Lap ${_lap + 1}',
-                body: 'One question each. Listen closely: after this lap you hunt for someone.',
+                body: 'Everyone asks one question. Everyone else answers it, one by one. Then you hunt.',
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 24),
               Container(
                 padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(24)),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: AppColors.outline),
+                ),
                 child: Column(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    PlayerAvatar(name: asker.name, size: 64),
+                    const SizedBox(height: 12),
+                    Text('${asker.name} asks everyone', textAlign: TextAlign.center, style: text.headlineMedium),
+                    const SizedBox(height: 16),
+                    Text('Answering in this order', style: text.bodyMedium),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      runSpacing: 8,
                       children: [
-                        PlayerAvatar(name: asker.name, size: 56),
-                        const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 12),
-                          child: Icon(Icons.arrow_forward_rounded, color: AppColors.muted, size: 32),
-                        ),
-                        PlayerAvatar(name: target.name, size: 56),
+                        for (var i = 0; i < answerers.length; i++)
+                          Container(
+                            padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
+                            decoration: BoxDecoration(color: AppColors.surfaceHigh, borderRadius: BorderRadius.circular(999)),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                PlayerAvatar(name: answerers[i].name, size: 28),
+                                const SizedBox(width: 8),
+                                Text('${i + 1}. ${answerers[i].name}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                              ],
+                            ),
+                          ),
                       ],
                     ),
-                    const SizedBox(height: 16),
-                    Text('${asker.name} asks ${target.name}', textAlign: TextAlign.center, style: text.headlineMedium),
                   ],
                 ),
               ),
+              const SizedBox(height: 16),
+              if (_idea != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text('Try: "$_idea"', textAlign: TextAlign.center, style: text.titleMedium),
+                ),
+              BigButton(label: 'Stuck? Suggest a question', style: BigButtonStyle.ghost, compact: true, onPressed: _suggest),
               const SizedBox(height: 12),
-              Text('Question ${_pairIndex + 1} of ${_pairs.length}', textAlign: TextAlign.center, style: text.bodyMedium),
-              const Spacer(),
-              BigButton(label: _pairIndex < _pairs.length - 1 ? 'Next question' : 'Start the hunt', onPressed: _nextPair),
+              Text('Asker ${_askerIndex + 1} of ${_askers.length}', textAlign: TextAlign.center, style: text.bodyMedium),
+              const SizedBox(height: 24),
+              BigButton(
+                label: _askerIndex < _askers.length - 1 ? 'Everyone answered' : 'Start the hunt',
+                onPressed: _nextAsker,
+              ),
             ],
           ),
         );

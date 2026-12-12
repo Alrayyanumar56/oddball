@@ -8,8 +8,8 @@ import 'everyone_holds_game.dart';
 import 'hot_seat_game.dart';
 
 /// Guess the Number is one game with four themes and two formats.
-/// The start card offers a theme with "Mix" already picked, so a group can
-/// change it with one tap or just press Start. The format is chosen for them.
+/// The start card offers both choices with sensible picks already made, so a
+/// group can change them with one tap each or just press Start.
 class GuessNumberGame extends StatefulWidget {
   const GuessNumberGame({super.key, required this.ctx});
 
@@ -22,16 +22,11 @@ class GuessNumberGame extends StatefulWidget {
 }
 
 class _GuessNumberGameState extends State<GuessNumberGame> {
-  late final bool _everyoneHolds;
+  /// Everyone Holds needs at least three players: one asks, two answer.
+  late final bool _canEveryoneHold = widget.ctx.players.length >= 3;
+  bool _everyoneHolds = false;
   String _choice = 'mix';
   List<String>? _themes;
-
-  @override
-  void initState() {
-    super.initState();
-    // Everyone Holds needs at least four players to have a real hunt.
-    _everyoneHolds = widget.ctx.players.length >= 4 && widget.ctx.rng.nextDouble() < 0.4;
-  }
 
   void _start() {
     final themes = _choice == 'mix'
@@ -56,11 +51,24 @@ class _GuessNumberGameState extends State<GuessNumberGame> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              _everyoneHolds ? 'Everyone gets a number. Find out who has what.' : 'One of you gets a number. Everyone else hunts it.',
-              style: text.headlineMedium,
-            ),
-            const SizedBox(height: 28),
+            Text('Pick how you play', style: text.headlineMedium),
+            const SizedBox(height: 24),
+            if (_canEveryoneHold) ...[
+              OptionChips<bool>(
+                label: 'Format',
+                options: const {false: 'One holds, all guess', true: 'Everyone holds'},
+                value: _everyoneHolds,
+                onChanged: (v) => setState(() => _everyoneHolds = v),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                _everyoneHolds
+                    ? 'Everyone gets a secret number. Ask questions, compare answers, hunt the highest or lowest.'
+                    : 'One of you gets a secret number. Everyone else asks questions and guesses it.',
+                style: text.bodyMedium,
+              ),
+              const SizedBox(height: 28),
+            ],
             OptionChips<String>(
               label: 'Theme',
               options: const {'mix': 'Mix', 'money': 'Money', 'salary': 'Salary', 'age': 'Age', 'weight': 'Weight'},
