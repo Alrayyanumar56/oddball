@@ -76,7 +76,7 @@ class NumberGenerator {
     switch (kind) {
       case UnitKind.years:
       case UnitKind.plain:
-        return max(0, value.roundToDouble());
+        return max(0.0, value.roundToDouble());
       case UnitKind.weight:
         return value < 10 ? (value * 10).roundToDouble() / 10 : value.roundToDouble();
       case UnitKind.currency:
