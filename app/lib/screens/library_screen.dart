@@ -65,7 +65,7 @@ class LibraryScreen extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             game.isDuo ? '2 players' : '${game.minPlayers} to ${game.maxPlayers} players',
-                            style: const TextStyle(color: AppColors.teal, fontWeight: FontWeight.w700, fontSize: 13),
+                            style: const TextStyle(color: AppColors.teal, fontWeight: FontWeight.w800, fontSize: 13),
                           ),
                         ],
                       ),

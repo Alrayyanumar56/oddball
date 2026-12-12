@@ -314,9 +314,9 @@ class _AskCard extends StatelessWidget {
           Expanded(
             child: Text.rich(
               TextSpan(children: [
-                TextSpan(text: asker, style: const TextStyle(fontWeight: FontWeight.w900)),
+                TextSpan(text: asker, style: const TextStyle(fontWeight: FontWeight.w800)),
                 const TextSpan(text: ' asks '),
-                TextSpan(text: holder, style: const TextStyle(fontWeight: FontWeight.w900)),
+                TextSpan(text: holder, style: const TextStyle(fontWeight: FontWeight.w800)),
               ]),
               style: Theme.of(context).textTheme.headlineMedium,
             ),
@@ -357,7 +357,7 @@ class _GuessRow extends StatelessWidget {
               ],
             ),
           ),
-          Text('+$points', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.primary)),
+          Text('+$points', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.primary)),
         ],
       ),
     );

@@ -353,7 +353,7 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
                               ),
                             ),
                             Text('+${_scores[p.id] ?? 0}',
-                                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.primary)),
+                                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.primary)),
                           ],
                         ),
                       ),

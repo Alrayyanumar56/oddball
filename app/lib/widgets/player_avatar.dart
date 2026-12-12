@@ -10,16 +10,7 @@ class PlayerAvatar extends StatelessWidget {
   final String name;
   final double size;
 
-  static const List<Color> _palette = [
-    Color(0xFFFFC845),
-    Color(0xFF4FD1C5),
-    Color(0xFFFF8A65),
-    Color(0xFF9FA8FF),
-    Color(0xFF5BE49B),
-    Color(0xFFFF6FB5),
-    Color(0xFF64B5F6),
-    Color(0xFFE6EE9C),
-  ];
+  static const List<Color> _palette = AppColors.players;
 
   static Color colorFor(String name) => _palette[name.codeUnits.fold<int>(0, (a, b) => a + b) % _palette.length];
 
@@ -33,7 +24,7 @@ class PlayerAvatar extends StatelessWidget {
       decoration: BoxDecoration(color: colorFor(name), shape: BoxShape.circle),
       child: Text(
         initial,
-        style: TextStyle(color: AppColors.background, fontSize: size * 0.45, fontWeight: FontWeight.w900),
+        style: TextStyle(color: AppColors.background, fontSize: size * 0.45, fontWeight: FontWeight.w800),
       ),
     );
   }

@@ -135,7 +135,7 @@ class _MathRushGameState extends State<MathRushGame> {
                       child: Container(
                         alignment: Alignment.center,
                         decoration: BoxDecoration(color: AppColors.surfaceHigh, borderRadius: BorderRadius.circular(20)),
-                        child: Text('$option', style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900)),
+                        child: Text('$option', style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800)),
                       ),
                     ),
                 ],
@@ -179,7 +179,7 @@ class _MathRushGameState extends State<MathRushGame> {
                               PlayerAvatar(name: p.name, size: 36),
                               const SizedBox(width: 12),
                               Expanded(child: Text(p.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
-                              Text('${_scores[p.id]}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.primary)),
+                              Text('${_scores[p.id]}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.primary)),
                             ],
                           ),
                         ),

@@ -67,7 +67,7 @@ class _GameHostScreenState extends State<GameHostScreen> {
                           height: 32,
                           alignment: Alignment.center,
                           decoration: const BoxDecoration(color: AppColors.surfaceHigh, shape: BoxShape.circle),
-                          child: Text('${i + 1}', style: const TextStyle(fontWeight: FontWeight.w900)),
+                          child: Text('${i + 1}', style: const TextStyle(fontWeight: FontWeight.w800)),
                         ),
                         const SizedBox(width: 14),
                         Expanded(child: Text(game.rules[i], style: text.titleMedium)),

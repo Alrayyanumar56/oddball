@@ -84,7 +84,7 @@ class _MathDuelGameState extends State<MathDuelGame> {
                           color: _locked[player] ? AppColors.outline : AppColors.surfaceHigh,
                           borderRadius: BorderRadius.circular(16),
                         ),
-                        child: Text('$option', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900)),
+                        child: Text('$option', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
                       ),
                     ),
                   ),

@@ -177,7 +177,7 @@ class _StopTimerGameState extends State<StopTimerGame> with SingleTickerProvider
                   alignment: Alignment.center,
                   decoration: BoxDecoration(shape: BoxShape.circle, color: running ? AppColors.danger : AppColors.primary),
                   child: Text(running ? 'STOP' : 'START',
-                      style: TextStyle(fontSize: 34, fontWeight: FontWeight.w900, color: running ? Colors.white : AppColors.onPrimary)),
+                      style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: running ? Colors.white : AppColors.onPrimary)),
                 ),
               ),
               const Spacer(),
