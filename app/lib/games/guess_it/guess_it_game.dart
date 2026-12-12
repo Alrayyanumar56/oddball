@@ -117,10 +117,13 @@ class _GuessItGameState extends State<GuessItGame> {
     }
   }
 
-  /// One question idea at a time, only when asked for. Ideas come from the
-  /// general question list, never from the secret item, so they cannot give it away.
+  /// One question idea at a time, only when asked for. Ideas come from this deck's own
+  /// question list (a job gets job questions, a brand gets brand questions), never from
+  /// the secret item, so they cannot give it away. Custom packs use the general list.
   void _suggest() {
-    final ideas = ctx.content.promptsFor('guess-it', ctx.regionCode, ctx.familyMode)..remove(_idea);
+    var ideas = ctx.content.promptsFor('guess-it:$_deckKey', ctx.regionCode, ctx.familyMode);
+    if (ideas.isEmpty) ideas = ctx.content.promptsFor('guess-it', ctx.regionCode, ctx.familyMode);
+    ideas.remove(_idea);
     if (ideas.isEmpty) return;
     setState(() => _idea = ideas[ctx.rng.nextInt(ideas.length)]);
   }

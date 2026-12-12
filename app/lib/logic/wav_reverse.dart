@@ -26,7 +26,9 @@ class WavInfo {
       if (id == 'fmt ' && body + 14 <= bytes.length) {
         blockAlign = view.getUint16(body + 12, Endian.little);
       } else if (id == 'data') {
-        final length = (body + size <= bytes.length) ? size : bytes.length - body;
+        // A recorder that never finalised its header leaves the size as 0 or 0xFFFFFFFF.
+        // Either way the samples run to the end of the file.
+        final length = (size == 0 || body + size > bytes.length) ? bytes.length - body : size;
         return WavInfo(dataOffset: body, dataLength: length - length % blockAlign, blockAlign: blockAlign);
       }
       // Chunks are padded to an even number of bytes.
@@ -36,6 +38,22 @@ class WavInfo {
   }
 }
 
+/// Writes the true sizes into the RIFF and data headers. Players such as Android's
+/// MediaPlayer refuse a file whose header says it is empty or endless.
+void _writeSizes(Uint8List out, WavInfo info) {
+  final view = ByteData.sublistView(out);
+  view.setUint32(4, out.length - 8, Endian.little);
+  view.setUint32(info.dataOffset - 4, info.dataLength, Endian.little);
+}
+
+/// Returns a copy of a WAV file with correct header sizes, ready to play.
+Uint8List repairWav(Uint8List bytes) {
+  final info = WavInfo.parse(bytes);
+  final out = Uint8List.fromList(bytes.sublist(0, info.dataOffset + info.dataLength));
+  _writeSizes(out, info);
+  return out;
+}
+
 /// Returns a copy of a PCM WAV file with its sound played backwards.
 ///
 /// Reverse Audio Battle records a phrase, plays it backwards, records the
@@ -43,7 +61,8 @@ class WavInfo {
 /// frames from the end to the start; the header is copied unchanged.
 Uint8List reverseWav(Uint8List bytes) {
   final info = WavInfo.parse(bytes);
-  final out = Uint8List.fromList(bytes);
+  final out = Uint8List.fromList(bytes.sublist(0, info.dataOffset + info.dataLength));
+  _writeSizes(out, info);
   final frame = info.blockAlign;
   final frames = info.dataLength ~/ frame;
   for (var i = 0; i < frames; i++) {

@@ -116,7 +116,8 @@ class _ReverseAudioGameState extends State<ReverseAudioGame> {
     try {
       final path = await _audio.stopRecording();
       if (path != null) await onDone(path);
-    } catch (_) {
+    } catch (e) {
+      debugPrint('Reverse Audio recording failed: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('That recording failed. Try again.')));
       }
@@ -130,9 +131,11 @@ class _ReverseAudioGameState extends State<ReverseAudioGame> {
     setState(() => _busy = true);
     try {
       await _audio.play(path);
-    } catch (_) {
+    } catch (e) {
+      // Print the real reason to the flutter run console, so a failure can be traced.
+      debugPrint('Reverse Audio playback failed for $path: $e');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not play the sound.')));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Couldn't play the sound. Record it again.")));
       }
     } finally {
       if (mounted) setState(() => _busy = false);

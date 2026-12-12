@@ -62,4 +62,13 @@ void main() {
   test('rejects files that are not WAV', () {
     expect(() => reverseWav(Uint8List.fromList(List.filled(60, 0))), throwsFormatException);
   });
+
+  test('repairs a header that says the data is empty', () {
+    final file = wav([7, 8, 9]);
+    ByteData.sublistView(file).setUint32(40, 0, Endian.little);
+    final fixed = repairWav(file);
+    expect(readSamples(fixed), [7, 8, 9]);
+    expect(ByteData.sublistView(fixed).getUint32(40, Endian.little), 6);
+    expect(ByteData.sublistView(fixed).getUint32(4, Endian.little), fixed.length - 8);
+  });
 }

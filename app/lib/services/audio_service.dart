@@ -28,7 +28,15 @@ class AudioService {
   }
 
   /// Stops recording and returns the file path, or null if nothing was recorded.
-  Future<String?> stopRecording() => _recorder.stop();
+  /// The file's header is rewritten with its real sizes so every player accepts it.
+  Future<String?> stopRecording() async {
+    final path = await _recorder.stop();
+    if (path == null) return null;
+    final file = File(path);
+    if (!await file.exists() || await file.length() <= 44) return null;
+    await file.writeAsBytes(repairWav(await file.readAsBytes()), flush: true);
+    return path;
+  }
 
   /// Writes a reversed copy next to the original and returns its path.
   Future<String> reverseFile(String path) async {
@@ -41,8 +49,9 @@ class AudioService {
   /// Plays a file and completes when it finishes (or after a safety timeout).
   Future<void> play(String path) async {
     await _player.stop();
+    await _player.setReleaseMode(ReleaseMode.stop);
     final done = _player.onPlayerComplete.first;
-    await _player.play(DeviceFileSource(path));
+    await _player.play(DeviceFileSource(path, mimeType: 'audio/wav'));
     await done.timeout(const Duration(seconds: 12), onTimeout: () {});
   }
 

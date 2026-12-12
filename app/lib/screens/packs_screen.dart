@@ -15,26 +15,10 @@ class PacksScreen extends StatelessWidget {
   const PacksScreen({super.key});
 
   Future<void> _import(BuildContext context) async {
-    final controller = TextEditingController();
-    final code = await showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppColors.surface,
-        title: const Text("Import a friend's pack"),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          textCapitalization: TextCapitalization.characters,
-          maxLength: 6,
-          decoration: const InputDecoration(hintText: 'Six-character code'),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(context, controller.text), child: const Text('Import')),
-        ],
-      ),
-    );
-    controller.dispose();
+    // The dialog owns its text controller and disposes it itself, after its closing
+    // animation. Disposing it here, right after showDialog returned, tore it down while
+    // the dialog was still on screen and caused the red error screen.
+    final code = await showDialog<String>(context: context, builder: (_) => const _ImportDialog());
     if (code == null) return;
     if (code.trim().length != 6) {
       Get.snackbar('Check the code', 'Share codes are six characters long.', snackPosition: SnackPosition.BOTTOM);
@@ -151,6 +135,42 @@ class _PackTile extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _ImportDialog extends StatefulWidget {
+  const _ImportDialog();
+
+  @override
+  State<_ImportDialog> createState() => _ImportDialogState();
+}
+
+class _ImportDialogState extends State<_ImportDialog> {
+  final TextEditingController _code = TextEditingController();
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text("Import a friend's pack"),
+      content: TextField(
+        controller: _code,
+        autofocus: true,
+        textCapitalization: TextCapitalization.characters,
+        maxLength: 6,
+        decoration: const InputDecoration(hintText: 'Six-character code'),
+        onSubmitted: (value) => Navigator.pop(context, value),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(context, _code.text), child: const Text('Import')),
+      ],
     );
   }
 }

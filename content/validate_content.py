@@ -103,7 +103,7 @@ def main() -> int:
     valid_scopes = theme_keys | {"guess-it", "number", "odd-one-out", "odd-one-out-number"}
     for prompt in prompts["prompts"]:
         check_common(f"prompts/{prompt.get('id')}", prompt, seen_ids, region_codes)
-        if prompt.get("scope") not in valid_scopes:
+        if prompt.get("scope") not in valid_scopes and not str(prompt.get("scope", "")).startswith("guess-it:"):
             problems.append(f"prompts/{prompt.get('id')}: unknown scope '{prompt.get('scope')}'")
     totals["prompts"] = len(prompts["prompts"])
 
