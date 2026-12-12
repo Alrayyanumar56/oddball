@@ -7,6 +7,7 @@ import '../../widgets/big_button.dart';
 import '../../widgets/game_scaffold.dart';
 import '../../widgets/pass_phone.dart';
 import '../../widgets/player_avatar.dart';
+import '../../widgets/sticker_text.dart';
 import '../../widgets/press_scale.dart';
 import '../game_context.dart';
 import '../phase_switcher.dart';
@@ -49,6 +50,7 @@ class _GuessItGameState extends State<GuessItGame> {
   final Set<String> _skipNext = {};
   String? _winnerId;
   String? _message;
+  String? _idea;
 
   @override
   void initState() {
@@ -115,10 +117,19 @@ class _GuessItGameState extends State<GuessItGame> {
     }
   }
 
+  /// One question idea at a time, only when asked for. Ideas come from the
+  /// general question list, never from the secret item, so they cannot give it away.
+  void _suggest() {
+    final ideas = ctx.content.promptsFor('guess-it', ctx.regionCode, ctx.familyMode)..remove(_idea);
+    if (ideas.isEmpty) return;
+    setState(() => _idea = ideas[ctx.rng.nextInt(ideas.length)]);
+  }
+
   void _answer() {
     setState(() {
       _questionsUsed++;
       _message = null;
+      _idea = null;
       if (_questionsUsed >= questionBudget) {
         _phase = _Phase.result;
       } else {
@@ -209,7 +220,7 @@ class _GuessItGameState extends State<GuessItGame> {
               const PhaseHeader(title: 'Your secret', body: "Don't know it? Swap it. Nobody will know."),
               const SizedBox(height: 24),
               HoldToReveal(
-                secret: Text(_item!.text, textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primary)),
+                secret: StickerText(_item!.text, size: 52, tilt: -0.01),
                 onFirstReveal: () => ctx.picker.served(ctx.gameKey, _item!.id),
               ),
               const SizedBox(height: 16),
@@ -258,7 +269,19 @@ class _GuessItGameState extends State<GuessItGame> {
                         compact: true,
                         onPressed: () => setState(() => _hintShown = true),
                       ),
+              AnimatedSize(
+                duration: Motion.of(context, Motion.quick),
+                curve: Motion.easeOut,
+                child: _idea == null
+                    ? const SizedBox(width: double.infinity)
+                    : Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text('Try: "$_idea"', textAlign: TextAlign.center, style: text.titleMedium),
+                      ),
+              ),
               const Spacer(),
+              BigButton(label: 'Stuck? Suggest a question', style: BigButtonStyle.ghost, compact: true, onPressed: _suggest),
+              const SizedBox(height: 8),
               Text('${_holder.name} answers:', style: text.bodyMedium),
               const SizedBox(height: 8),
               Row(
