@@ -54,82 +54,82 @@
       ],
       "chaos": [
         {
-          "id": "chaos-money-broke",
+          "id": "chaos-money-0",
           "value": 0,
           "relativeTo": null,
-          "flavour": "Not a single coin. Completely broke.",
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-money-sofa",
-          "value": 0.005,
-          "relativeTo": "min",
-          "flavour": "Found it under the sofa cushions.",
+          "id": "chaos-money-1",
+          "value": 1,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-money-half-coin",
-          "value": 0.01,
-          "relativeTo": "min",
-          "flavour": "Half a coin. The other half is in the washing machine.",
+          "id": "chaos-money-2-point-5",
+          "value": 2.5,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-money-oil-wells",
-          "value": 100,
-          "relativeTo": "max",
-          "flavour": "Your pocket money comes from oil wells.",
+          "id": "chaos-money-67",
+          "value": 67,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-money-island",
-          "value": 1000,
-          "relativeTo": "max",
-          "flavour": "You own a small island and a smaller island next to it.",
+          "id": "chaos-money-69",
+          "value": 69,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-money-moon",
-          "value": 100000,
-          "relativeTo": "max",
-          "flavour": "You could buy the Moon. Twice.",
+          "id": "chaos-money-minus-500",
+          "value": -500,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-money-football-club",
-          "value": 500,
-          "relativeTo": "max",
-          "flavour": "Enough to buy a football club and still eat out.",
+          "id": "chaos-money-1000000000",
+          "value": 1000000000,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-money-candy",
-          "value": 0.02,
-          "relativeTo": "min",
-          "flavour": "Exactly enough for one piece of candy.",
+          "id": "chaos-money-10000000000",
+          "value": 10000000000,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-money-debt",
-          "value": 0.001,
-          "relativeTo": "min",
-          "flavour": "Technically money. Practically nothing.",
+          "id": "chaos-money-0-point-5",
+          "value": 0.5,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-money-dragon",
-          "value": 2000,
-          "relativeTo": "max",
-          "flavour": "You sleep on a pile of gold like a dragon.",
+          "id": "chaos-money-999999",
+          "value": 999999,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         }
@@ -189,66 +189,66 @@
       ],
       "chaos": [
         {
-          "id": "chaos-salary-exposure",
+          "id": "chaos-salary-0",
           "value": 0,
           "relativeTo": null,
-          "flavour": "You work for exposure. Lots of exposure.",
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-salary-chocolate-coins",
-          "value": 0.01,
-          "relativeTo": "min",
-          "flavour": "Paid in chocolate coins.",
+          "id": "chaos-salary-1",
+          "value": 1,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-salary-one-coin",
-          "value": 0.001,
-          "relativeTo": "min",
-          "flavour": "Your boss pays you one coin and a handshake.",
+          "id": "chaos-salary-2-point-5",
+          "value": 2.5,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-salary-ceo",
-          "value": 100,
-          "relativeTo": "max",
-          "flavour": "CEO of absolutely everything.",
+          "id": "chaos-salary-69",
+          "value": 69,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-salary-breathing",
-          "value": 1000,
-          "relativeTo": "max",
-          "flavour": "You get paid to breathe. Professionally.",
+          "id": "chaos-salary-minus-2000",
+          "value": -2000,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-salary-royal",
-          "value": 300,
-          "relativeTo": "max",
-          "flavour": "Royal family salary. Crown included.",
+          "id": "chaos-salary-10000000",
+          "value": 10000000,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-salary-intern",
-          "value": 0.05,
-          "relativeTo": "min",
-          "flavour": "Unpaid intern, but they give you free tea.",
+          "id": "chaos-salary-1000000000",
+          "value": 1000000000,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-salary-astronaut",
-          "value": 50,
-          "relativeTo": "max",
-          "flavour": "Space pirate salary.",
+          "id": "chaos-salary-67",
+          "value": 67,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         }
@@ -272,74 +272,82 @@
       ],
       "chaos": [
         {
-          "id": "chaos-age-jinn",
-          "value": 250,
+          "id": "chaos-age-minus-1",
+          "value": -1,
           "relativeTo": null,
-          "flavour": "You are a jinn. Very old, very mysterious.",
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-age-pyramids",
-          "value": 4500,
-          "relativeTo": null,
-          "flavour": "You helped build the pyramids.",
-          "familySafe": true,
-          "tier": "chaos"
-        },
-        {
-          "id": "chaos-age-earth",
-          "value": 4500000000,
-          "relativeTo": null,
-          "flavour": "You are planet Earth. Happy birthday.",
-          "familySafe": true,
-          "tier": "chaos"
-        },
-        {
-          "id": "chaos-age-vampire",
-          "value": 900,
-          "relativeTo": null,
-          "flavour": "Vampire. You avoid garlic naan.",
-          "familySafe": true,
-          "tier": "chaos"
-        },
-        {
-          "id": "chaos-age-tortoise",
-          "value": 190,
-          "relativeTo": null,
-          "flavour": "Tortoise energy. Slow but wise.",
-          "familySafe": true,
-          "tier": "chaos"
-        },
-        {
-          "id": "chaos-age-stone-age",
-          "value": 12000,
-          "relativeTo": null,
-          "flavour": "Stone Age survivor. You invented the wheel, then sat on it.",
-          "familySafe": true,
-          "tier": "chaos"
-        },
-        {
-          "id": "chaos-age-newborn",
+          "id": "chaos-age-0",
           "value": 0,
           "relativeTo": null,
-          "flavour": "Born five minutes ago. Already has opinions.",
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-age-toddler-boss",
-          "value": 2,
+          "id": "chaos-age-0-point-5",
+          "value": 0.5,
           "relativeTo": null,
-          "flavour": "Toddler who runs a company.",
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-age-dinosaur",
-          "value": 66000000,
+          "id": "chaos-age-67",
+          "value": 67,
           "relativeTo": null,
-          "flavour": "You remember the dinosaurs. You were one.",
+          "flavour": "",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-69",
+          "value": 69,
+          "relativeTo": null,
+          "flavour": "",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-112",
+          "value": 112,
+          "relativeTo": null,
+          "flavour": "",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-250",
+          "value": 250,
+          "relativeTo": null,
+          "flavour": "",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-4500",
+          "value": 4500,
+          "relativeTo": null,
+          "flavour": "",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-1000000",
+          "value": 1000000,
+          "relativeTo": null,
+          "flavour": "",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-13700000000",
+          "value": 13700000000,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         }
@@ -363,66 +371,66 @@
       ],
       "chaos": [
         {
-          "id": "chaos-weight-feather",
-          "value": 0.01,
+          "id": "chaos-weight-minus-1",
+          "value": -1,
           "relativeTo": null,
-          "flavour": "You are as light as a feather.",
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-weight-sandwich",
-          "value": 0.3,
-          "relativeTo": null,
-          "flavour": "Basically a sandwich.",
-          "familySafe": true,
-          "tier": "chaos"
-        },
-        {
-          "id": "chaos-weight-ghost",
+          "id": "chaos-weight-0",
           "value": 0,
           "relativeTo": null,
-          "flavour": "You are a ghost. The scale says nothing.",
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-weight-small-car",
-          "value": 1200,
+          "id": "chaos-weight-0-point-003",
+          "value": 0.003,
           "relativeTo": null,
-          "flavour": "You weigh as much as a small car.",
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-weight-elephant",
-          "value": 6000,
+          "id": "chaos-weight-1",
+          "value": 1,
           "relativeTo": null,
-          "flavour": "Elephant mode activated.",
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-weight-blue-whale",
-          "value": 150000,
+          "id": "chaos-weight-69",
+          "value": 69,
           "relativeTo": null,
-          "flavour": "Blue whale. Please do not sit on the sofa.",
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-weight-house-cat",
-          "value": 4,
+          "id": "chaos-weight-4536",
+          "value": 4536,
           "relativeTo": null,
-          "flavour": "House cat energy.",
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         },
         {
-          "id": "chaos-weight-moon-rock",
-          "value": 2000000,
+          "id": "chaos-weight-1000000000",
+          "value": 1000000000,
           "relativeTo": null,
-          "flavour": "You are a small asteroid.",
+          "flavour": "",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-weight-0-point-5",
+          "value": 0.5,
+          "relativeTo": null,
+          "flavour": "",
           "familySafe": true,
           "tier": "chaos"
         }

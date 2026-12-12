@@ -59,6 +59,17 @@ void main() {
     expect(result.tier, Tier.chaos);
   });
 
+  test('a chaos value with no flavour line shows just the number', () {
+    const bare = NumberTheme(
+      key: 'age', name: 'Age', unitKind: UnitKind.years, logScale: false, reveal: 'Your age', intro: '', period: null,
+      ranges: [moneyRange],
+      chaos: [ChaosValue(id: 'unborn', value: -1, relativeTo: null, flavour: '', familySafe: true)],
+    );
+    final result = NumberGenerator.generate(bare, moneyRange, Tier.chaos, Random(1));
+    expect(result.value, -1);
+    expect(result.flavour, isNull);
+  });
+
   test('rounds to numbers a person would say', () {
     expect(NumberGenerator.humanRound(4713, UnitKind.currency), 4700);
     expect(NumberGenerator.humanRound(85342, UnitKind.currency), 85000);

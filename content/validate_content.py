@@ -97,8 +97,6 @@ def main() -> int:
             check_common(f"theme {theme['key']}/{chaos.get('id')}", chaos, seen_ids, region_codes)
             if chaos.get("relativeTo") not in (None, "min", "max"):
                 problems.append(f"theme {theme['key']}/{chaos.get('id')}: bad relativeTo")
-            if not chaos.get("flavour"):
-                problems.append(f"theme {theme['key']}/{chaos.get('id')}: missing flavour line")
         totals[f"chaos:{theme['key']}"] = len(theme.get("chaos", []))
 
     prompts = load(ROOT / "prompts.json") or {"prompts": []}

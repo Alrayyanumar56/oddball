@@ -32,7 +32,8 @@ class NumberGenerator {
         final pool = theme.chaos.where((c) => !familySafe || c.familySafe).toList();
         if (pool.isEmpty) return generate(theme, range, Tier.wild, rng, familySafe: familySafe);
         final pick = pool[rng.nextInt(pool.length)];
-        return GeneratedValue(pick.resolve(range), Tier.chaos, pick.flavour);
+        // The number is the joke; a flavour line is optional and shown only when written.
+        return GeneratedValue(pick.resolve(range), Tier.chaos, pick.flavour.isEmpty ? null : pick.flavour);
       case Tier.wild:
         final low = rng.nextBool();
         final from = low ? range.wildMin : range.max;
