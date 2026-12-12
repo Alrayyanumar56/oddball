@@ -102,7 +102,7 @@ def main() -> int:
         totals[f"chaos:{theme['key']}"] = len(theme.get("chaos", []))
 
     prompts = load(ROOT / "prompts.json") or {"prompts": []}
-    valid_scopes = theme_keys | {"guess-it"}
+    valid_scopes = theme_keys | {"guess-it", "number", "odd-one-out", "odd-one-out-number"}
     for prompt in prompts["prompts"]:
         check_common(f"prompts/{prompt.get('id')}", prompt, seen_ids, region_codes)
         if prompt.get("scope") not in valid_scopes:
