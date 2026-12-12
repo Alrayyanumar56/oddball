@@ -1,0 +1,366 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import '../../app/theme.dart';
+import '../../models/content.dart';
+import '../../models/player.dart';
+import '../../services/audio_service.dart';
+import '../../widgets/big_button.dart';
+import '../../widgets/game_scaffold.dart';
+import '../../widgets/pass_phone.dart';
+import '../../widgets/press_scale.dart';
+import '../game_context.dart';
+import '../phase_switcher.dart';
+
+enum _Phase { checking, noMic, passSpeaker, speakerRecord, passCopycat, copycatListen, copycatRecord, groupListen, whoGuessed, reveal }
+
+/// Reverse Audio Battle, Copycat format (SDLC 4.5). One phone is the
+/// microphone and the speaker:
+/// 1. the speaker records a secret phrase; the phone reverses it,
+/// 2. the copycat imitates the backwards sound; the phone reverses that,
+/// 3. everyone guesses the original phrase from the garbled result.
+class ReverseAudioGame extends StatefulWidget {
+  const ReverseAudioGame({super.key, required this.ctx});
+
+  final GameContext ctx;
+
+  @override
+  State<ReverseAudioGame> createState() => _ReverseAudioGameState();
+}
+
+class _ReverseAudioGameState extends State<ReverseAudioGame> {
+  GameContext get ctx => widget.ctx;
+  AudioService get _audio => ctx.audio;
+
+  static const int maxListens = 3;
+
+  late final int _rounds = ctx.players.length.clamp(1, 3);
+  late final int _first = ctx.rng.nextInt(ctx.players.length);
+  late final Map<String, int> _scores = ctx.emptyScores();
+
+  _Phase _phase = _Phase.checking;
+  int _round = 0;
+  TextEntry? _phrase;
+  late Player _speaker;
+  late Player _copycat;
+  String? _speakerReversed;
+  String? _copycatReversed;
+  String? _speakerOriginal;
+  bool _recording = false;
+  bool _busy = false;
+  int _listens = 0;
+  String? _winnerId;
+  Timer? _autoStop;
+  Duration _elapsed = Duration.zero;
+  Timer? _ticker;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkMic();
+  }
+
+  @override
+  void dispose() {
+    _autoStop?.cancel();
+    _ticker?.cancel();
+    _audio.stopPlayback();
+    super.dispose();
+  }
+
+  Future<void> _checkMic() async {
+    final ok = await _audio.hasPermission();
+    if (!mounted) return;
+    if (!ok) {
+      _go(_Phase.noMic);
+      return;
+    }
+    _startRound();
+  }
+
+  void _startRound() {
+    final players = ctx.players;
+    _speaker = players[(_first + _round) % players.length];
+    _copycat = players[(_first + _round + 1) % players.length];
+    _phrase = ctx.picker.drawPhrase(ctx.rng, region: ctx.regionCode, familyMode: ctx.familyMode, locales: ctx.locales);
+    _speakerReversed = null;
+    _copycatReversed = null;
+    _speakerOriginal = null;
+    _listens = 0;
+    _winnerId = null;
+    _go(_Phase.passSpeaker);
+  }
+
+  void _go(_Phase phase) => setState(() => _phase = phase);
+
+  Future<void> _toggleRecording(String name, Future<void> Function(String path) onDone) async {
+    if (_busy) return;
+    if (!_recording) {
+      await _audio.startRecording(name);
+      _elapsed = Duration.zero;
+      _ticker = Timer.periodic(const Duration(milliseconds: 100), (_) {
+        if (mounted) setState(() => _elapsed += const Duration(milliseconds: 100));
+      });
+      _autoStop = Timer(AudioService.maxClip, () => _toggleRecording(name, onDone));
+      setState(() => _recording = true);
+      revealHaptic();
+      return;
+    }
+    _autoStop?.cancel();
+    _ticker?.cancel();
+    setState(() {
+      _recording = false;
+      _busy = true;
+    });
+    try {
+      final path = await _audio.stopRecording();
+      if (path != null) await onDone(path);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('That recording failed. Try again.')));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _play(String path) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await _audio.play(path);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not play the sound.')));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _guessed(String? playerId) {
+    if (playerId != null) {
+      _scores[playerId] = (_scores[playerId] ?? 0) + 2;
+      _scores[_copycat.id] = (_scores[_copycat.id] ?? 0) + 1;
+      _scores[_speaker.id] = (_scores[_speaker.id] ?? 0) + 1;
+    }
+    setState(() {
+      _winnerId = playerId;
+      _phase = _Phase.reveal;
+    });
+    revealHaptic();
+  }
+
+  void _afterReveal() {
+    if (_round < _rounds - 1) {
+      _round++;
+      _startRound();
+    } else {
+      ctx.onComplete(_scores);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GameScaffold(
+      title: 'Reverse Audio Battle',
+      progress: 'Round ${_round + 1} of $_rounds',
+      child: PhaseSwitcher(phaseKey: '$_round-$_phase', child: _body(context)),
+    );
+  }
+
+  Widget _recordButton(String label, VoidCallback onTap) {
+    return Column(
+      children: [
+        PressScale(
+          onTap: _busy ? null : onTap,
+          semanticsLabel: _recording ? 'Stop recording' : label,
+          child: AnimatedContainer(
+            duration: Motion.of(context, Motion.quick),
+            curve: Motion.easeOut,
+            width: 140,
+            height: 140,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: _recording ? AppColors.danger : AppColors.surfaceHigh,
+              border: Border.all(color: _recording ? AppColors.danger : AppColors.primary, width: 4),
+            ),
+            child: Icon(_recording ? Icons.stop_rounded : Icons.mic_rounded, size: 64, color: Colors.white),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          _recording ? 'Recording ${(_elapsed.inMilliseconds / 1000).toStringAsFixed(1)} s (tap to stop)' : label,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+      ],
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    switch (_phase) {
+      case _Phase.checking:
+        return const Center(child: CircularProgressIndicator());
+      case _Phase.noMic:
+        return Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              const Spacer(),
+              const Icon(Icons.mic_off_rounded, size: 64, color: AppColors.muted),
+              const SizedBox(height: 16),
+              Text('This game needs the microphone.', textAlign: TextAlign.center, style: text.headlineMedium),
+              const SizedBox(height: 8),
+              Text('Allow microphone access in the phone settings, then try again.',
+                  textAlign: TextAlign.center, style: text.bodyLarge),
+              const Spacer(),
+              BigButton(label: 'Try again', style: BigButtonStyle.secondary, onPressed: _checkMic),
+              const SizedBox(height: 12),
+              BigButton(label: 'Skip this game', onPressed: () => ctx.onComplete(ctx.emptyScores())),
+            ],
+          ),
+        );
+      case _Phase.passSpeaker:
+        return PassPhoneGate(name: _speaker.name, hint: 'You will record a secret phrase.', onReady: () => _go(_Phase.speakerRecord));
+      case _Phase.speakerRecord:
+        return Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              const PhaseHeader(title: 'Your phrase', body: 'Hold to read it, then record yourself saying it clearly.'),
+              const SizedBox(height: 16),
+              HoldToReveal(
+                secret: Text(_phrase?.text ?? '', textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primary)),
+              ),
+              const Spacer(),
+              _recordButton('Tap to record', () => _toggleRecording('speaker_$_round', (path) async {
+                    _speakerOriginal = path;
+                    _speakerReversed = await _audio.reverseFile(path);
+                    if (mounted) _go(_Phase.passCopycat);
+                  })),
+              const Spacer(),
+            ],
+          ),
+        );
+      case _Phase.passCopycat:
+        return PassPhoneGate(
+          name: _copycat.name,
+          hint: 'You will hear a phrase played backwards. Copy the sound as well as you can.',
+          onReady: () => _go(_Phase.copycatListen),
+        );
+      case _Phase.copycatListen:
+        return Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              const PhaseHeader(title: 'Listen to the backwards sound', body: 'Then copy it exactly, sounds and all.'),
+              const Spacer(),
+              BigButton(
+                label: _listens < maxListens ? 'Play it (${maxListens - _listens} left)' : 'No listens left',
+                icon: Icons.play_arrow_rounded,
+                style: BigButtonStyle.secondary,
+                onPressed: _listens < maxListens && _speakerReversed != null
+                    ? () {
+                        setState(() => _listens++);
+                        _play(_speakerReversed!);
+                      }
+                    : null,
+              ),
+              const Spacer(),
+              BigButton(label: "I'm ready to copy it", onPressed: _listens > 0 ? () => _go(_Phase.copycatRecord) : null),
+            ],
+          ),
+        );
+      case _Phase.copycatRecord:
+        return Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              const PhaseHeader(title: 'Copy the backwards sound', body: 'Do your best impression of what you heard.'),
+              const Spacer(),
+              _recordButton('Tap to record', () => _toggleRecording('copycat_$_round', (path) async {
+                    _copycatReversed = await _audio.reverseFile(path);
+                    if (mounted) {
+                      setState(() => _listens = 0);
+                      _go(_Phase.groupListen);
+                    }
+                  })),
+              const Spacer(),
+            ],
+          ),
+        );
+      case _Phase.groupListen:
+        return Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              PhaseHeader(
+                title: 'Everyone listen',
+                body: "This is ${_copycat.name}'s copy, played backwards. What was ${_speaker.name}'s phrase? Shout it out!",
+              ),
+              const Spacer(),
+              BigButton(
+                label: _listens < maxListens ? 'Play the mystery (${maxListens - _listens} left)' : 'No plays left',
+                icon: Icons.volume_up_rounded,
+                onPressed: _listens < maxListens && _copycatReversed != null
+                    ? () {
+                        setState(() => _listens++);
+                        _play(_copycatReversed!);
+                      }
+                    : null,
+              ),
+              const Spacer(),
+              BigButton(label: 'Someone shouted it', style: BigButtonStyle.secondary, onPressed: () => _go(_Phase.whoGuessed)),
+              const SizedBox(height: 12),
+              BigButton(label: 'Nobody got it', style: BigButtonStyle.ghost, onPressed: () => _guessed(null)),
+            ],
+          ),
+        );
+      case _Phase.whoGuessed:
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              PhaseHeader(title: 'Who said it first?', body: '${_speaker.name} decides.'),
+              const SizedBox(height: 20),
+              PlayerPicker(
+                names: {for (final p in ctx.players.where((p) => p.id != _speaker.id && p.id != _copycat.id)) p.id: p.name},
+                onPick: _guessed,
+                extraLabel: 'Nobody, actually',
+                onExtra: () => _guessed(null),
+              ),
+            ],
+          ),
+        );
+      case _Phase.reveal:
+        final winner = _winnerId == null ? null : ctx.names[_winnerId];
+        return Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              const Spacer(),
+              Text('The phrase was', style: text.titleMedium),
+              const SizedBox(height: 8),
+              Text(_phrase?.text ?? '', textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primary)),
+              const SizedBox(height: 16),
+              Text(winner == null ? 'Nobody cracked it.' : '$winner cracked it!', style: text.headlineMedium),
+              const SizedBox(height: 20),
+              if (_speakerOriginal != null)
+                BigButton(
+                  label: 'Hear the original',
+                  icon: Icons.replay_rounded,
+                  style: BigButtonStyle.ghost,
+                  expand: false,
+                  onPressed: () => _play(_speakerOriginal!),
+                ),
+              const Spacer(),
+              BigButton(label: _round < _rounds - 1 ? 'Next round' : 'See results', onPressed: _afterReveal),
+            ],
+          ),
+        );
+    }
+  }
+}
