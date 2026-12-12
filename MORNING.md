@@ -1,5 +1,21 @@
 # Read this first
 
+## Update, 12 Dec afternoon
+
+- **New name: Oddball.** Repo `Alrayyanumar56/oddball`, Dart package `oddball`, Android label "Oddball". The run command below now uses `--project-name oddball`.
+- **New look.** Grape table background, sticker-coloured labels, Bricolage Grotesque bundled. New logo and launcher icons. Figma file and tokens: `docs/design.md`.
+- **Odd One Out** now has Mr. White (5+ players), a "Mr. White can give the first clue: Off / On / Random" choice (off by default, remembered), and number rounds (everyone gets a salary or an age; the undercover's is 3–10× off). Rules are in `lib/logic/undercover.dart` with tests.
+- **Hot Seat** now plays like the videos: guess out loud, the phone says Higher, Lower or Got it, and laps repeat up to 3 times. The holder only scores when people get close, so lying backfires. Rules: `lib/logic/hot_seat_rules.dart`.
+- **Content rewritten.** Scenario questions ("stack it in notes and stand on it…", "McDonald's order with this"), number-structure questions (digits, negative, meme number), weird numbers (-1, 0, 2.50, 69, a billion) with no joke captions, and real or famous-fictional items (Krabby Patty, Vaseline, GTA 6 case) instead of invented gags.
+- **Smaller changes:**
+  - Theme chips on Guess the Number.
+  - "Choose game" on the round summary.
+  - A Family switch on the Players screen.
+  - Question ideas in Guess It.
+  - A ± key on the keypad.
+  - A fix for scoring negative numbers.
+
+
 Built overnight on 12 Dec 2026, while you slept. This page lists what exists, what has been checked, what has not, and what to do next, in that order.
 
 ## What is in the repo
@@ -35,7 +51,7 @@ git status            # should be clean, branch main
 
 If `git status` complains about `index.lock`, delete `.git\index.lock` and run it again.
 
-Create an empty repo on GitHub (no README, no .gitignore), then:
+If the `oddball` repo doesn't exist yet, open github.com/new and create it (name `oddball`, public, no README, no .gitignore). Then:
 
 ```powershell
 git remote add origin https://github.com/Alrayyanumar56/oddball.git
