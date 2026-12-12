@@ -235,7 +235,7 @@ class _WordChainGameState extends State<WordChainGame> with SingleTickerProvider
               const SizedBox(height: 8),
               if (_category != null) Text(_category!, style: text.titleMedium?.copyWith(color: AppColors.teal)),
               Text('Say a word starting with', style: text.titleMedium),
-              Text(_letter, style: text.displayLarge?.copyWith(color: AppColors.primary, fontSize: 96)),
+              Text(_letter, style: text.displayLarge?.copyWith(color: AppColors.primaryShade, fontSize: 96)),
               Text('Then tap its LAST letter', style: text.bodyMedium),
               const SizedBox(height: 8),
               Expanded(
@@ -288,7 +288,7 @@ class _WordChainGameState extends State<WordChainGame> with SingleTickerProvider
               if (winner != null) ...[
                 PlayerAvatar(name: winner.name, size: 96),
                 const SizedBox(height: 16),
-                Text('${winner.name} wins the chain!', textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primary)),
+                Text('${winner.name} wins the chain!', textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primaryShade)),
               ],
               const Spacer(),
               BigButton(label: 'See results', onPressed: () => ctx.onComplete(_finalScores())),

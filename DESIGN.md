@@ -9,16 +9,16 @@ colors:
   hairline: "#EADCC6"
   ink: "#1E2140"           # deep navy text and outlines
   body: "#4A4D68"
-  muted: "#8A8CA3"
+  muted: "#6B6D84"
   primary: "#FF5A36"       # logo red-orange: main CTA
   primary-shade: "#C9381A" # chunky bottom edge of primary buttons
   secret: "#FFE14D"        # highlighter block behind secrets
-  success: "#2BB673"
-  danger: "#E5383B"
+  success: "#1B7F4C"
+  danger: "#C8262B"
   # one colour per game (tile background, rules header, accents in that game)
   game-number: "#FFC53D"   # Guess the Number, sunflower
   game-guess-it: "#4CB8F5" # Guess It, sky
-  game-odd: "#8E6CF0"      # Odd One Out, grape
+  game-odd: "#7A58EA"      # Odd One Out, grape
   game-audio: "#FF6B8A"    # Reverse Audio, bubblegum
   game-timer: "#2BC4A4"    # Stop the Timer, mint
   game-poison: "#8BD650"   # Poison Pass / Don't Eat the Poison, lime
@@ -70,3 +70,7 @@ elevation:
 ## How to play
 - Paged cards (dots), one step per card: illustration on top, one short sentence under it.
 - Buttons: back, "Got it" (primary), next. "Skip" text button top-right always visible.
+
+## Contrast
+- Small text on cream uses ink, muted `#6B6D84`, teal `#137A66` or primary-shade `#C9381A`; never raw primary, sky or lime.
+- Game colours that are light (number, guess-it, timer, poison, duel, audio, word, maths) take navy ink; odd-one-out takes white.

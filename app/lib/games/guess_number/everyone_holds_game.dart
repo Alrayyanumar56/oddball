@@ -222,7 +222,7 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     FittedBox(
-                      child: Text(_valueText(player.id), style: text.displayMedium?.copyWith(color: AppColors.primary)),
+                      child: Text(_valueText(player.id), style: text.displayMedium?.copyWith(color: AppColors.primaryShade)),
                     ),
                     if (value.flavour != null) ...[
                       const SizedBox(height: 12),
@@ -314,7 +314,7 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
               Text(
                 _huntHigh ? high : low,
                 textAlign: TextAlign.center,
-                style: text.displayLarge?.copyWith(color: AppColors.primary),
+                style: text.displayLarge?.copyWith(color: AppColors.primaryShade),
               ),
               const SizedBox(height: 8),
               Text('Talk it over, agree on one name, then tap it.', textAlign: TextAlign.center, style: text.bodyMedium),
@@ -402,7 +402,7 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
                               ),
                             ),
                             Text('+${_scores[p.id] ?? 0}',
-                                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.primary)),
+                                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.primaryShade)),
                           ],
                         ),
                       ),

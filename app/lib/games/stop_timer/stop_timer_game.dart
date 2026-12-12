@@ -143,7 +143,7 @@ class _StopTimerGameState extends State<StopTimerGame> with SingleTickerProvider
             children: [
               const Spacer(),
               Text("This round's target", style: text.titleMedium?.copyWith(color: AppColors.muted)),
-              Text(_fmt(_targetSeconds), style: text.displayLarge?.copyWith(color: AppColors.primary)),
+              Text(_fmt(_targetSeconds), style: text.displayLarge?.copyWith(color: AppColors.primaryShade)),
               const SizedBox(height: 12),
               Text('Everyone tries to stop the clock exactly here.', textAlign: TextAlign.center, style: text.bodyLarge),
               const Spacer(),
@@ -194,7 +194,7 @@ class _StopTimerGameState extends State<StopTimerGame> with SingleTickerProvider
             children: [
               const Spacer(),
               Text('${player.name} stopped at', style: text.titleMedium),
-              Text(_fmt(_shown), style: text.displayLarge?.copyWith(color: AppColors.primary)),
+              Text(_fmt(_shown), style: text.displayLarge?.copyWith(color: AppColors.primaryShade)),
               const SizedBox(height: 8),
               Text(error <= 0.05 ? 'PERFECT!' : '${_fmt(error)} off', style: text.headlineMedium),
               const Spacer(),

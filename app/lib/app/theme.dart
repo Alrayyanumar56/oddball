@@ -19,21 +19,21 @@ class AppColors {
   static const highlighter = Color(0xFFFFE14D); // secrets sit on this
   static const stamp = primary;
   static const queen = stamp; // kept for the logo and avatars
-  static const danger = Color(0xFFE5383B);
+  static const danger = Color(0xFFC8262B);
   static const ivory = Color(0xFFFFFFFF); // light ink on a coloured block
   static const ink = Color(0xFF1E2140); // deep navy
   static const coinBlack = ink;
   static const chalk = Color(0xFF4CB8F5);
   static const blue = chalk;
-  static const teal = Color(0xFF1FA88C); // dark enough to read on cream
-  static const success = Color(0xFF2BB673);
+  static const teal = Color(0xFF137A66); // 4.9:1 on cream
+  static const success = Color(0xFF1B7F4C);
   static const pink = Color(0xFFFF6B8A);
   static const orange = Color(0xFFFF9447);
   static const lilac = Color(0xFF8E6CF0);
 
   // Ink
   static const text = ink;
-  static const muted = Color(0xFF7D7F96);
+  static const muted = Color(0xFF6B6D84); // 4.7:1 on cream
   static const stickerEdge = ink; // outline around reveal text
 
   /// One colour per seat.
@@ -57,16 +57,16 @@ class GameStyle {
   static const _styles = <String, GameStyle>{
     'guess-number': GameStyle(Color(0xFFFFC53D), darkInk: true),
     'guess-it': GameStyle(Color(0xFF4CB8F5), darkInk: true),
-    'odd-one-out': GameStyle(Color(0xFF8E6CF0)),
-    'reverse-audio': GameStyle(Color(0xFFFF6B8A)),
+    'odd-one-out': GameStyle(Color(0xFF7A58EA)),
+    'reverse-audio': GameStyle(Color(0xFFFF6B8A), darkInk: true),
     'stop-timer': GameStyle(Color(0xFF2BC4A4), darkInk: true),
     'poison-pass': GameStyle(Color(0xFF8BD650), darkInk: true),
     'dont-eat-poison': GameStyle(Color(0xFF8BD650), darkInk: true),
     'number-duel': GameStyle(Color(0xFFFF9447), darkInk: true),
-    'word-chain': GameStyle(Color(0xFF5B8DEF)),
-    'word-chain-duel': GameStyle(Color(0xFF5B8DEF)),
-    'math-rush': GameStyle(Color(0xFFF2668B)),
-    'math-duel': GameStyle(Color(0xFFF2668B)),
+    'word-chain': GameStyle(Color(0xFF5B8DEF), darkInk: true),
+    'word-chain-duel': GameStyle(Color(0xFF5B8DEF), darkInk: true),
+    'math-rush': GameStyle(Color(0xFFF2668B), darkInk: true),
+    'math-duel': GameStyle(Color(0xFFF2668B), darkInk: true),
   };
 
   static GameStyle of(String gameKey) => _styles[gameKey] ?? const GameStyle(AppColors.primary);
@@ -149,7 +149,7 @@ class AppTheme {
       popupMenuTheme: const PopupMenuThemeData(color: AppColors.surfaceHigh),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.primary,
+          foregroundColor: AppColors.primaryShade,
           textStyle: const TextStyle(fontFamily: AppTheme.font, fontWeight: FontWeight.w800, fontSize: 16),
         ),
       ),

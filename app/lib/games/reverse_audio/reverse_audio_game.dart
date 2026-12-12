@@ -235,7 +235,7 @@ class _ReverseAudioGameState extends State<ReverseAudioGame> {
               const PhaseHeader(title: 'Your phrase', body: 'Hold to read it, then record yourself saying it clearly.'),
               const SizedBox(height: 16),
               HoldToReveal(
-                secret: Text(_phrase?.text ?? '', textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primary)),
+                secret: Text(_phrase?.text ?? '', textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primaryShade)),
               ),
               const Spacer(),
               _recordButton('Tap to record', () => _toggleRecording('speaker_$_round', (path) async {
@@ -351,7 +351,7 @@ class _ReverseAudioGameState extends State<ReverseAudioGame> {
               const Spacer(),
               Text('The phrase was', style: text.titleMedium),
               const SizedBox(height: 8),
-              Text(_phrase?.text ?? '', textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primary)),
+              Text(_phrase?.text ?? '', textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primaryShade)),
               const SizedBox(height: 16),
               Text(winner == null ? 'Nobody cracked it.' : '$winner cracked it!', style: text.headlineMedium),
               const SizedBox(height: 20),

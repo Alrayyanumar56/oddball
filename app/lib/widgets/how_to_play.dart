@@ -71,7 +71,7 @@ class _HowToPlayState extends State<_HowToPlay> {
                       Expanded(child: Text('HOW TO PLAY', style: Theme.of(context).textTheme.titleLarge)),
                       TextButton(
                         onPressed: () => Navigator.pop(context),
-                        style: TextButton.styleFrom(foregroundColor: AppColors.primary),
+                        style: TextButton.styleFrom(foregroundColor: AppColors.primaryShade),
                         child: const Text('Skip'),
                       ),
                     ],

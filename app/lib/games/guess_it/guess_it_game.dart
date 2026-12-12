@@ -205,7 +205,7 @@ class _GuessItGameState extends State<GuessItGame> {
               const Spacer(),
               Text('This round', style: text.titleMedium?.copyWith(color: AppColors.muted)),
               const SizedBox(height: 8),
-              Text(_deck!.label, textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primary)),
+              Text(_deck!.label, textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primaryShade)),
               const SizedBox(height: 16),
               Text('${_holder.name} holds the secret. Everyone else asks.', textAlign: TextAlign.center, style: text.bodyLarge),
               const Spacer(),
@@ -316,7 +316,7 @@ class _GuessItGameState extends State<GuessItGame> {
               const Spacer(),
               Text('It was', style: text.titleMedium),
               const SizedBox(height: 8),
-              Text(_item!.text, textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primary)),
+              Text(_item!.text, textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primaryShade)),
               const SizedBox(height: 20),
               Text(
                 winner == null

@@ -23,7 +23,7 @@ class CountUpText extends StatelessWidget {
         return Text(
           t >= 1 ? format(value) : format(shown),
           textAlign: TextAlign.center,
-          style: style ?? Theme.of(context).textTheme.displayMedium?.copyWith(color: AppColors.primary),
+          style: style ?? Theme.of(context).textTheme.displayMedium?.copyWith(color: AppColors.primaryShade),
         );
       },
     );
