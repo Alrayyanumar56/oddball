@@ -16,6 +16,12 @@ class PhaseSwitcher extends StatelessWidget {
       duration: Motion.of(context, Motion.reveal),
       switchInCurve: Motion.easeOut,
       switchOutCurve: Motion.easeOut,
+      // Every phase fills the whole game area. The default layout is a loose Stack,
+      // which let phases shrink to their content and sit in the top-left corner.
+      layoutBuilder: (current, previous) => Stack(
+        fit: StackFit.expand,
+        children: [...previous, if (current != null) current],
+      ),
       transitionBuilder: (child, animation) => FadeTransition(
         opacity: animation,
         child: SlideTransition(

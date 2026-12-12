@@ -268,7 +268,7 @@ class _OddOneOutGameState extends State<OddOneOutGame> {
       secret = Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const StickerText('Mr. White', color: AppColors.text, size: 52, tilt: -0.01),
+          const StickerText('Mr. White', color: AppColors.ivory, size: 52, tilt: -0.01),
           const SizedBox(height: 14),
           Text(
             _isNumberRound

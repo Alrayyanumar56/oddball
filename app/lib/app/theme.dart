@@ -1,33 +1,40 @@
 import 'package:flutter/material.dart';
 
-/// Oddball's look: a grape-coloured card table with sticker-bright labels, taken from the
-/// short-form "guess the ___" videos the games come from. Everything is read from arm's length
-/// across a table, so contrast is high and type is big.
+/// Oddball's look: bold print on dark paper. Near-black page, heavy off-white type,
+/// highlighter yellow behind the things that matter (secrets, the main action), and a
+/// red-orange stamp for danger and the odd one out. Read from arm's length across a
+/// table, so contrast is high and type is big. Flat colour only: no gradients, no glows.
 class AppColors {
-  // The table
-  static const background = Color(0xFF1F1033); // grape felt
-  static const surface = Color(0xFF2C1A47);
-  static const surfaceHigh = Color(0xFF3A2559);
-  static const outline = Color(0xFF4E3873);
+  // The page
+  static const background = Color(0xFF16161A); // dark paper
+  static const surface = Color(0xFF222228); // a card on the page
+  static const surfaceHigh = Color(0xFF2D2D35);
+  static const outline = Color(0xFF3E3E49);
+  static const pocket = Color(0xFF0E0E11); // the dark well a secret sits in
 
-  // The stickers. Yellow leads; the others are for players and outcomes.
-  static const primary = Color(0xFFFFD84A); // sticker yellow
-  static const onPrimary = Color(0xFF1F1033);
-  static const blue = Color(0xFF4DB3FF);
-  static const teal = blue; // kept for older call sites
-  static const success = Color(0xFF5BE37D);
-  static const pink = Color(0xFFFF6FA5);
-  static const orange = Color(0xFFFF9F45);
+  // The inks. Highlighter leads; the stamp is for poison, wrong answers and leaving.
+  static const primary = Color(0xFFFFE14D); // highlighter
+  static const onPrimary = Color(0xFF121212);
+  static const stamp = Color(0xFFFF4A1C); // red-orange stamp
+  static const queen = stamp; // kept for the logo and avatars
+  static const danger = stamp;
+  static const ivory = Color(0xFFF4F1EA);
+  static const coinBlack = Color(0xFF121212);
+  static const chalk = Color(0xFF5AB0FF);
+  static const blue = chalk;
+  static const teal = chalk; // kept for older call sites
+  static const success = Color(0xFF5EDB8A);
+  static const pink = Color(0xFFFF6FB1);
+  static const orange = Color(0xFFFF9A3C);
   static const lilac = Color(0xFFB79CFF);
-  static const danger = Color(0xFFFF5A6E);
 
   // Ink
-  static const text = Color(0xFFFFF7EC); // warm white, kinder than pure white at night
-  static const muted = Color(0xFFB3A4CC);
-  static const stickerEdge = Color(0xFF120820); // the dark outline around sticker text
+  static const text = ivory;
+  static const muted = Color(0xFFA19FA8);
+  static const stickerEdge = Color(0xFF0A0A0C); // dark outline around reveal text
 
-  /// One colour per seat, in the order players were added.
-  static const players = [primary, blue, success, pink, orange, lilac];
+  /// One colour per seat.
+  static const players = [primary, stamp, chalk, success, pink, ivory];
 }
 
 /// Motion values used everywhere (design-engineering rules: ease-out, short, interruptible).
@@ -76,8 +83,22 @@ class AppTheme {
         foregroundColor: AppColors.text,
         elevation: 0,
         centerTitle: false,
+        scrolledUnderElevation: 0,
+        surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(fontFamily: AppTheme.font, fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.text),
       ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: AppColors.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(24))),
+      ),
+      popupMenuTheme: const PopupMenuThemeData(color: AppColors.surfaceHigh),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.primary,
+          textStyle: const TextStyle(fontFamily: AppTheme.font, fontWeight: FontWeight.w800, fontSize: 16),
+        ),
+      ),
+      dividerColor: AppColors.outline,
       cardTheme: const CardThemeData(
         color: AppColors.surface,
         elevation: 0,

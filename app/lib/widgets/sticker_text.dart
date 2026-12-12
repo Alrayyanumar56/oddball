@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../app/theme.dart';
 
-/// Big outlined "sticker" text, the label style from the short-form guessing videos:
-/// a bright fill with a thick dark edge, so a number or item name reads at a glance
-/// from across the table. Used for secrets and reveals, never for body text.
+/// Highlighted text for secrets and reveals: heavy dark type on a flat highlighter
+/// block, like a word marked up in print. Reads at a glance from across the table.
+/// Used for secrets and reveals only, never for body text.
 class StickerText extends StatelessWidget {
   const StickerText(
     this.text, {
@@ -16,31 +16,20 @@ class StickerText extends StatelessWidget {
   });
 
   final String text;
+
+  /// The highlighter colour behind the text.
   final Color color;
   final double size;
 
-  /// Small rotation in turns (0.01 ≈ 3.6°). A slight tilt makes it feel stuck on, not typeset.
+  /// Small rotation in turns (0.01 ≈ 3.6°), for the one moment that should feel stamped on.
   final double tilt;
   final int maxLines;
 
+  /// Dark ink on light highlighters; ivory on the red-orange stamp.
+  static Color inkOn(Color background) => background.computeLuminance() > 0.35 ? AppColors.onPrimary : AppColors.ivory;
+
   @override
   Widget build(BuildContext context) {
-    final base = TextStyle(
-      fontFamily: AppTheme.font,
-      fontSize: size,
-      fontWeight: FontWeight.w800,
-      height: 1.0,
-      letterSpacing: -size * 0.02,
-    );
-    final edge = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = size * 0.16
-      ..strokeJoin = StrokeJoin.round
-      ..color = AppColors.stickerEdge;
-
-    Text layer(TextStyle style) =>
-        Text(text, textAlign: TextAlign.center, maxLines: maxLines, overflow: TextOverflow.ellipsis, style: style);
-
     return Semantics(
       label: text,
       excludeSemantics: true,
@@ -48,11 +37,23 @@ class StickerText extends StatelessWidget {
         turns: AlwaysStoppedAnimation(tilt),
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          child: Stack(
-            children: [
-              layer(base.copyWith(foreground: edge)),
-              layer(base.copyWith(color: color)),
-            ],
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: size * 0.22, vertical: size * 0.08),
+            color: color,
+            child: Text(
+              text,
+              textAlign: TextAlign.center,
+              maxLines: maxLines,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontFamily: AppTheme.font,
+                fontSize: size,
+                fontWeight: FontWeight.w800,
+                height: 1.05,
+                letterSpacing: -size * 0.02,
+                color: inkOn(color),
+              ),
+            ),
           ),
         ),
       ),

@@ -186,7 +186,7 @@ class _ReverseAudioGameState extends State<ReverseAudioGame> {
               color: _recording ? AppColors.danger : AppColors.surfaceHigh,
               border: Border.all(color: _recording ? AppColors.danger : AppColors.primary, width: 4),
             ),
-            child: Icon(_recording ? Icons.stop_rounded : Icons.mic_rounded, size: 64, color: Colors.white),
+            child: Icon(_recording ? Icons.stop_rounded : Icons.mic_rounded, size: 64, color: AppColors.ivory),
           ),
         ),
         const SizedBox(height: 12),

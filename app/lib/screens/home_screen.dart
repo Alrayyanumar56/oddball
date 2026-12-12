@@ -9,7 +9,6 @@ import '../models/player.dart';
 import '../services/sync_service.dart';
 import '../widgets/oddball_logo.dart';
 import '../widgets/big_button.dart';
-import '../widgets/count_up_text.dart';
 import '../widgets/player_avatar.dart';
 import '../widgets/press_scale.dart';
 import 'game_host_screen.dart';
@@ -58,23 +57,25 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 const Expanded(child: OddballWordmark()),
                 IconButton(
                   tooltip: 'Settings',
                   onPressed: () => Get.to(() => const SettingsScreen()),
-                  icon: const Icon(Icons.tune_rounded, size: 28),
+                  icon: const Icon(Icons.tune_rounded, size: 26, color: AppColors.muted),
                 ),
               ],
             ),
-            const SizedBox(height: 8),
-            Text('Party games for one phone. Pass it round, keep your secret, guess the rest.', style: text.bodyLarge?.copyWith(color: AppColors.muted)),
-            const SizedBox(height: 6),
-            Obx(() => Text(sync.status.value, style: text.bodyMedium)),
-            const SizedBox(height: 28),
+            const SizedBox(height: 14),
+            Text('Party games for one phone. Pass it round, keep your secret, guess the rest.',
+                style: text.bodyLarge?.copyWith(color: AppColors.muted)),
+            const SizedBox(height: 10),
+            Obx(() => _SyncLine(status: sync.status.value)),
+            const SizedBox(height: 32),
             Obx(() {
               if (!night.active.value) return const SizedBox.shrink();
               return Padding(
@@ -86,26 +87,25 @@ class HomeScreen extends StatelessWidget {
                 ),
               );
             }),
-            BigButton(
-              label: 'Start a game night',
-              icon: Icons.celebration_outlined,
-              style: BigButtonStyle.primary,
-              onPressed: () => Get.to(() => const PlayersScreen()),
-            ),
-            const SizedBox(height: 28),
+            Obx(() => BigButton(
+                  label: groups.groups.isEmpty ? 'Start a game night' : 'New group',
+                  icon: groups.groups.isEmpty ? Icons.play_arrow_rounded : Icons.group_add_outlined,
+                  style: night.active.value || groups.groups.isNotEmpty ? BigButtonStyle.secondary : BigButtonStyle.primary,
+                  onPressed: () => Get.to(() => const PlayersScreen()),
+                )),
             Obx(() {
-              if (groups.groups.isEmpty) return const SizedBox.shrink();
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Your groups', style: text.titleLarge),
-                  const SizedBox(height: 4),
-                  Text('Tap to play. Press and hold to edit.', style: text.bodyMedium),
-                  const SizedBox(height: 12),
-                  for (var i = 0; i < groups.groups.length; i++)
-                    StaggerIn(
-                      index: i,
-                      child: Padding(
+              if (groups.groups.isEmpty) return const SizedBox(height: 28);
+              return Padding(
+                padding: const EdgeInsets.only(top: 32, bottom: 28),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Your groups', style: text.titleLarge),
+                    const SizedBox(height: 2),
+                    Text('Tap a group to start. Hold to edit.', style: text.bodyMedium),
+                    const SizedBox(height: 12),
+                    for (var i = 0; i < groups.groups.length; i++)
+                      Padding(
                         padding: const EdgeInsets.only(bottom: 10),
                         child: _GroupTile(
                           group: groups.groups[i],
@@ -114,22 +114,100 @@ class HomeScreen extends StatelessWidget {
                           onDelete: () => _confirmDelete(context, groups.groups[i]),
                         ),
                       ),
-                    ),
-                  const SizedBox(height: 18),
-                ],
+                  ],
+                ),
               );
             }),
-            Row(
-              children: [
-                Expanded(child: _Tile(icon: Icons.grid_view_rounded, label: 'All games', onTap: () => Get.to(() => const LibraryScreen()))),
-                const SizedBox(width: 10),
-                Expanded(child: _Tile(icon: Icons.style_outlined, label: 'Word packs', onTap: () => Get.to(() => const PacksScreen()))),
-                const SizedBox(width: 10),
-                Expanded(child: _Tile(icon: Icons.emoji_events_outlined, label: 'History', onTap: () => Get.to(() => const HistoryScreen()))),
-              ],
-            ),
+            _MenuList(items: [
+              _MenuItem(Icons.grid_view_rounded, 'All games', 'Pick one game yourselves', () => Get.to(() => const LibraryScreen())),
+              _MenuItem(Icons.style_outlined, 'Word packs', 'Your own words, shared by code', () => Get.to(() => const PacksScreen())),
+              _MenuItem(Icons.emoji_events_outlined, 'History', 'Past nights and winners', () => Get.to(() => const HistoryScreen())),
+            ]),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// One quiet line under the tagline: a dot that says online or offline, then the detail.
+class _SyncLine extends StatelessWidget {
+  const _SyncLine({required this.status});
+
+  final String status;
+
+  @override
+  Widget build(BuildContext context) {
+    final offline = status.startsWith('Offline') || status.startsWith('Not synced');
+    return Row(
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: offline ? AppColors.muted : AppColors.success),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(status, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 13)),
+        ),
+      ],
+    );
+  }
+}
+
+class _MenuItem {
+  const _MenuItem(this.icon, this.label, this.detail, this.onTap);
+
+  final IconData icon;
+  final String label;
+  final String detail;
+  final VoidCallback onTap;
+}
+
+/// The secondary places, as one card of rows instead of a row of look-alike tiles.
+class _MenuList extends StatelessWidget {
+  const _MenuList({required this.items});
+
+  final List<_MenuItem> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.outline.withValues(alpha: 0.6)),
+      ),
+      child: Column(
+        children: [
+          for (var i = 0; i < items.length; i++) ...[
+            if (i > 0) const Divider(height: 1, indent: 64, color: AppColors.outline),
+            PressScale(
+              onTap: items[i].onTap,
+              semanticsLabel: items[i].label,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                child: Row(
+                  children: [
+                    Icon(items[i].icon, color: AppColors.primary, size: 26),
+                    const SizedBox(width: 22),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(items[i].label, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                          Text(items[i].detail, style: text.bodyMedium?.copyWith(fontSize: 13)),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -151,7 +229,11 @@ class _GroupTile extends StatelessWidget {
       semanticsLabel: 'Play with ${group.name}',
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
-        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(20)),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.outline.withValues(alpha: 0.6)),
+        ),
         child: Row(
           children: [
             SizedBox(
@@ -184,35 +266,6 @@ class _GroupTile extends StatelessWidget {
                 PopupMenuItem(value: 'delete', child: Text('Delete')),
               ],
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Tile extends StatelessWidget {
-  const _Tile({required this.icon, required this.label, required this.onTap});
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return PressScale(
-      onTap: onTap,
-      semanticsLabel: label,
-      child: Container(
-        height: 96,
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(20)),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: AppColors.primary, size: 28),
-            const SizedBox(height: 8),
-            Text(label, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800)),
           ],
         ),
       ),

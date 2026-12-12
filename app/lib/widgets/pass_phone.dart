@@ -79,9 +79,10 @@ class _HoldToRevealState extends State<HoldToReveal> {
         constraints: const BoxConstraints(minHeight: 240),
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: _showing ? AppColors.surfaceHigh : AppColors.surface,
+          // The secret sits in a dark well; the highlighter ring lights up while it shows.
+          color: AppColors.pocket,
           borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: _showing ? AppColors.primary : AppColors.outline, width: 2),
+          border: Border.all(color: _showing ? AppColors.primary : AppColors.outline, width: _showing ? 3 : 2),
         ),
         child: AnimatedSwitcher(
           duration: duration,

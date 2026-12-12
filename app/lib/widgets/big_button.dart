@@ -26,11 +26,12 @@ class BigButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (background, foreground, border) = switch (style) {
-      BigButtonStyle.primary => (AppColors.primary, AppColors.onPrimary, Colors.transparent),
-      BigButtonStyle.secondary => (AppColors.surfaceHigh, AppColors.text, Colors.transparent),
-      BigButtonStyle.ghost => (Colors.transparent, AppColors.text, AppColors.outline),
-      BigButtonStyle.danger => (AppColors.danger, Colors.white, Colors.transparent),
+    // Solid buttons get a darker lower edge, like a printed block's shadow side: flat colour, no shadow.
+    final (background, foreground, border, lip) = switch (style) {
+      BigButtonStyle.primary => (AppColors.primary, AppColors.onPrimary, Colors.transparent, const Color(0xFFB89A1E)),
+      BigButtonStyle.secondary => (AppColors.surfaceHigh, AppColors.text, Colors.transparent, AppColors.pocket),
+      BigButtonStyle.ghost => (Colors.transparent, AppColors.text, AppColors.outline, Colors.transparent),
+      BigButtonStyle.danger => (AppColors.danger, AppColors.ivory, Colors.transparent, const Color(0xFFA82C0C)),
     };
     final content = Row(
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
@@ -46,18 +47,24 @@ class BigButton extends StatelessWidget {
         ),
       ],
     );
+    final radius = BorderRadius.circular(compact ? 14 : 18);
+    final lipHeight = style == BigButtonStyle.ghost ? 0.0 : (compact ? 3.0 : 4.0);
     return PressScale(
       onTap: onPressed,
       semanticsLabel: label,
-      child: Container(
-        constraints: BoxConstraints(minHeight: compact ? 48 : 60),
-        padding: EdgeInsets.symmetric(horizontal: compact ? 16 : 22, vertical: compact ? 10 : 16),
-        decoration: BoxDecoration(
-          color: background,
-          borderRadius: BorderRadius.circular(compact ? 16 : 20),
-          border: Border.all(color: border, width: 1.5),
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: lip, borderRadius: radius),
+        child: Container(
+          margin: EdgeInsets.only(bottom: lipHeight),
+          constraints: BoxConstraints(minHeight: (compact ? 48 : 60) - lipHeight),
+          padding: EdgeInsets.symmetric(horizontal: compact ? 16 : 22, vertical: compact ? 10 : 15),
+          decoration: BoxDecoration(
+            color: background,
+            borderRadius: radius,
+            border: style == BigButtonStyle.ghost ? Border.all(color: border, width: 1.5) : null,
+          ),
+          child: content,
         ),
-        child: content,
       ),
     );
   }

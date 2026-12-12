@@ -2,43 +2,48 @@ import 'package:flutter/material.dart';
 
 import '../app/theme.dart';
 
-/// The Oddball mark drawn in Flutter: three balls, the middle one lifted, bigger and yellow.
+/// The Oddball mark: three dots. Two ivory dots sit on the line; the red-orange one in
+/// the middle is bigger and lifted, the odd one out.
 /// Same geometry as assets/brand/icon.svg, so the launcher icon and the home screen match.
 class OddballMark extends StatelessWidget {
   const OddballMark({super.key, this.size = 40});
 
-  /// Radius of the yellow ball.
+  /// Radius of the queen.
   final double size;
 
   @override
   Widget build(BuildContext context) {
     final r = size;
-    final small = r * 0.62;
-    final gap = r * 1.62;
-    final lift = r * 0.42;
+    final small = r * 0.64;
+    final gap = r * 1.84;
+    final lift = r * 0.4;
     final width = gap * 2 + small * 2;
-    final height = r * 2 + lift;
-    Widget ball(double cx, double cy, double radius, Color color) => Positioned(
-          left: cx - radius,
-          top: cy - radius,
+    // The queen's top must sit inside the box: it is the highest point of the mark.
+    final queenCy = r;
+    final sideCy = queenCy + lift;
+    final height = sideCy + small;
+    final cx = width / 2;
+
+    Widget dot(double x, double y, double radius, Color fill) => Positioned(
+          left: x - radius,
+          top: y - radius,
           child: Container(
             width: radius * 2,
             height: radius * 2,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            decoration: BoxDecoration(color: fill, shape: BoxShape.circle),
           ),
         );
-    final cx = width / 2;
-    final cy = r + lift * 0.6;
+
     return ExcludeSemantics(
       child: SizedBox(
         width: width,
-        height: height + small * 0.2,
+        height: height,
         child: Stack(
+          clipBehavior: Clip.none,
           children: [
-            ball(cx - gap, cy + lift * 0.35, small, AppColors.text),
-            ball(cx + gap, cy + lift * 0.35, small, AppColors.text),
-            ball(cx, cy - lift, r, AppColors.primary),
-            ball(cx - r * 0.32, cy - lift - r * 0.34, r * 0.2, const Color(0xFFFFF3B8)),
+            dot(cx - gap, sideCy, small, AppColors.ivory),
+            dot(cx + gap, sideCy, small, AppColors.ivory),
+            dot(cx, queenCy, r, AppColors.stamp),
           ],
         ),
       ),
@@ -56,14 +61,17 @@ class OddballWordmark extends StatelessWidget {
       header: true,
       label: 'Oddball',
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          const OddballMark(size: 22),
-          const SizedBox(width: 14),
+          const OddballMark(size: 20),
+          const SizedBox(width: 12),
           ExcludeSemantics(
-            child: Text(
-              'oddball',
-              style: Theme.of(context).textTheme.displayMedium?.copyWith(height: 1.0),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 2),
+              child: Text(
+                'oddball',
+                style: Theme.of(context).textTheme.displayMedium?.copyWith(height: 1.15, letterSpacing: -1.2),
+              ),
             ),
           ),
         ],
