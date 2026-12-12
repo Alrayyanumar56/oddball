@@ -124,12 +124,12 @@ class AppTheme {
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.background,
       textTheme: base.textTheme.apply(bodyColor: AppColors.text, displayColor: AppColors.text).copyWith(
-            displayLarge: const TextStyle(fontSize: 56, fontWeight: FontWeight.w800, height: 0.95, letterSpacing: -1.5),
-            displayMedium: const TextStyle(fontSize: 40, fontWeight: FontWeight.w800, height: 1.0, letterSpacing: -1),
-            headlineMedium: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, height: 1.1, letterSpacing: -0.5),
-            titleLarge: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-            titleMedium: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-            bodyLarge: const TextStyle(fontSize: 17, height: 1.4),
+            displayLarge: const TextStyle(color: AppColors.text, fontSize: 56, fontWeight: FontWeight.w800, height: 0.95, letterSpacing: -1.5),
+            displayMedium: const TextStyle(color: AppColors.text, fontSize: 40, fontWeight: FontWeight.w800, height: 1.0, letterSpacing: -1),
+            headlineMedium: const TextStyle(color: AppColors.text, fontSize: 28, fontWeight: FontWeight.w800, height: 1.1, letterSpacing: -0.5),
+            titleLarge: const TextStyle(color: AppColors.text, fontSize: 22, fontWeight: FontWeight.w800),
+            titleMedium: const TextStyle(color: AppColors.text, fontSize: 17, fontWeight: FontWeight.w600),
+            bodyLarge: const TextStyle(color: AppColors.text, fontSize: 17, height: 1.4),
             bodyMedium: const TextStyle(fontSize: 15, height: 1.4, color: AppColors.muted),
           ),
       appBarTheme: const AppBarTheme(
