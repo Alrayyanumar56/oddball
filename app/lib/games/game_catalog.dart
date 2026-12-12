@@ -15,6 +15,9 @@ class GameCatalog {
   static const mathDuel = 'math-duel';
   static const wordChainDuel = 'word-chain-duel';
 
+  /// Games the random night never picks. They stay in All games for anyone who wants them.
+  static const Set<String> notInRotation = {wordChain, wordChainDuel, mathRush, mathDuel};
+
   static const List<GameInfo> all = [
     GameInfo(
       key: guessNumber,

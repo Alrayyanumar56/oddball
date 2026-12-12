@@ -39,6 +39,13 @@ class GameContext {
 
   AudioService get audio => Get.find<AudioService>();
 
+  /// How many rounds this game plays, from the group's choice. "Everyone" means one
+  /// round per player, so every player gets a turn holding the secret.
+  int get rounds {
+    final chosen = settings.roundsPerGame.value;
+    return chosen == 0 ? players.length : chosen;
+  }
+
   Map<String, String> get names => {for (final p in players) p.id: p.name};
 
   /// Starts every player on zero so nobody is missing from the results.

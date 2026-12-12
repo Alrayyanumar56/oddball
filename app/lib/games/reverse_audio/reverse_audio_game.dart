@@ -35,7 +35,7 @@ class _ReverseAudioGameState extends State<ReverseAudioGame> {
 
   static const int maxListens = 3;
 
-  late final int _rounds = ctx.players.length.clamp(1, 3);
+  late final int _rounds = ctx.rounds;
   late final int _first = ctx.rng.nextInt(ctx.players.length);
   late final Map<String, int> _scores = ctx.emptyScores();
 

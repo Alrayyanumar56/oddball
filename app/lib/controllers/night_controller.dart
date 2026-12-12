@@ -36,6 +36,9 @@ class NightController extends GetxController {
   final Map<String, int> thumbs = {};
   final Set<String> rulesSeen = {};
   String? lastGame;
+
+  /// The game on screen right now, so its menu can restart it.
+  String? currentGame;
   DateTime? _startedAt;
   BlockResult? lastBlock;
 

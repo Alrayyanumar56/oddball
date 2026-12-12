@@ -25,6 +25,10 @@ class SettingsController extends GetxController {
   /// Odd One Out: may Mr. White give the first clue? Off unless the group changes it.
   final whiteFirst = WhiteFirst.off.obs;
 
+  /// Rounds per game. 0 means one round for each player, so everyone gets a turn.
+  static const List<int> roundChoices = [1, 2, 3, 5, 0];
+  final roundsPerGame = 3.obs;
+
   /// Locales whose content can be dealt.
   Set<String> get locales => romanUrdu.value ? {'en', 'ur-Latn'} : {'en'};
 
@@ -37,6 +41,8 @@ class SettingsController extends GetxController {
       haptics.value = (saved['haptics'] as bool?) ?? true;
       apiBaseUrl.value = (saved['apiBaseUrl'] as String?) ?? ApiClient.defaultBaseUrl;
       whiteFirst.value = WhiteFirst.values.asNameMap()[saved['whiteFirst']] ?? WhiteFirst.off;
+      final rounds = saved['roundsPerGame'];
+      roundsPerGame.value = rounds is int && roundChoices.contains(rounds) ? rounds : 3;
     } else {
       regionCode.value = _detectRegion();
       romanUrdu.value = regionCode.value == 'PK';
@@ -51,7 +57,13 @@ class SettingsController extends GetxController {
         'haptics': haptics.value,
         'apiBaseUrl': apiBaseUrl.value,
         'whiteFirst': whiteFirst.value.name,
+        'roundsPerGame': roundsPerGame.value,
       });
+
+  void setRoundsPerGame(int value) {
+    roundsPerGame.value = roundChoices.contains(value) ? value : 3;
+    save();
+  }
 
   void setRegion(String code) {
     regionCode.value = supportedRegions.contains(code) ? code : 'INTL';

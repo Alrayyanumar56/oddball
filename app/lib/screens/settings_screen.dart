@@ -8,6 +8,7 @@ import '../services/api_client.dart';
 import '../services/content_repository.dart';
 import '../services/sync_service.dart';
 import '../widgets/big_button.dart';
+import '../widgets/option_chips.dart';
 
 /// Region, language and family settings, plus the server address and a manual sync.
 class SettingsScreen extends StatefulWidget {
@@ -82,6 +83,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
               title: const Text('Vibration'),
               value: _settings.haptics.value,
               onChanged: _settings.setHaptics,
+            ),
+            const SizedBox(height: 16),
+            OptionChips<int>(
+              label: 'Rounds per game',
+              options: {for (final n in SettingsController.roundChoices) n: n == 0 ? 'Everyone once' : '$n'},
+              value: _settings.roundsPerGame.value,
+              onChanged: _settings.setRoundsPerGame,
             ),
             const Divider(height: 40, color: AppColors.outline),
             Text('Content server', style: text.titleLarge),

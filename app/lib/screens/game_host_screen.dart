@@ -3,11 +3,13 @@ import 'package:get/get.dart';
 
 import '../app/theme.dart';
 import '../controllers/night_controller.dart';
+import '../controllers/settings_controller.dart';
 import '../games/game_catalog.dart';
 import '../games/game_context.dart';
 import '../games/game_registry.dart';
 import '../widgets/big_button.dart';
 import '../widgets/count_up_text.dart';
+import '../widgets/option_chips.dart';
 import 'block_summary_screen.dart';
 
 /// Hosts one block of one game: shows the rules card the first time tonight,
@@ -22,10 +24,24 @@ class GameHostScreen extends StatefulWidget {
 }
 
 class _GameHostScreenState extends State<GameHostScreen> {
+  /// Games whose length is a number of rounds the group can choose.
+  static const Set<String> _roundBased = {
+    GameCatalog.guessIt,
+    GameCatalog.guessNumber,
+    GameCatalog.reverseAudio,
+    GameCatalog.stopTimer,
+  };
+
   final NightController _night = Get.find<NightController>();
   late bool _showRules = !_night.rulesSeen.contains(widget.gameKey);
   late final GameContext _ctx = GameContext(gameKey: widget.gameKey, onComplete: _complete);
   bool _completed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _night.currentGame = widget.gameKey;
+  }
 
   void _complete(Map<String, int> scores) {
     if (_completed) return;
@@ -43,7 +59,12 @@ class _GameHostScreenState extends State<GameHostScreen> {
       appBar: AppBar(leading: IconButton(tooltip: 'Back', icon: const Icon(Icons.close), onPressed: Get.back)),
       body: SafeArea(
         top: false,
-        child: Padding(
+        // Scrolls on short phones instead of overflowing; fills the screen on tall ones.
+        child: CustomScrollView(
+          slivers: [
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,6 +97,18 @@ class _GameHostScreenState extends State<GameHostScreen> {
                   ),
                 ),
               const Spacer(),
+              if (_roundBased.contains(widget.gameKey)) ...[
+                Obx(() {
+                  final settings = Get.find<SettingsController>();
+                  return OptionChips<int>(
+                    label: 'Rounds',
+                    options: {for (final n in SettingsController.roundChoices) n: n == 0 ? 'Everyone once' : '$n'},
+                    value: settings.roundsPerGame.value,
+                    onChanged: settings.setRoundsPerGame,
+                  );
+                }),
+                const SizedBox(height: 20),
+              ],
               BigButton(
                 label: "Let's play",
                 icon: Icons.play_arrow_rounded,
@@ -86,6 +119,9 @@ class _GameHostScreenState extends State<GameHostScreen> {
               ),
             ],
           ),
+        ),
+            ),
+          ],
         ),
       ),
     );

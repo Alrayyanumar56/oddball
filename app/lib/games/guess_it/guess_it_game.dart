@@ -32,7 +32,7 @@ class _GuessItGameState extends State<GuessItGame> {
   static const int hintAfter = 10;
   static const int freeRerolls = 2;
 
-  late final int _rounds = ctx.players.length.clamp(1, 3);
+  late final int _rounds = ctx.rounds;
   late final int _firstHolder = ctx.rng.nextInt(ctx.players.length);
   late final Map<String, int> _scores = ctx.emptyScores();
 

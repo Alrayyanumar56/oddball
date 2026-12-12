@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../app/theme.dart';
+import '../controllers/night_controller.dart';
+import '../screens/game_host_screen.dart';
 import 'big_button.dart';
 
-/// Frame for every game screen: game name, round counter and a quit button
-/// that asks first, so a stray tap never throws away a block.
+/// Frame for every game screen: game name, round counter and a menu that can skip
+/// to the next game, restart this one, or leave. Back gestures open the same menu,
+/// so a stray swipe never throws away a game.
 class GameScaffold extends StatelessWidget {
   const GameScaffold({super.key, required this.title, required this.child, this.progress, this.onQuit});
 
@@ -14,25 +17,54 @@ class GameScaffold extends StatelessWidget {
   final Widget child;
   final VoidCallback? onQuit;
 
-  Future<void> _confirmQuit(BuildContext context) async {
-    final quit = await showDialog<bool>(
+  Future<void> _openMenu(BuildContext context) async {
+    final night = Get.find<NightController>();
+    final choice = await showModalBottomSheet<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppColors.surface,
-        title: const Text('Leave this game?'),
-        content: const Text('Scores from this block will not count.'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep playing')),
-          TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Leave')),
-        ],
+      backgroundColor: AppColors.surface,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (night.active.value) ...[
+                BigButton(label: 'Skip to the next game', icon: Icons.skip_next_rounded, onPressed: () => Navigator.pop(context, 'skip')),
+                const SizedBox(height: 10),
+              ],
+              if (night.currentGame != null) ...[
+                BigButton(
+                  label: 'Restart this game',
+                  icon: Icons.restart_alt_rounded,
+                  style: BigButtonStyle.secondary,
+                  onPressed: () => Navigator.pop(context, 'restart'),
+                ),
+                const SizedBox(height: 10),
+              ],
+              BigButton(label: 'Leave', icon: Icons.logout_rounded, style: BigButtonStyle.ghost, onPressed: () => Navigator.pop(context, 'leave')),
+              const SizedBox(height: 8),
+              Text('Skipping or restarting drops this game\'s scores.',
+                  textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 13)),
+            ],
+          ),
+        ),
       ),
     );
-    if (quit == true) {
-      if (onQuit != null) {
-        onQuit!();
-      } else {
-        Get.back();
-      }
+    switch (choice) {
+      case 'skip':
+        night.lastGame = night.currentGame;
+        Get.off(() => GameHostScreen(gameKey: night.nextGame()), preventDuplicates: false);
+      case 'restart':
+        Get.off(() => GameHostScreen(gameKey: night.currentGame!), preventDuplicates: false);
+      case 'leave':
+        if (onQuit != null) {
+          onQuit!();
+        } else {
+          Get.back();
+        }
     }
   }
 
@@ -41,14 +73,14 @@ class GameScaffold extends StatelessWidget {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _confirmQuit(context);
+        if (!didPop) _openMenu(context);
       },
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
-            tooltip: 'Leave game',
-            icon: const Icon(Icons.close),
-            onPressed: () => _confirmQuit(context),
+            tooltip: 'Game menu',
+            icon: const Icon(Icons.menu_rounded),
+            onPressed: () => _openMenu(context),
           ),
           title: Text(title),
           actions: [

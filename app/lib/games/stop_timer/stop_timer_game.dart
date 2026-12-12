@@ -27,7 +27,7 @@ class StopTimerGame extends StatefulWidget {
 class _StopTimerGameState extends State<StopTimerGame> with SingleTickerProviderStateMixin {
   GameContext get ctx => widget.ctx;
 
-  static const int rounds = 3;
+  late final int rounds = ctx.rounds;
   static const Duration visibleFor = Duration(milliseconds: 1500);
 
   late final Map<String, int> _scores = ctx.emptyScores();

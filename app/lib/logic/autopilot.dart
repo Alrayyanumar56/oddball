@@ -18,6 +18,8 @@ class Autopilot {
   }) {
     var candidates = GameCatalog.forPlayers(playerCount);
     if (playerCount >= 3) candidates = candidates.where((g) => !g.isDuo).toList();
+    final inRotation = candidates.where((g) => !GameCatalog.notInRotation.contains(g.key)).toList();
+    if (inRotation.isNotEmpty) candidates = inRotation;
     if (candidates.length > 1 && lastGame != null) {
       candidates = candidates.where((g) => g.key != lastGame).toList();
     }

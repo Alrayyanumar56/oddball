@@ -71,4 +71,12 @@ void main() {
     }
     expect(picked, lessThan(15));
   });
+
+  test('the random night never picks Word Chain or Math Rush', () {
+    final rng = Random(21);
+    for (var i = 0; i < 300; i++) {
+      final next = Autopilot.pickNext(playerCount: 3 + i % 5, playedTonight: const [], blockIndex: i % 6, rng: rng);
+      expect(GameCatalog.notInRotation, isNot(contains(next)));
+    }
+  });
 }
