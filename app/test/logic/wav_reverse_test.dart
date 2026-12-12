@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:party_games/logic/wav_reverse.dart';
+import 'package:oddball/logic/wav_reverse.dart';
 
 /// Builds a minimal 16-bit mono PCM WAV file holding [samples].
 Uint8List wav(List<int> samples, {int extraChunkBytes = 0}) {

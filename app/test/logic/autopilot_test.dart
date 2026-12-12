@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:party_games/games/game_catalog.dart';
-import 'package:party_games/logic/autopilot.dart';
+import 'package:oddball/games/game_catalog.dart';
+import 'package:oddball/logic/autopilot.dart';
 
 void main() {
   test('never repeats the game that was just played', () {

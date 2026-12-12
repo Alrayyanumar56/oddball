@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:party_games/logic/spice.dart';
-import 'package:party_games/models/content.dart';
+import 'package:oddball/logic/spice.dart';
+import 'package:oddball/models/content.dart';
 
 void main() {
   test('starts low and rises by 0.1 per block up to 1', () {

@@ -4,9 +4,9 @@
 // which expects a `MyApp` class this project does not have.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:party_games/app/theme.dart';
-import 'package:party_games/widgets/big_button.dart';
-import 'package:party_games/widgets/player_avatar.dart';
+import 'package:oddball/app/theme.dart';
+import 'package:oddball/widgets/big_button.dart';
+import 'package:oddball/widgets/player_avatar.dart';
 
 Widget _host(Widget child) => MaterialApp(theme: AppTheme.dark, home: Scaffold(body: Center(child: child)));
 

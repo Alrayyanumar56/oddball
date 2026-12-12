@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:party_games/logic/math_problems.dart';
+import 'package:oddball/logic/math_problems.dart';
 
 int evaluate(String question) {
   final parts = question.split(' ');

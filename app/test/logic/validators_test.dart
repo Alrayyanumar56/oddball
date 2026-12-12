@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:party_games/logic/validators.dart';
+import 'package:oddball/logic/validators.dart';
 
 void main() {
   group('player names', () {

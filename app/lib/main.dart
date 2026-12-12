@@ -10,16 +10,16 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await Bootstrap.init();
-  runApp(const PartyGamesApp());
+  runApp(const OddballApp());
 }
 
-class PartyGamesApp extends StatelessWidget {
-  const PartyGamesApp({super.key});
+class OddballApp extends StatelessWidget {
+  const OddballApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Party Games',
+      title: 'Oddball',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
       defaultTransition: Transition.cupertino,

@@ -38,7 +38,7 @@ If `git status` complains about `index.lock`, delete `.git\index.lock` and run i
 Create an empty repo on GitHub (no README, no .gitignore), then:
 
 ```powershell
-git remote add origin https://github.com/Alrayyanumar56/party-games-app.git
+git remote add origin https://github.com/Alrayyanumar56/oddball.git
 git push -u origin main
 ```
 
@@ -48,7 +48,7 @@ The repo only has `lib/`, `test/`, `assets/`, the pubspec and the two Android ma
 
 ```powershell
 cd D:\Projects\party-games-app\app
-flutter create . --platforms=android --org com.alrayyan --project-name party_games
+flutter create . --platforms=android --org com.alrayyan --project-name oddball
 flutter pub get
 flutter analyze
 flutter test

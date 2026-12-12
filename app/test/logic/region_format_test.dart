@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:party_games/logic/region_format.dart';
-import 'package:party_games/models/number_theme.dart';
-import 'package:party_games/models/region.dart';
+import 'package:oddball/logic/region_format.dart';
+import 'package:oddball/models/number_theme.dart';
+import 'package:oddball/models/region.dart';
 
 const pk = Region(
   code: 'PK',

@@ -14,7 +14,7 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-/// Talks to the Party Games API (ASP.NET Core). Every call has a timeout, and
+/// Talks to the Oddball API (ASP.NET Core). Every call has a timeout, and
 /// every failure becomes an [ApiException] so screens can show one clear line.
 class ApiClient {
   ApiClient({required String baseUrl, required this.installId, http.Client? client})

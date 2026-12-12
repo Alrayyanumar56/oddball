@@ -1,4 +1,4 @@
-# Party Games App
+# Oddball
 
 Turn any gathering into a game night on one phone. Add names, tap Play, and the app deals secrets, runs turns, scores rounds and picks the next game.
 
@@ -43,7 +43,7 @@ cd api/src/PartyGames.Api && dotnet run          # http://localhost:5080, docs a
 
 # App
 cd app
-flutter create . --platforms=android --org com.alrayyan --project-name party_games   # first time only
+flutter create . --platforms=android --org com.alrayyan --project-name oddball   # first time only
 flutter pub get && flutter test && flutter run
 ```
 

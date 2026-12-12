@@ -1,11 +1,11 @@
-# Party Games: Flutter app
+# Oddball: Flutter app
 
 Android app built with Flutter and GetX. Everyone plays on one phone, passed around the group.
 
 ## Run
 
 ```bash
-flutter create . --platforms=android --org com.alrayyan --project-name party_games   # first time only: generates the Gradle files
+flutter create . --platforms=android --org com.alrayyan --project-name oddball   # first time only: generates the Gradle files
 flutter pub get
 flutter test
 flutter run                                                                          # debug build, talks to http://10.0.2.2:5080

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:party_games/logic/scoring.dart';
+import 'package:oddball/logic/scoring.dart';
 
 void main() {
   group('guessDistance', () {

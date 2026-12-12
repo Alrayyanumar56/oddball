@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:party_games/logic/number_generator.dart';
-import 'package:party_games/models/content.dart';
-import 'package:party_games/models/number_theme.dart';
+import 'package:oddball/logic/number_generator.dart';
+import 'package:oddball/models/content.dart';
+import 'package:oddball/models/number_theme.dart';
 
 const moneyRange = ThemeRange(region: 'PK', min: 100, max: 10000000, wildMin: 1, wildMax: 500000000);
 

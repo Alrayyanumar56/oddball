@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:party_games/logic/shuffle_bag.dart';
+import 'package:oddball/logic/shuffle_bag.dart';
 
 void main() {
   Set<String> ids(int n) => {for (var i = 0; i < n; i++) 'item-$i'};
