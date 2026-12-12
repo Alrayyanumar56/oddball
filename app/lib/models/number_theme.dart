@@ -60,7 +60,10 @@ class ChaosValue {
 enum UnitKind {
   currency,
   years,
-  weight;
+  weight,
+
+  /// A bare number, e.g. Number Duel's 1 to 100.
+  plain;
 
   static UnitKind parse(String value) => switch (value) {
         'currency' => UnitKind.currency,

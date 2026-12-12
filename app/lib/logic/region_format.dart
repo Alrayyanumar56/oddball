@@ -86,6 +86,7 @@ String formatValue(double value, UnitKind kind, Region region) => switch (kind) 
       UnitKind.currency => _currency(value, region),
       UnitKind.years => _years(value),
       UnitKind.weight => _weight(value, region),
+      UnitKind.plain => groupDigits(value, lakhStyle: region.usesLakh),
     };
 
 /// A keypad shortcut that multiplies the typed number.

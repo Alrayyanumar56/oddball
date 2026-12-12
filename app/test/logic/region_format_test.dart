@@ -66,6 +66,11 @@ void main() {
     expect(formatValue(0.3, UnitKind.weight, pk), '0.3 kg');
   });
 
+  test('plain numbers are just grouped digits', () {
+    expect(formatValue(42, UnitKind.plain, pk), '42');
+    expect(formatValue(1000, UnitKind.plain, us), '1,000');
+  });
+
   test('magnitude keys match the region', () {
     expect(magnitudeKeys(pk).map((m) => m.label), ['thousand', 'lakh', 'crore']);
     expect(magnitudeKeys(us).map((m) => m.label), ['K', 'M', 'B']);

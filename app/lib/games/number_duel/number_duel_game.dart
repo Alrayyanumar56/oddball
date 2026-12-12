@@ -109,7 +109,7 @@ class _NumberDuelGameState extends State<NumberDuelGame> {
 
   Widget _body(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final unit = UnitKind.years; // plain numbers: the keypad's years format shows digits only
+    const unit = UnitKind.plain;
     switch (_phase) {
       case _Phase.passSet:
         return PassPhoneGate(name: _setterName, hint: 'Pick a secret number from 1 to $_max.', onReady: () => _go(_Phase.setSecret));
