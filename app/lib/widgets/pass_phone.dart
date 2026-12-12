@@ -86,6 +86,7 @@ class _HoldToRevealState extends State<HoldToReveal> {
         ),
         child: AnimatedSwitcher(
           duration: duration,
+          layoutBuilder: (current, previous) => current ?? const SizedBox.shrink(),
           switchInCurve: Motion.easeOut,
           switchOutCurve: Motion.easeOut,
           transitionBuilder: (child, animation) => FadeTransition(
