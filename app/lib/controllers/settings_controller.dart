@@ -20,6 +20,8 @@ class SettingsController extends GetxController {
   final romanUrdu = false.obs;
   final familyMode = false.obs;
   final haptics = true.obs;
+  final music = true.obs;
+  final sounds = true.obs;
   final apiBaseUrl = ApiClient.defaultBaseUrl.obs;
 
   /// Odd One Out: may Mr. White give the first clue? Off unless the group changes it.
@@ -51,6 +53,8 @@ class SettingsController extends GetxController {
       romanUrdu.value = (saved['romanUrdu'] as bool?) ?? false;
       familyMode.value = (saved['familyMode'] as bool?) ?? false;
       haptics.value = (saved['haptics'] as bool?) ?? true;
+      music.value = (saved['music'] as bool?) ?? true;
+      sounds.value = (saved['sounds'] as bool?) ?? true;
       // An address saved from the emulator days (10.0.2.2) is unreachable on a
       // real phone, so treat it as "not set" and use the current default.
       final savedUrl = saved['apiBaseUrl'] as String?;
@@ -78,6 +82,8 @@ class SettingsController extends GetxController {
         'romanUrdu': romanUrdu.value,
         'familyMode': familyMode.value,
         'haptics': haptics.value,
+        'music': music.value,
+        'sounds': sounds.value,
         'apiBaseUrl': apiBaseUrl.value,
         'whiteFirst': whiteFirst.value.name,
         'roundsPerGame': roundsPerGame.value,
@@ -128,6 +134,16 @@ class SettingsController extends GetxController {
 
   void setWhiteFirst(WhiteFirst value) {
     whiteFirst.value = value;
+    save();
+  }
+
+  void setMusic(bool value) {
+    music.value = value;
+    save();
+  }
+
+  void setSounds(bool value) {
+    sounds.value = value;
     save();
   }
 

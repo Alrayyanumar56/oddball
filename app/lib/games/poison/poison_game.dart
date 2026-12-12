@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../services/sound_service.dart';
 
 import '../../app/theme.dart';
 import '../../models/player.dart';
@@ -81,6 +82,7 @@ class _PoisonGameState extends State<PoisonGame> {
 
   void _open(int index) {
     if (_opened.contains(index) || _hitPoison) return;
+    playSfx(Sfx.card);
     setState(() {
       _opened.add(index);
       if (_bombs.contains(index)) {
@@ -93,6 +95,7 @@ class _PoisonGameState extends State<PoisonGame> {
     });
     if (_hitPoison) {
       revealHaptic();
+      playSfx(Sfx.fail);
       Future.delayed(const Duration(milliseconds: 700), () {
         if (mounted) _go(_Phase.turnResult);
       });

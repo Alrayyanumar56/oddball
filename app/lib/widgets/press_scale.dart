@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
+import '../services/sound_service.dart';
+
 import '../app/theme.dart';
 import '../controllers/settings_controller.dart';
 
@@ -64,12 +66,14 @@ class _PressScaleState extends State<PressScale> {
 
 /// Light haptic tick, unless the player turned haptics off.
 void tapHaptic() {
+  playSfx(Sfx.tap);
   if (Get.isRegistered<SettingsController>() && !Get.find<SettingsController>().haptics.value) return;
   HapticFeedback.lightImpact();
 }
 
 /// Stronger haptic for reveals and results.
 void revealHaptic() {
+  playSfx(Sfx.reveal);
   if (Get.isRegistered<SettingsController>() && !Get.find<SettingsController>().haptics.value) return;
   HapticFeedback.mediumImpact();
 }

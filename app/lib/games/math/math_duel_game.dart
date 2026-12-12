@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../../services/sound_service.dart';
 
 import '../../app/theme.dart';
 import '../../logic/math_problems.dart';
@@ -43,6 +44,7 @@ class _MathDuelGameState extends State<MathDuelGame> {
     if (_over || _locked[player]) return;
     if (option == _problem.answer) {
       revealHaptic();
+      playSfx(Sfx.success);
       setState(() {
         _score[player]++;
         _lastWinner = player;

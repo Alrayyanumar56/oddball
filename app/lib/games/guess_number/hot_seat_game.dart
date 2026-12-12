@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../services/sound_service.dart';
 
 import '../../app/theme.dart';
 import '../../logic/hot_seat_rules.dart';
@@ -134,6 +135,7 @@ class _HotSeatGameState extends State<HotSeatGame> {
       _hitterId = guesser.id;
       _hitLap = _lap;
       revealHaptic();
+      playSfx(Sfx.success);
     } else {
       tapHaptic();
     }

@@ -384,61 +384,66 @@ class _GameTile extends StatelessWidget {
     return PressScale(
       onTap: onTap,
       semanticsLabel: '${game.name}, $players',
-      child: Container(
-        decoration: BoxDecoration(color: AppColors.ink, borderRadius: BorderRadius.circular(26)),
-        padding: const EdgeInsets.only(bottom: 5),
-        child: Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: style.color,
-            borderRadius: BorderRadius.circular(26),
-            border: Border.all(color: AppColors.ink, width: 2.5),
-          ),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.asset(GameStyle.tileArt(game.key), fit: BoxFit.cover, cacheWidth: 400),
-              Positioned(
-                left: 0,
-                top: 0,
-                right: 28,
-                child: Container(
-                  padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
-                  decoration: BoxDecoration(
-                    color: style.color,
-                    borderRadius: const BorderRadius.only(bottomRight: Radius.circular(18)),
-                  ),
-                  child: Text(
-                    game.name.toUpperCase(),
-                    maxLines: 2,
-                    style: TextStyle(
-                      fontFamily: AppTheme.font,
-                      fontSize: 14,
-                      height: 1.05,
-                      fontWeight: FontWeight.w800,
-                      color: style.ink,
+      // One even outline all round; the art is clipped to the inside edge of that
+      // outline so no page colour shows at the corners.
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.ink,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [BoxShadow(color: AppColors.ink.withValues(alpha: 0.14), blurRadius: 14, offset: const Offset(0, 6))],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(3),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(21),
+            child: ColoredBox(
+              color: style.color,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(GameStyle.tileArt(game.key), fit: BoxFit.cover, cacheWidth: 400),
+                  Positioned(
+                    left: 0,
+                    top: 0,
+                    right: 28,
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
+                      decoration: BoxDecoration(
+                        color: style.color,
+                        borderRadius: const BorderRadius.only(bottomRight: Radius.circular(16)),
+                      ),
+                      child: Text(
+                        game.name.toUpperCase(),
+                        maxLines: 2,
+                        style: TextStyle(
+                          fontFamily: AppTheme.font,
+                          fontSize: 14,
+                          height: 1.05,
+                          fontWeight: FontWeight.w800,
+                          color: style.ink,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-              Positioned(
-                left: 10,
-                bottom: 10,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(999)),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.person_rounded, size: 14, color: AppColors.ink),
-                      const SizedBox(width: 3),
-                      Text(players,
-                          style: const TextStyle(fontFamily: AppTheme.font, fontSize: 12, fontWeight: FontWeight.w800)),
-                    ],
+                  Positioned(
+                    left: 10,
+                    bottom: 10,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(999)),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.person_rounded, size: 14, color: AppColors.ink),
+                          const SizedBox(width: 3),
+                          Text(players, style: const TextStyle(fontFamily: AppTheme.font, fontSize: 12, fontWeight: FontWeight.w800)),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),

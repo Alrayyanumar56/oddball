@@ -57,6 +57,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
+              title: const Text('Music'),
+              subtitle: const Text('Calm music on the menus, lighter music in games'),
+              value: _settings.music.value,
+              onChanged: _settings.setMusic,
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Sound effects'),
+              subtitle: const Text('Taps, card flips, right and wrong answers'),
+              value: _settings.sounds.value,
+              onChanged: _settings.setSounds,
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
               title: const Text('Vibration'),
               value: _settings.haptics.value,
               onChanged: _settings.setHaptics,

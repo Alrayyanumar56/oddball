@@ -8,6 +8,7 @@ import '../controllers/packs_controller.dart';
 import '../controllers/settings_controller.dart';
 import '../services/api_client.dart';
 import '../services/audio_service.dart';
+import '../services/sound_service.dart';
 import '../services/content_picker.dart';
 import '../services/content_repository.dart';
 import '../services/event_outbox.dart';
@@ -30,6 +31,8 @@ class Bootstrap {
     final outbox = Get.put(EventOutbox(storage), permanent: true);
     Get.put(ContentPicker(content, storage, outbox), permanent: true);
     Get.put(AudioService(), permanent: true);
+    // Music and effects; never block start-up on audio.
+    unawaited(Get.put(SoundService(settings), permanent: true).init().catchError((_) {}));
 
     Get.put(GroupsController(storage), permanent: true).load();
     Get.put(NightController(storage, familyMode: settings.familyMode.value), permanent: true).loadHistory();

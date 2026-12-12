@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../../services/sound_service.dart';
 
 import '../../app/theme.dart';
 import '../../logic/math_problems.dart';
@@ -75,9 +76,11 @@ class _MathRushGameState extends State<MathRushGame> {
     setState(() {
       if (option == _problem.answer) {
         _correct++;
+        playSfx(Sfx.success);
         if (_correct % 4 == 0) _level = (_level + 1).clamp(1, _maxLevel);
       } else {
         _left -= 1;
+        playSfx(Sfx.fail);
       }
       _problem = MathProblems.next(ctx.rng, level: _level);
     });

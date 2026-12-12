@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/sound_service.dart';
 import 'package:get/get.dart';
 
 import '../app/theme.dart';
@@ -22,6 +23,12 @@ class BlockSummaryScreen extends StatefulWidget {
 }
 
 class _BlockSummaryScreenState extends State<BlockSummaryScreen> {
+  @override
+  void initState() {
+    super.initState();
+    playSfx(Sfx.win);
+  }
+
   final NightController _night = Get.find<NightController>();
   bool? _liked;
 

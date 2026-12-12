@@ -7,6 +7,7 @@ import '../controllers/settings_controller.dart';
 import '../games/game_catalog.dart';
 import '../games/game_context.dart';
 import '../games/game_registry.dart';
+import '../services/sound_service.dart';
 import '../widgets/game_options.dart';
 import '../widgets/how_to_play.dart';
 import '../widgets/option_chips.dart';
@@ -42,12 +43,21 @@ class _GameHostScreenState extends State<GameHostScreen> {
   void initState() {
     super.initState();
     _night.currentGame = widget.gameKey;
+    if (Get.isRegistered<SoundService>()) {
+      Get.find<SoundService>().gameOpened(silent: widget.gameKey == GameCatalog.reverseAudio);
+    }
     // First time this game is played on this phone: open the how-to-play cards once.
     if (_showRules && !Get.find<SettingsController>().tutorialsSeen.contains(widget.gameKey)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) showHowToPlay(context, widget.gameKey);
       });
     }
+  }
+
+  @override
+  void dispose() {
+    if (Get.isRegistered<SoundService>()) Get.find<SoundService>().gameClosed();
+    super.dispose();
   }
 
   void _complete(Map<String, int> scores) {
