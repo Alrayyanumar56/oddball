@@ -11,12 +11,10 @@ class HotSeatRules {
   /// Question-and-guess laps before the number is revealed anyway.
   static const int maxLaps = 3;
 
-  /// How close counts as a hit: within 5%, but never looser than half a unit,
-  /// so small numbers like an age of 30 or -1 must be exact.
-  static double hitTolerance(double actual) {
-    final fivePercent = actual.abs() * 0.05;
-    return fivePercent < 0.5 ? 0.5 : fivePercent;
-  }
+  /// How close counts as a hit. Below 100 (ages, small weights, -1) the guess
+  /// must be the exact whole number; from 100 up, within 5% counts, because
+  /// nobody can hit a salary of Rs 47,300 to the rupee.
+  static double hitTolerance(double actual) => actual.abs() < 100 ? 0.5 : actual.abs() * 0.05;
 
   static Verdict judge(double guess, double actual) {
     if ((guess - actual).abs() <= hitTolerance(actual)) return Verdict.hit;
