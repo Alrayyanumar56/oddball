@@ -24,14 +24,16 @@ Built overnight on 12 Dec 2026, while you slept. This page lists what exists, wh
 
 ## Run it (about 20 minutes)
 
-Android Studio is on your laptop, so do the Flutter part there.
+Everything below runs on your PC, in `D:\Projects\party-games-app`.
 
-### 1. Put the repo on GitHub (from the PC)
+### 1. Put the repo on GitHub
 
 ```powershell
 cd D:\Projects\party-games-app
 git status            # should be clean, branch main
 ```
+
+If `git status` complains about `index.lock`, delete `.git\index.lock` and run it again.
 
 Create an empty repo on GitHub (no README, no .gitignore), then:
 
@@ -40,14 +42,12 @@ git remote add origin https://github.com/Alrayyanumar56/party-games-app.git
 git push -u origin main
 ```
 
-Then `git clone` it on the laptop.
-
-### 2. Generate the Android platform files (laptop)
+### 2. Generate the Android platform files
 
 The repo only has `lib/`, `test/`, `assets/`, the pubspec and the two Android manifests. Let Flutter create the rest; it does not overwrite files that already exist:
 
-```bash
-cd party-games-app/app
+```powershell
+cd D:\Projects\party-games-app\app
 flutter create . --platforms=android --org com.alrayyan --project-name party_games
 flutter pub get
 flutter analyze
@@ -63,16 +63,14 @@ If `flutter pub get` complains about `record` 7: it needs Flutter 3.44 or newer.
 
 The app plays fully offline with the bundled content. The API is needed for content sync, sharing word packs by code, and usage stats.
 
-On the machine that runs the emulator:
-
-```bash
-cd api/src/PartyGames.Api
+```powershell
+cd D:\Projects\party-games-app\api\src\PartyGames.Api
 dotnet run
 # then, in another terminal:
-python ../../tests/smoke_test.py http://localhost:5080 local-dev-admin-key
+python ..\..\tests\smoke_test.py http://localhost:5080 local-dev-admin-key
 ```
 
-The emulator reaches it at `http://10.0.2.2:5080`, which is the app's default. To use the API on the PC from the laptop's emulator or a real phone, set the server address in the app's Settings to `http://<PC's LAN IP>:5080` and allow port 5080 through Windows Firewall.
+The emulator reaches it at `http://10.0.2.2:5080`, which is the app's default. For a real phone on the same Wi-Fi, set the server address in the app's Settings to `http://<PC's LAN IP>:5080` and allow port 5080 through Windows Firewall.
 
 ### 4. Deploy (for "live database and live APIs")
 
