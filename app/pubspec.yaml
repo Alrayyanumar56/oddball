@@ -10,7 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   # State management and navigation (same as the course reference app)
-  get: ^4.6.6
+  get: ^4.7.3
   # REST calls to the Party Games API (taught in Lecture 4)
   http: ^1.2.2
   # Local persistence: groups, settings, history, shuffle bags, event outbox
@@ -18,8 +18,9 @@ dependencies:
   # Cached content and audio files
   path_provider: ^2.1.4
   # Reverse Audio Battle: microphone recording and playback
-  record: ^6.0.0
-  audioplayers: ^6.1.0
+  # (record 7 needs Flutter 3.44 / Dart 3.12 or newer)
+  record: ^7.2.0
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
