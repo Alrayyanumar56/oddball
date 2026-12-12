@@ -38,6 +38,11 @@ void main() {
     expect(formatValue(4700, UnitKind.currency, us), r'$4,700');
   });
 
+  test('puts a minus in front of negative values', () {
+    expect(formatValue(-1, UnitKind.years, pk), '-1 year');
+    expect(formatValue(-500, UnitKind.currency, pk), '-Rs 500');
+  });
+
   test('formats large money in lakh and crore for lakh regions', () {
     expect(formatValue(150000, UnitKind.currency, pk), 'Rs 1.5 lakh');
     expect(formatValue(25000000, UnitKind.currency, pk), 'Rs 2.5 crore');

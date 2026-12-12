@@ -30,9 +30,10 @@ class NumberKeypad extends StatefulWidget {
 class _NumberKeypadState extends State<NumberKeypad> {
   String _digits = '';
   double _multiplier = 1;
+  bool _negative = false;
   String? _error;
 
-  double get _value => ((double.tryParse(_digits) ?? 0) * _multiplier);
+  double get _value => (double.tryParse(_digits) ?? 0) * _multiplier * (_negative ? -1 : 1);
 
   void _tap(String key) {
     setState(() {
@@ -43,6 +44,8 @@ class _NumberKeypadState extends State<NumberKeypad> {
         } else if (_digits.isNotEmpty) {
           _digits = _digits.substring(0, _digits.length - 1);
         }
+      } else if (key == '±') {
+        _negative = !_negative;
       } else if (key == '.') {
         if (!_digits.contains('.')) _digits = _digits.isEmpty ? '0.' : '$_digits.';
       } else if (_digits.length < 12) {
@@ -62,7 +65,7 @@ class _NumberKeypadState extends State<NumberKeypad> {
   @override
   Widget build(BuildContext context) {
     final magnitudes = widget.unitKind == UnitKind.currency ? magnitudeKeys(widget.region) : const <Magnitude>[];
-    final display = _digits.isEmpty ? '—' : formatValue(_value, widget.unitKind, widget.region);
+    final display = _digits.isEmpty ? (_negative ? '-' : '—') : formatValue(_value, widget.unitKind, widget.region);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -103,7 +106,7 @@ class _NumberKeypadState extends State<NumberKeypad> {
           ['1', '2', '3'],
           ['4', '5', '6'],
           ['7', '8', '9'],
-          ['.', '0', '⌫'],
+          ['±', '.', '0', '⌫'],
         ])
           Padding(
             padding: const EdgeInsets.only(bottom: 8),

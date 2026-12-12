@@ -82,12 +82,16 @@ String _weight(double kg, Region region) {
 }
 
 /// Formats a Guess the Number value for the group's region.
-String formatValue(double value, UnitKind kind, Region region) => switch (kind) {
-      UnitKind.currency => _currency(value, region),
-      UnitKind.years => _years(value),
-      UnitKind.weight => _weight(value, region),
-      UnitKind.plain => groupDigits(value, lakhStyle: region.usesLakh),
-    };
+/// Negative values (an age of -1 is a real chaos card) get a leading minus.
+String formatValue(double value, UnitKind kind, Region region) {
+  if (value < 0) return '-${formatValue(-value, kind, region)}';
+  return switch (kind) {
+    UnitKind.currency => _currency(value, region),
+    UnitKind.years => _years(value),
+    UnitKind.weight => _weight(value, region),
+    UnitKind.plain => groupDigits(value, lakhStyle: region.usesLakh),
+  };
+}
 
 /// A keypad shortcut that multiplies the typed number.
 class Magnitude {
