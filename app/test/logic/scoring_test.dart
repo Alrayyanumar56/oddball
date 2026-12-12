@@ -15,6 +15,11 @@ void main() {
       expect(guessDistance(0, 0), 0);
       expect(guessDistance(10, 0), greaterThan(0));
     });
+
+    test('tells negative numbers apart from positive ones', () {
+      expect(guessDistance(1, -1), greaterThan(0));
+      expect(guessDistance(-1, -1), 0);
+    });
   });
 
   group('rankScores (Hot Seat)', () {

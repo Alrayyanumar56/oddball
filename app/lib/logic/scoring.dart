@@ -12,9 +12,11 @@ const List<int> placementTable = [5, 3, 1];
 ///
 /// Guessing double and guessing half are equally wrong, and a chaos-sized
 /// value (age 250, Rs 10 arab) cannot swamp everyone else's distance.
-/// `+ 1` keeps the formula defined when the real value or the guess is zero.
-double guessDistance(double guess, double actual) =>
-    (log((guess.abs() + 1) / (actual.abs() + 1))).abs();
+/// Each value is mapped to sign × ln(|x| + 1): the `+ 1` keeps zero defined, and
+/// keeping the sign means a guess of 1 is not "exact" for a value of -1.
+double guessDistance(double guess, double actual) => (_signedLog(guess) - _signedLog(actual)).abs();
+
+double _signedLog(double x) => x.sign * log(x.abs() + 1);
 
 /// Hot Seat scoring: with N guessers, the closest guess gets N points, the next
 /// N - 1, down to 1 for the farthest. Tied guesses share the higher rank's points.
