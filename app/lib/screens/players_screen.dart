@@ -160,6 +160,16 @@ class _PlayersScreenState extends State<PlayersScreen> {
                       value: _saveGroup,
                       onChanged: (v) => setState(() => _saveGroup = v),
                     ),
+                  if (!_editing)
+                    Obx(
+                      () => SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('Family friendly tonight'),
+                        subtitle: const Text('Milder cards, nothing you would not say in front of elders'),
+                        value: Get.find<SettingsController>().familyMode.value,
+                        onChanged: Get.find<SettingsController>().setFamilyMode,
+                      ),
+                    ),
                   if (_editing || _saveGroup)
                     TextField(
                       controller: _groupController,

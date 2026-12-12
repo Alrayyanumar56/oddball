@@ -10,6 +10,7 @@ import '../widgets/player_avatar.dart';
 import '../widgets/press_scale.dart';
 import 'game_host_screen.dart';
 import 'home_screen.dart';
+import 'library_screen.dart';
 
 /// After every block: who scored, the night leaderboard, and the choice to
 /// play the same game again, let the autopilot pick, or end the night.
@@ -123,6 +124,18 @@ class _BlockSummaryScreenState extends State<BlockSummaryScreen> {
                     ),
                   ),
                   const SizedBox(width: 10),
+                  Expanded(
+                    child: BigButton(
+                      label: 'Choose game',
+                      style: BigButtonStyle.secondary,
+                      onPressed: () => Get.off(() => const LibraryScreen(), transition: Transition.fadeIn),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
                   Expanded(child: BigButton(label: 'End night', style: BigButtonStyle.ghost, onPressed: _endNight)),
                 ],
               ),
