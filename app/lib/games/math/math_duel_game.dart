@@ -32,7 +32,12 @@ class _MathDuelGameState extends State<MathDuelGame> {
   int? _lastWinner;
   bool _over = false;
 
-  int get _level => 1 + (_score[0] + _score[1]) ~/ 6;
+  /// Difficulty (easy .. extra hard) shifts the starting level; sums still get harder as you score.
+  int get _level {
+    final base = const [1, 1, 2, 3][ctx.settings.difficultyOf(ctx.gameKey) - 1];
+    final cap = ctx.settings.difficultyOf(ctx.gameKey) == 1 ? 2 : 3;
+    return (base + (_score[0] + _score[1]) ~/ 6).clamp(1, cap);
+  }
 
   void _tap(int player, int option) {
     if (_over || _locked[player]) return;

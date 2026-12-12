@@ -60,7 +60,10 @@ class _OddOneOutGameState extends State<OddOneOutGame> {
   Winner? _winner;
   String? _hint;
 
-  bool get _hasMrWhite => Undercover.roleCounts(ctx.players.length).mrWhite > 0;
+  int? get _undercoverChoice => ctx.settings.undercovers.value < 0 ? null : ctx.settings.undercovers.value;
+  int? get _whiteChoice => ctx.settings.mrWhites.value < 0 ? null : ctx.settings.mrWhites.value;
+  bool get _hasMrWhite =>
+      Undercover.roleCounts(ctx.players.length, undercovers: _undercoverChoice, whites: _whiteChoice).mrWhite > 0;
 
   Role _role(Player p) => _roles[p.id]!;
 
@@ -78,7 +81,8 @@ class _OddOneOutGameState extends State<OddOneOutGame> {
       ctx.onComplete(ctx.emptyScores());
       return;
     }
-    _roles = Undercover.assignRoles([for (final p in ctx.players) p.id], ctx.rng);
+    _roles = Undercover.assignRoles([for (final p in ctx.players) p.id], ctx.rng,
+        undercovers: _undercoverChoice, whites: _whiteChoice);
     setState(() {
       _isNumberRound = numbers;
       _dealIndex = 0;

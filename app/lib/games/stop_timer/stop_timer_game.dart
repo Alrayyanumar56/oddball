@@ -28,7 +28,9 @@ class _StopTimerGameState extends State<StopTimerGame> with SingleTickerProvider
   GameContext get ctx => widget.ctx;
 
   late final int rounds = ctx.rounds;
-  static const Duration visibleFor = Duration(milliseconds: 1500);
+  /// How long the clock shows before it hides, by difficulty (easy .. extra hard).
+  static const List<int> _visibleMs = [3000, 1500, 800, 0];
+  Duration get visibleFor => Duration(milliseconds: _visibleMs[ctx.settings.difficultyOf(ctx.gameKey) - 1]);
 
   late final Map<String, int> _scores = ctx.emptyScores();
   late final Ticker _ticker = createTicker(_onTick);

@@ -6,6 +6,20 @@ import 'package:oddball/models/number_theme.dart';
 
 void main() {
   group('roleCounts', () {
+    test('a chosen count is used when the table allows it', () {
+      expect(Undercover.roleCounts(8, undercovers: 1, whites: 2), (undercover: 1, mrWhite: 2));
+    });
+
+    test('a chosen count is capped so impostors start outnumbered', () {
+      // 6 players: at most 2 odd ones out, Mr. White keeps his seat first.
+      expect(Undercover.roleCounts(6, undercovers: 3, whites: 1), (undercover: 1, mrWhite: 1));
+      expect(Undercover.roleCounts(4, undercovers: 2, whites: 2), (undercover: 0, mrWhite: 1));
+    });
+
+    test('zero of both still deals one undercover', () {
+      expect(Undercover.roleCounts(5, undercovers: 0, whites: 0), (undercover: 1, mrWhite: 0));
+    });
+
     test('small tables get one undercover and no Mr. White', () {
       expect(Undercover.roleCounts(4), (undercover: 1, mrWhite: 0));
     });

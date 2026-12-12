@@ -35,6 +35,11 @@ class _MathRushGameState extends State<MathRushGame> {
   int _player = 0;
   int _correct = 0;
   int _level = 1;
+
+  /// Difficulty (easy .. extra hard) sets where the sums start and how hard they get.
+  int get _difficulty => ctx.settings.difficultyOf(ctx.gameKey);
+  int get _startLevel => const [1, 1, 2, 3][_difficulty - 1];
+  int get _maxLevel => const [2, 3, 3, 3][_difficulty - 1];
   double _left = sprintSeconds.toDouble();
   late MathProblem _problem = MathProblems.next(ctx.rng);
   Timer? _timer;
@@ -47,7 +52,7 @@ class _MathRushGameState extends State<MathRushGame> {
 
   void _startSprint() {
     _correct = 0;
-    _level = 1;
+    _level = _startLevel;
     _left = sprintSeconds.toDouble();
     _problem = MathProblems.next(ctx.rng, level: _level);
     _timer?.cancel();
@@ -70,7 +75,7 @@ class _MathRushGameState extends State<MathRushGame> {
     setState(() {
       if (option == _problem.answer) {
         _correct++;
-        if (_correct % 4 == 0) _level = (_level + 1).clamp(1, 3);
+        if (_correct % 4 == 0) _level = (_level + 1).clamp(1, _maxLevel);
       } else {
         _left -= 1;
       }

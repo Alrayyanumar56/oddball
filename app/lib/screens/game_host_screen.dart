@@ -7,9 +7,10 @@ import '../controllers/settings_controller.dart';
 import '../games/game_catalog.dart';
 import '../games/game_context.dart';
 import '../games/game_registry.dart';
-import '../widgets/big_button.dart';
-import '../widgets/count_up_text.dart';
+import '../widgets/game_options.dart';
+import '../widgets/how_to_play.dart';
 import '../widgets/option_chips.dart';
+import '../widgets/press_scale.dart';
 import 'block_summary_screen.dart';
 
 /// Hosts one block of one game: shows the rules card the first time tonight,
@@ -41,6 +42,12 @@ class _GameHostScreenState extends State<GameHostScreen> {
   void initState() {
     super.initState();
     _night.currentGame = widget.gameKey;
+    // First time this game is played on this phone: open the how-to-play cards once.
+    if (_showRules && !Get.find<SettingsController>().tutorialsSeen.contains(widget.gameKey)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) showHowToPlay(context, widget.gameKey);
+      });
+    }
   }
 
   void _complete(Map<String, int> scores) {
@@ -54,73 +61,164 @@ class _GameHostScreenState extends State<GameHostScreen> {
   Widget build(BuildContext context) {
     if (!_showRules) return buildGame(_ctx);
     final game = GameCatalog.byKey(widget.gameKey);
+    final style = GameStyle.of(widget.gameKey);
     final text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(leading: IconButton(tooltip: 'Back', icon: const Icon(Icons.close), onPressed: Get.back)),
-      body: SafeArea(
-        top: false,
-        // Scrolls on short phones instead of overflowing; fills the screen on tall ones.
-        child: CustomScrollView(
-          slivers: [
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Up next', style: text.titleMedium?.copyWith(color: AppColors.muted)),
-              const SizedBox(height: 4),
-              Text(game.name, style: text.displayMedium?.copyWith(color: AppColors.primary)),
-              const SizedBox(height: 8),
-              Text(game.tagline, style: text.bodyLarge),
-              const SizedBox(height: 28),
-              for (var i = 0; i < game.rules.length; i++)
-                StaggerIn(
-                  index: i + 2,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 32,
-                          height: 32,
-                          alignment: Alignment.center,
-                          decoration: const BoxDecoration(color: AppColors.surfaceHigh, shape: BoxShape.circle),
-                          child: Text('${i + 1}', style: const TextStyle(fontWeight: FontWeight.w800)),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(child: Text(game.rules[i], style: text.titleMedium)),
-                      ],
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Container(
+              height: 250,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: style.color,
+                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(36)),
+                border: const Border(bottom: BorderSide(color: AppColors.ink, width: 2.5)),
+              ),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(GameStyle.tileArt(widget.gameKey), fit: BoxFit.cover, alignment: const Alignment(0, -0.2)),
+                  SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _HeroButton(icon: Icons.close_rounded, label: 'Back', onTap: Get.back),
+                          const Spacer(),
+                          _HeroButton(
+                            icon: Icons.question_mark_rounded,
+                            label: 'How to play',
+                            onTap: () => showHowToPlay(context, widget.gameKey),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              const Spacer(),
-              if (_roundBased.contains(widget.gameKey)) ...[
-                Obx(() {
-                  final settings = Get.find<SettingsController>();
-                  return OptionChips<int>(
-                    label: 'Rounds',
-                    options: {for (final n in SettingsController.roundChoices) n: n == 0 ? 'Everyone once' : '$n'},
-                    value: settings.roundsPerGame.value,
-                    onChanged: settings.setRoundsPerGame,
-                  );
-                }),
-                const SizedBox(height: 20),
-              ],
-              BigButton(
-                label: "Let's play",
-                icon: Icons.play_arrow_rounded,
-                onPressed: () => setState(() {
-                  _night.rulesSeen.add(widget.gameKey);
-                  _showRules = false;
-                }),
+                ],
               ),
-            ],
-          ),
-        ),
             ),
+          ),
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('UP NEXT', style: text.labelLarge?.copyWith(color: AppColors.muted, fontWeight: FontWeight.w800, letterSpacing: 1)),
+                    const SizedBox(height: 2),
+                    Text(game.name, style: text.displayMedium?.copyWith(fontSize: 36)),
+                    const SizedBox(height: 6),
+                    Text(game.tagline, style: text.bodyLarge?.copyWith(color: AppColors.muted)),
+                    const SizedBox(height: 12),
+                    _HowToPlayLink(onTap: () => showHowToPlay(context, widget.gameKey), color: style.shade),
+                    const SizedBox(height: 16),
+                    if (hasGameOptions(widget.gameKey)) ...[
+                      GameOptionsCard(gameKey: widget.gameKey, playerCount: _night.players.length),
+                      const SizedBox(height: 16),
+                    ],
+                    if (_roundBased.contains(widget.gameKey))
+                      Obx(() {
+                        final settings = Get.find<SettingsController>();
+                        return OptionChips<int>(
+                          label: 'Rounds',
+                          options: {for (final n in SettingsController.roundChoices) n: n == 0 ? 'Everyone once' : '$n'},
+                          value: settings.roundsPerGame.value,
+                          onChanged: settings.setRoundsPerGame,
+                        );
+                      }),
+                    const Spacer(),
+                    const SizedBox(height: 20),
+                    PressScale(
+                      semanticsLabel: "Let's play",
+                      onTap: () => setState(() {
+                        _night.rulesSeen.add(widget.gameKey);
+                        _showRules = false;
+                      }),
+                      child: Container(
+                        decoration: BoxDecoration(color: style.shade, borderRadius: BorderRadius.circular(22)),
+                        padding: const EdgeInsets.only(bottom: 5),
+                        child: Container(
+                          height: 62,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(color: style.color, borderRadius: BorderRadius.circular(22)),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.play_arrow_rounded, color: style.ink, size: 30),
+                              const SizedBox(width: 6),
+                              Text("LET'S PLAY",
+                                  style: TextStyle(fontFamily: AppTheme.font, fontSize: 22, fontWeight: FontWeight.w800, color: style.ink)),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeroButton extends StatelessWidget {
+  const _HeroButton({required this.icon, required this.label, required this.onTap});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: label,
+      child: PressScale(
+        onTap: onTap,
+        semanticsLabel: label,
+        child: Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.circle,
+            border: Border.all(color: AppColors.ink, width: 2.5),
+          ),
+          child: Icon(icon, color: AppColors.ink, size: 26),
+        ),
+      ),
+    );
+  }
+}
+
+class _HowToPlayLink extends StatelessWidget {
+  const _HowToPlayLink({required this.onTap, required this.color});
+
+  final VoidCallback onTap;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return PressScale(
+      onTap: onTap,
+      semanticsLabel: 'How to play',
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(999), border: Border.all(color: AppColors.outline, width: 1.5)),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.menu_book_rounded, size: 18, color: color),
+            const SizedBox(width: 8),
+            Text('How to play', style: TextStyle(fontFamily: AppTheme.font, fontSize: 15, fontWeight: FontWeight.w800, color: color)),
           ],
         ),
       ),

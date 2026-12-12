@@ -28,8 +28,11 @@ class _WordChainGameState extends State<WordChainGame> with SingleTickerProvider
   GameContext get ctx => widget.ctx;
 
   static const int startHearts = 3;
-  static const double startSeconds = 10;
-  static const double minSeconds = 4;
+  /// Turn time by difficulty (easy .. extra hard): where it starts and how low it shrinks.
+  static const List<double> _start = [14, 10, 7, 5];
+  static const List<double> _min = [6, 4, 3, 2.5];
+  double get startSeconds => _start[ctx.settings.difficultyOf(ctx.gameKey) - 1];
+  double get minSeconds => _min[ctx.settings.difficultyOf(ctx.gameKey) - 1];
   static const String letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
   late final Map<String, int> _hearts = {for (final p in ctx.players) p.id: startHearts};
@@ -44,7 +47,7 @@ class _WordChainGameState extends State<WordChainGame> with SingleTickerProvider
   String? _category;
   int _turnIndex = 0;
   int _turnsTaken = 0;
-  double _remaining = startSeconds;
+  late double _remaining = startSeconds;
   Player? _lastOut;
 
   double get _turnSeconds {

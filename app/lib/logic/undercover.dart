@@ -22,15 +22,25 @@ class Undercover {
   /// How many of each role for a table of [players]:
   /// 3–4 → 1 undercover; 5–6 → 1 undercover + Mr. White; 7+ → 2 undercover + Mr. White.
   /// With [mrWhite] false, Mr. White's seat becomes a civilian.
-  static ({int undercover, int mrWhite}) roleCounts(int players, {bool mrWhite = true}) {
-    final undercover = players >= 7 ? 2 : 1;
-    final white = mrWhite && players >= 5 ? 1 : 0;
+  ///
+  /// The group may pick the counts themselves ([undercovers], [whites]; null = auto).
+  /// Their choice is capped so impostors always start outnumbered by civilians
+  /// (otherwise the impostors would win before the first clue), and there is
+  /// always at least one impostor.
+  static ({int undercover, int mrWhite}) roleCounts(int players, {bool mrWhite = true, int? undercovers, int? whites}) {
+    var undercover = undercovers ?? (players >= 7 ? 2 : 1);
+    var white = whites ?? (mrWhite && players >= 5 ? 1 : 0);
+    final maxImpostors = max(1, (players - 1) ~/ 2);
+    white = white.clamp(0, maxImpostors);
+    undercover = undercover.clamp(0, maxImpostors - white);
+    if (undercover + white == 0) undercover = 1;
     return (undercover: undercover, mrWhite: white);
   }
 
   /// Deals roles at random. Returns player id → role.
-  static Map<String, Role> assignRoles(List<String> playerIds, Random rng, {bool mrWhite = true}) {
-    final counts = roleCounts(playerIds.length, mrWhite: mrWhite);
+  static Map<String, Role> assignRoles(List<String> playerIds, Random rng,
+      {bool mrWhite = true, int? undercovers, int? whites}) {
+    final counts = roleCounts(playerIds.length, mrWhite: mrWhite, undercovers: undercovers, whites: whites);
     final shuffled = List.of(playerIds)..shuffle(rng);
     final roles = <String, Role>{};
     for (var i = 0; i < shuffled.length; i++) {
