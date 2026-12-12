@@ -49,7 +49,7 @@ class _WordChainGameState extends State<WordChainGame> with SingleTickerProvider
 
   double get _turnSeconds {
     final lap = _turnsTaken ~/ _alive.length.clamp(1, 99);
-    return (startSeconds - lap * 0.5).clamp(minSeconds, startSeconds);
+    return (startSeconds - lap * 0.5).clamp(minSeconds, startSeconds).toDouble();
   }
 
   Player get _current => _alive[_turnIndex % _alive.length];
@@ -72,6 +72,7 @@ class _WordChainGameState extends State<WordChainGame> with SingleTickerProvider
   }
 
   void _beginTurn() {
+    if (_alive.length <= 1) return;
     _watch
       ..reset()
       ..start();
@@ -99,11 +100,19 @@ class _WordChainGameState extends State<WordChainGame> with SingleTickerProvider
     revealHaptic();
     _hearts[player.id] = (_hearts[player.id] ?? 1) - 1;
     if (_hearts[player.id]! <= 0) {
-      final index = _alive.indexWhere((p) => p.id == player.id);
+      final removed = _alive.indexWhere((p) => p.id == player.id);
+      final current = _turnIndex % _alive.length;
       _outOrder.add(player.id);
       _alive = _alive.where((p) => p.id != player.id).toList();
-      if (index < _turnIndex % (_alive.length + 1)) _turnIndex--;
+      // Removing someone before the current player shifts the current player back one
+      // place; removing the current player lets the next one slide into this spot.
+      _turnIndex = removed < current ? current - 1 : current;
+      if (_alive.isNotEmpty) _turnIndex %= _alive.length;
       _lastOut = player;
+      if (_alive.length <= 1) {
+        _watch.stop();
+        _ticker.stop();
+      }
       setState(() => _phase = _alive.length <= 1 ? _Phase.end : _Phase.out);
     } else {
       // Same letter, same player tries again with a fresh clock.
@@ -267,7 +276,6 @@ class _WordChainGameState extends State<WordChainGame> with SingleTickerProvider
           ),
         );
       case _Phase.end:
-        _ticker.stop();
         final winner = _alive.isEmpty ? null : _alive.first;
         return Padding(
           padding: const EdgeInsets.all(24),
