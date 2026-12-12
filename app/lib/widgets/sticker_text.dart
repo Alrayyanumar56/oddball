@@ -9,7 +9,7 @@ class StickerText extends StatelessWidget {
   const StickerText(
     this.text, {
     super.key,
-    this.color = AppColors.primary,
+    this.color = AppColors.highlighter,
     this.size = 56,
     this.tilt = 0,
     this.maxLines = 2,
@@ -26,7 +26,7 @@ class StickerText extends StatelessWidget {
   final int maxLines;
 
   /// Dark ink on light highlighters; ivory on the red-orange stamp.
-  static Color inkOn(Color background) => background.computeLuminance() > 0.35 ? AppColors.onPrimary : AppColors.ivory;
+  static Color inkOn(Color background) => background.computeLuminance() > 0.35 ? AppColors.ink : Colors.white;
 
   @override
   Widget build(BuildContext context) {

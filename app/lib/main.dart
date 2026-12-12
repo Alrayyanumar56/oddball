@@ -21,7 +21,7 @@ class OddballApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'Oddball',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark,
+      theme: AppTheme.light,
       defaultTransition: Transition.cupertino,
       transitionDuration: const Duration(milliseconds: 280),
       home: const HomeScreen(),

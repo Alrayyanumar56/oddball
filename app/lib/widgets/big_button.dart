@@ -28,10 +28,10 @@ class BigButton extends StatelessWidget {
   Widget build(BuildContext context) {
     // Solid buttons get a darker lower edge, like a printed block's shadow side: flat colour, no shadow.
     final (background, foreground, border, lip) = switch (style) {
-      BigButtonStyle.primary => (AppColors.primary, AppColors.onPrimary, Colors.transparent, const Color(0xFFB89A1E)),
-      BigButtonStyle.secondary => (AppColors.surfaceHigh, AppColors.text, Colors.transparent, AppColors.pocket),
+      BigButtonStyle.primary => (AppColors.primary, AppColors.onPrimary, Colors.transparent, AppColors.primaryShade),
+      BigButtonStyle.secondary => (AppColors.surface, AppColors.text, AppColors.outline, AppColors.pocket),
       BigButtonStyle.ghost => (Colors.transparent, AppColors.text, AppColors.outline, Colors.transparent),
-      BigButtonStyle.danger => (AppColors.danger, AppColors.ivory, Colors.transparent, const Color(0xFFA82C0C)),
+      BigButtonStyle.danger => (AppColors.danger, AppColors.ivory, Colors.transparent, const Color(0xFFA8222A)),
     };
     final content = Row(
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,

@@ -1,40 +1,94 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-/// Oddball's look: bold print on dark paper. Near-black page, heavy off-white type,
-/// highlighter yellow behind the things that matter (secrets, the main action), and a
-/// red-orange stamp for danger and the odd one out. Read from arm's length across a
-/// table, so contrast is high and type is big. Flat colour only: no gradients, no glows.
+/// Oddball's look (DESIGN.md, "cream + candy"): a warm cream page, white chunky cards,
+/// deep-navy ink, and one saturated colour per game. Bright enough to say "party game",
+/// calm enough to read across a table. Flat colour, solid offset shadows, no gradients.
 class AppColors {
   // The page
-  static const background = Color(0xFF16161A); // dark paper
-  static const surface = Color(0xFF222228); // a card on the page
-  static const surfaceHigh = Color(0xFF2D2D35);
-  static const outline = Color(0xFF3E3E49);
-  static const pocket = Color(0xFF0E0E11); // the dark well a secret sits in
+  static const background = Color(0xFFFFF6E9); // warm cream
+  static const surface = Color(0xFFFFFFFF); // a card on the page
+  static const surfaceHigh = Color(0xFFFBEBD3); // chips, unselected pills
+  static const outline = Color(0xFFEADCC6); // hairline
+  static const pocket = Color(0xFFF3DFC2); // the well a secret sits in, and button lips
 
-  // The inks. Highlighter leads; the stamp is for poison, wrong answers and leaving.
-  static const primary = Color(0xFFFFE14D); // highlighter
-  static const onPrimary = Color(0xFF121212);
-  static const stamp = Color(0xFFFF4A1C); // red-orange stamp
+  // The inks. Red-orange from the logo leads; highlighter stays for secrets.
+  static const primary = Color(0xFFFF5A36);
+  static const primaryShade = Color(0xFFC9381A);
+  static const onPrimary = Color(0xFFFFFFFF);
+  static const highlighter = Color(0xFFFFE14D); // secrets sit on this
+  static const stamp = primary;
   static const queen = stamp; // kept for the logo and avatars
-  static const danger = stamp;
-  static const ivory = Color(0xFFF4F1EA);
-  static const coinBlack = Color(0xFF121212);
-  static const chalk = Color(0xFF5AB0FF);
+  static const danger = Color(0xFFE5383B);
+  static const ivory = Color(0xFFFFFFFF); // light ink on a coloured block
+  static const ink = Color(0xFF1E2140); // deep navy
+  static const coinBlack = ink;
+  static const chalk = Color(0xFF4CB8F5);
   static const blue = chalk;
-  static const teal = chalk; // kept for older call sites
-  static const success = Color(0xFF5EDB8A);
-  static const pink = Color(0xFFFF6FB1);
-  static const orange = Color(0xFFFF9A3C);
-  static const lilac = Color(0xFFB79CFF);
+  static const teal = Color(0xFF1FA88C); // dark enough to read on cream
+  static const success = Color(0xFF2BB673);
+  static const pink = Color(0xFFFF6B8A);
+  static const orange = Color(0xFFFF9447);
+  static const lilac = Color(0xFF8E6CF0);
 
   // Ink
-  static const text = ivory;
-  static const muted = Color(0xFFA19FA8);
-  static const stickerEdge = Color(0xFF0A0A0C); // dark outline around reveal text
+  static const text = ink;
+  static const muted = Color(0xFF7D7F96);
+  static const stickerEdge = ink; // outline around reveal text
 
   /// One colour per seat.
-  static const players = [primary, stamp, chalk, success, pink, ivory];
+  static const players = [Color(0xFFFFC53D), primary, chalk, success, pink, lilac];
+}
+
+/// One colour and one illustration per game (DESIGN.md "Every game owns a colour").
+class GameStyle {
+  const GameStyle(this.color, {this.darkInk = false});
+
+  final Color color;
+
+  /// True when navy text reads better on [color] than white.
+  final bool darkInk;
+
+  Color get ink => darkInk ? AppColors.ink : Colors.white;
+
+  /// A darker edge for chunky buttons and tiles in this colour.
+  Color get shade => Color.lerp(color, AppColors.ink, 0.28)!;
+
+  static const _styles = <String, GameStyle>{
+    'guess-number': GameStyle(Color(0xFFFFC53D), darkInk: true),
+    'guess-it': GameStyle(Color(0xFF4CB8F5), darkInk: true),
+    'odd-one-out': GameStyle(Color(0xFF8E6CF0)),
+    'reverse-audio': GameStyle(Color(0xFFFF6B8A)),
+    'stop-timer': GameStyle(Color(0xFF2BC4A4), darkInk: true),
+    'poison-pass': GameStyle(Color(0xFF8BD650), darkInk: true),
+    'dont-eat-poison': GameStyle(Color(0xFF8BD650), darkInk: true),
+    'number-duel': GameStyle(Color(0xFFFF9447), darkInk: true),
+    'word-chain': GameStyle(Color(0xFF5B8DEF)),
+    'word-chain-duel': GameStyle(Color(0xFF5B8DEF)),
+    'math-rush': GameStyle(Color(0xFFF2668B)),
+    'math-duel': GameStyle(Color(0xFFF2668B)),
+  };
+
+  static GameStyle of(String gameKey) => _styles[gameKey] ?? const GameStyle(AppColors.primary);
+
+  /// Square tile illustration.
+  static String tileArt(String gameKey) => 'assets/art/tiles/$gameKey.jpg';
+
+  /// One scene per how-to-play step, matching [GameInfo.rules]. Steps without their own
+  /// scene reuse the shared ones so every card has a picture.
+  static List<String> sceneArt(String gameKey) {
+    String s(String name) => 'assets/art/scenes/$name.jpg';
+    return switch (gameKey) {
+      'guess-number' => [s('guess-number-1'), s('guess-number-2'), s('winner')],
+      'guess-it' => [s('guess-it-1'), s('guess-it-2'), s('guess-it-3')],
+      'odd-one-out' => [s('odd-one-out-1'), s('odd-one-out-2'), s('odd-one-out-3')],
+      'reverse-audio' => [s('reverse-audio-1'), s('reverse-audio-2'), s('reverse-audio-3')],
+      'stop-timer' => [s('stop-timer-1'), s('stop-timer-2'), s('winner')],
+      'poison-pass' || 'dont-eat-poison' => [s('poison-1'), s('poison-2'), s('poison-3')],
+      'number-duel' => [s('number-duel-1'), tileArt(gameKey), s('winner')],
+      _ => [s('couch'), tileArt(gameKey), s('winner')],
+    };
+  }
 }
 
 /// Motion values used everywhere (design-engineering rules: ease-out, short, interruptible).
@@ -57,8 +111,8 @@ class AppTheme {
   /// Bricolage Grotesque (SIL OFL), bundled in assets/fonts so it works offline.
   static const font = 'Bricolage';
 
-  static ThemeData get dark {
-    const scheme = ColorScheme.dark(
+  static ThemeData get light {
+    const scheme = ColorScheme.light(
       primary: AppColors.primary,
       onPrimary: AppColors.onPrimary,
       secondary: AppColors.teal,
@@ -66,7 +120,7 @@ class AppTheme {
       onSurface: AppColors.text,
       error: AppColors.danger,
     );
-    final base = ThemeData(useMaterial3: true, colorScheme: scheme, brightness: Brightness.dark, fontFamily: AppTheme.font);
+    final base = ThemeData(useMaterial3: true, colorScheme: scheme, brightness: Brightness.light, fontFamily: AppTheme.font);
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.background,
       textTheme: base.textTheme.apply(bodyColor: AppColors.text, displayColor: AppColors.text).copyWith(
@@ -84,6 +138,7 @@ class AppTheme {
         elevation: 0,
         centerTitle: false,
         scrolledUnderElevation: 0,
+        systemOverlayStyle: SystemUiOverlayStyle.dark,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(fontFamily: AppTheme.font, fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.text),
       ),
@@ -125,8 +180,8 @@ class AppTheme {
         behavior: SnackBarBehavior.floating,
       ),
       switchTheme: SwitchThemeData(
-        thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? AppColors.onPrimary : AppColors.muted),
-        trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? AppColors.primary : AppColors.surfaceHigh),
+        thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Colors.white : AppColors.muted),
+        trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? AppColors.primary : AppColors.outline),
       ),
     );
   }
