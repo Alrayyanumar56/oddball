@@ -34,7 +34,7 @@ public static class StorageSetup
         services.AddDbContext<AppDbContext>(options =>
         {
             if (provider.Equals("Postgres", StringComparison.OrdinalIgnoreCase))
-                options.UseNpgsql(connection);
+                options.UseNpgsql(ToNpgsql(connection));
             else if (provider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase))
                 options.UseSqlite(connection);
             else
@@ -46,6 +46,25 @@ public static class StorageSetup
         services.AddScoped<IStorageSchema, EfStorageSchema>();
         return services;
 #endif
+    }
+
+    /// <summary>
+    /// Hosts such as Aiven and Neon hand out a URI (postgres://user:pass@host:port/db?sslmode=require),
+    /// but Npgsql only reads "Host=...;Username=..." strings. Converts the URI form; anything else passes through.
+    /// </summary>
+    public static string ToNpgsql(string connection)
+    {
+        if (!connection.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase) &&
+            !connection.StartsWith("postgresql://", StringComparison.OrdinalIgnoreCase))
+            return connection;
+
+        var uri = new Uri(connection);
+        var userInfo = uri.UserInfo.Split(':', 2);
+        var user = Uri.UnescapeDataString(userInfo[0]);
+        var password = userInfo.Length > 1 ? Uri.UnescapeDataString(userInfo[1]) : "";
+        var database = uri.AbsolutePath.Trim('/');
+        var port = uri.Port > 0 ? uri.Port : 5432;
+        return $"Host={uri.Host};Port={port};Database={database};Username={user};Password={password};SSL Mode=Require;Trust Server Certificate=true";
     }
 
     /// <summary>Creates the schema if needed, then seeds the launch content when the store is empty.</summary>
