@@ -64,29 +64,31 @@ Key rules:
 - **Rejected looks:** grape purple ("AI slop"), carrom green ("looks like Cricket 17") and white bold print ("too much white").
 - **Motion:** each phase fades in alone (`PhaseSwitcher`), with no overlapping cross-fade.
 
-## Status (end of 12 Dec)
-Done and pushed:
-- Redesign pass 1.
-- Bug fixes: suggestions, pack-import red screen, off-centre phases, WAV header repair for Reverse Audio.
-- Rule changes listed above.
+## Status (13 Dec, 02:55)
+**Deployed and working.** The phone's home screen shows "Content up to date" from the live API.
+- **API:** Azure App Service, Free F1, Linux, .NET 10, UAE North, resource group `oddball-rg`, app `oddball-api`.
+  - URL: `https://oddball-api-hma0cwarcyf5dtbg.uaenorth-01.azurewebsites.net` (`/health`, `/api/v1/catalog` both verified).
+  - Published from Visual Studio with the profile `api/src/PartyGames.Api/Properties/PublishProfiles/oddball-api - Zip Deploy.pubxml`. Republish the same way after API changes.
+  - App settings (set in the portal, never in git): `Storage__Provider=Postgres`, `Storage__ConnectionString` (Aiven URI), `Admin__Key`, `Content__Path=content`.
+- **Database:** Aiven free PostgreSQL (`pg-1f8e68e`, free-1-1gb). Aiven powers free services off after inactivity: check it is Running before a demo. Azure Free sleeps too: warm `/health` 2 minutes before presenting.
+- **App:** `ApiClient.defaultBaseUrl` is the Azure URL (commit `73e3a2e`); a saved `10.0.2.2` address is ignored. Release APK built and installed on the Pixel 8 Pro.
+- Rejected hosts: Render (asks for a card), Azure Southeast Asia (blocked by the Azure for Students region policy).
 
-**Not yet verified on device:** none of the 12 Dec changes have been compiled. The cloud workspace has no Flutter. Alrayyan's last good run was on his Pixel 8 Pro before these changes. First thing to do: `git pull`, `dart format lib test`, `flutter analyze`, `flutter test`, `flutter run -d 39051FDJG0012C`, and fix whatever fails.
+Screenshots of the current build are in `docs/screenshots/`. `docs/reference/` holds screenshots of another casual-games app Alrayyan showed on 13 Dec, most likely as a look he likes: chunky rounded cards, big colourful tiles per game, a bold display font, a difficulty slider with a character face. Ask him what he wants taken from it before redesigning.
 
-Open items, in priority order:
-1. **Build and playtest on the phone**, then fix what breaks. Reverse Audio playback is unconfirmed: if it fails, the console prints `Reverse Audio playback failed ...`.
-2. **Deploy:**
-   1. Alrayyan creates the Render and Aiven/Neon accounts and sets the connection string himself.
-   2. Then point the app at the Render URL (default base URL plus Settings).
-   3. Run the smoke tests against it.
-   4. Show sync status on the home screen.
-3. **Content rewrite:** content is the product.
-   - Alrayyan will paste CrossOver Bros short scripts. Use them for register and mix, not to copy lists.
+**Next:** Alrayyan will list the current issues from his phone playtest. Fix those first.
+
+Open items after that, in priority order:
+1. **Content rewrite:** content is the product.
+   - Alrayyan may paste CrossOver Bros short scripts. Use them for register and mix, not to copy lists.
    - Favour real items, real prices and odd numbers over invented jokes.
    - Number themes need real extremes (Rs 10 billion next to minus Rs 10,000) and meme numbers.
-   - Edit the generator `prompts.py` (it lived in the old cloud workspace, which is gone; recreate it or edit the JSON directly). Keep both JSON copies in sync and run the validator.
-4. **Design pass 2:** game screens beyond the palette (results screens, rules card, block summary).
+   - Generator: `content/generate_prompts.py`. Keep both JSON copies (`content/packs/`, `app/assets/content/`) in sync and run `content/validate_content.py`.
+2. **Design pass 2:** game screens beyond the palette (results screens, rules card, block summary), possibly toward the reference look.
+3. **Clean architecture for the API** (he asked, like his JobBoard API: Domain / Application / Infrastructure / Api). Do it on a branch, only after the demo build is safe, and republish only once it builds and the smoke tests pass.
+4. **Rider:** he will show the API in JetBrains Rider. Open `api/PartyGames.slnx`; local runs use `Storage__Provider=Sqlite`.
 5. **Report and viva:**
-   - README screenshots, `docs/report-notes.md` CCPC matrix.
+   - README with the screenshots above, `docs/report-notes.md` CCPC matrix.
    - Update the SDLC Claude Doc: Mr. White, number rounds, no warm-up, formats, the Oddball name.
    - A study page mapping his class topics to the code.
    - He should rewrite `lib/logic/scoring.dart` himself for the viva.
