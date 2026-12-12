@@ -27,4 +27,13 @@
     <Compile Remove="Data/Ef/**" />
   </ItemGroup>
 
+  <!--
+    Publishing (Visual Studio "Publish" to Azure App Service, or dotnet publish) copies the
+    content packs into the output as ./content, so the API can seed the database on first start.
+    Set Content__Path=content in the host's app settings.
+  -->
+  <ItemGroup>
+    <None Include="../../../content/packs/**/*.json" Link="content/%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
 </Project>
