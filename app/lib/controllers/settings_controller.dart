@@ -39,7 +39,10 @@ class SettingsController extends GetxController {
       romanUrdu.value = (saved['romanUrdu'] as bool?) ?? false;
       familyMode.value = (saved['familyMode'] as bool?) ?? false;
       haptics.value = (saved['haptics'] as bool?) ?? true;
-      apiBaseUrl.value = (saved['apiBaseUrl'] as String?) ?? ApiClient.defaultBaseUrl;
+      // An address saved from the emulator days (10.0.2.2) is unreachable on a
+      // real phone, so treat it as "not set" and use the current default.
+      final savedUrl = saved['apiBaseUrl'] as String?;
+      apiBaseUrl.value = (savedUrl == null || savedUrl.contains('10.0.2.2')) ? ApiClient.defaultBaseUrl : savedUrl;
       whiteFirst.value = WhiteFirst.values.asNameMap()[saved['whiteFirst']] ?? WhiteFirst.off;
       final rounds = saved['roundsPerGame'];
       roundsPerGame.value = rounds is int && roundChoices.contains(rounds) ? rounds : 3;

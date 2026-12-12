@@ -21,8 +21,10 @@ class ApiClient {
       : _baseUrl = baseUrl,
         _client = client ?? http.Client();
 
-  /// Android emulator address of the PC; override with --dart-define=API_BASE_URL=...
-  static const String defaultBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://10.0.2.2:5080');
+  /// The deployed API on Azure App Service. For a local API on the Android
+  /// emulator run with --dart-define=API_BASE_URL=http://10.0.2.2:5080
+  static const String defaultBaseUrl = String.fromEnvironment('API_BASE_URL',
+      defaultValue: 'https://oddball-api-hma0cwarcyf5dtbg.uaenorth-01.azurewebsites.net');
 
   String _baseUrl;
   final String installId;
