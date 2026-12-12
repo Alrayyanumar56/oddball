@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
+import '../../logic/hot_seat_rules.dart';
 import '../../logic/number_generator.dart';
-import '../../logic/scoring.dart';
 import '../../models/number_theme.dart';
 import '../../models/player.dart';
 import '../../widgets/big_button.dart';
@@ -10,17 +10,20 @@ import '../../widgets/count_up_text.dart';
 import '../../widgets/game_scaffold.dart';
 import '../../widgets/number_keypad.dart';
 import '../../widgets/pass_phone.dart';
+import '../../widgets/sticker_text.dart';
 import '../../widgets/player_avatar.dart';
 import '../../widgets/press_scale.dart';
 import '../game_context.dart';
 import '../phase_switcher.dart';
 import 'number_text.dart';
 
-enum _Phase { passToHolder, holderReveal, asking, passToGuesser, guessing, reveal }
+enum _Phase { passToHolder, holderReveal, asking, guessing, reveal }
 
-/// Guess the Number, Hot Seat format (SDLC 4.2, format A).
-/// One holder gets a secret number; everyone asks one question; everyone guesses
-/// privately; points go by how close each guess was.
+/// Guess the Number, Hot Seat format, played like the short-form videos:
+/// one holder gets a secret number; everyone asks one question; then everyone
+/// guesses out loud in turn and the app answers higher or lower. Laps repeat
+/// until someone hits it or [HotSeatRules.maxLaps] run out. The rules are in
+/// logic/hot_seat_rules.dart.
 class HotSeatGame extends StatefulWidget {
   const HotSeatGame({super.key, required this.ctx, required this.themeKeys});
 
@@ -48,9 +51,14 @@ class _HotSeatGameState extends State<HotSeatGame> {
   List<Player> _guessers = [];
   int _askIndex = 0;
   int _guessIndex = 0;
-  final Map<String, double> _guesses = {};
+  final Map<String, double> _guesses = {}; // each player's closest guess
   Map<String, int> _roundScores = {};
   String? _prompt;
+  int _lap = 1;
+  double? _lastGuess;
+  Verdict? _lastVerdict;
+  String? _hitterId;
+  int? _hitLap;
 
   @override
   void initState() {
@@ -80,6 +88,11 @@ class _HotSeatGameState extends State<HotSeatGame> {
     _guesses.clear();
     _roundScores = {};
     _prompt = null;
+    _lap = 1;
+    _lastGuess = null;
+    _lastVerdict = null;
+    _hitterId = null;
+    _hitLap = null;
     _phase = _Phase.passToHolder;
   }
 
@@ -97,20 +110,62 @@ class _HotSeatGameState extends State<HotSeatGame> {
   }
 
   void _showPrompt() {
-    final prompts = ctx.content.promptsFor(_theme.key, ctx.regionCode, ctx.familyMode);
+    // Theme questions plus the ones that work for any number ("How many digits?").
+    final prompts = [
+      ...ctx.content.promptsFor(_theme.key, ctx.regionCode, ctx.familyMode),
+      ...ctx.content.promptsFor('number', ctx.regionCode, ctx.familyMode),
+    ]..remove(_prompt);
     if (prompts.isEmpty) return;
     setState(() => _prompt = prompts[ctx.rng.nextInt(prompts.length)]);
   }
 
+  void _startGuessing() => setState(() {
+        _guessIndex = 0;
+        _lastGuess = null;
+        _lastVerdict = null;
+        _phase = _Phase.guessing;
+      });
+
   void _lockGuess(double value) {
-    _guesses[_guessers[_guessIndex].id] = value;
-    if (_guessIndex < _guessers.length - 1) {
+    final guesser = _guessers[_guessIndex];
+    final verdict = HotSeatRules.judge(value, _secret.value);
+    HotSeatRules.keepBest(_guesses, guesser.id, value, _secret.value);
+    if (verdict == Verdict.hit) {
+      _hitterId = guesser.id;
+      _hitLap = _lap;
+      revealHaptic();
+    } else {
+      tapHaptic();
+    }
+    setState(() {
+      _lastGuess = value;
+      _lastVerdict = verdict;
+    });
+  }
+
+  /// After a verdict is shown: next guesser, another lap, or the reveal.
+  void _afterVerdict() {
+    if (_hitterId == null && _guessIndex < _guessers.length - 1) {
       setState(() {
         _guessIndex++;
-        _phase = _Phase.passToGuesser;
+        _lastGuess = null;
+        _lastVerdict = null;
+      });
+    } else if (_hitterId == null && _lap < HotSeatRules.maxLaps) {
+      setState(() {
+        _lap++;
+        _askIndex = 0;
+        _prompt = null;
+        _phase = _Phase.asking;
       });
     } else {
-      _roundScores = rankScores(_secret.value, _guesses);
+      _roundScores = HotSeatRules.roundScores(
+        actual: _secret.value,
+        holderId: _holder.id,
+        bestGuesses: _guesses,
+        hitterId: _hitterId,
+        hitLap: _hitLap,
+      );
       _roundScores.forEach((id, points) => _blockScores[id] = (_blockScores[id] ?? 0) + points);
       revealHaptic();
       _go(_Phase.reveal);
@@ -132,8 +187,8 @@ class _HotSeatGameState extends State<HotSeatGame> {
   Widget build(BuildContext context) {
     return GameScaffold(
       title: 'Guess the ${_theme.name}',
-      progress: 'Round ${_round + 1} of $_rounds',
-      child: PhaseSwitcher(phaseKey: '$_round-$_phase-$_guessIndex', child: _body(context)),
+      progress: 'Round ${_round + 1} of $_rounds · lap $_lap',
+      child: PhaseSwitcher(phaseKey: '$_round-$_lap-$_phase-$_guessIndex-${_lastVerdict != null}', child: _body(context)),
     );
   }
 
@@ -186,8 +241,9 @@ class _HotSeatGameState extends State<HotSeatGame> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               PhaseHeader(
-                title: 'Question time',
-                body: 'Everyone asks ${_holder.name} one question. ${_holder.name} answers honestly but never says the number.',
+                title: _lap == 1 ? 'Question time' : 'Lap $_lap: more questions',
+                body: 'Everyone asks ${_holder.name} one question. ${_holder.name} answers honestly but never says the number. '
+                    '${_holder.name} only scores if someone gets close, so lying backfires.',
               ),
               const SizedBox(height: 28),
               if (!done) ...[
@@ -219,34 +275,29 @@ class _HotSeatGameState extends State<HotSeatGame> {
                   onPressed: _nextAsker,
                 ),
               ] else ...[
-                BigButton(
-                  label: 'One more lap',
-                  style: BigButtonStyle.secondary,
-                  onPressed: () => setState(() => _askIndex = 0),
-                ),
-                const SizedBox(height: 12),
-                BigButton(label: 'Time to guess', onPressed: () => _go(_Phase.passToGuesser)),
+                BigButton(label: 'Time to guess', onPressed: _startGuessing),
               ],
             ],
           ),
         );
-      case _Phase.passToGuesser:
-        return PassPhoneGate(
-          name: _guessers[_guessIndex].name,
-          hint: 'Type your guess where nobody else can see it.',
-          onReady: () => _go(_Phase.guessing),
-        );
       case _Phase.guessing:
+        final guesser = _guessers[_guessIndex];
+        if (_lastVerdict != null) return _verdictView(context, guesser);
         return SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
               PhaseHeader(
-                title: "${_guessers[_guessIndex].name}'s guess",
-                body: "What is ${_holder.name}'s ${_theme.name.toLowerCase()}?",
+                title: "${guesser.name}, guess out loud",
+                body: "Type it in and the phone says higher or lower. What is ${_holder.name}'s ${_theme.name.toLowerCase()}?",
               ),
               const SizedBox(height: 16),
-              NumberKeypad(region: ctx.region, unitKind: _theme.unitKind, onSubmit: _lockGuess),
+              NumberKeypad(
+                key: ValueKey('$_lap-$_guessIndex'),
+                region: ctx.region,
+                unitKind: _theme.unitKind,
+                onSubmit: _lockGuess,
+              ),
             ],
           ),
         );
@@ -288,11 +339,51 @@ class _HotSeatGameState extends State<HotSeatGame> {
                   },
                 ),
               ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  _hitterId != null
+                      ? '${ctx.names[_hitterId]} hit it in lap $_hitLap. ${_holder.name} gets +${_roundScores[_holder.id] ?? 0} for being findable.'
+                      : '${_holder.name} gets +${_roundScores[_holder.id] ?? 0} as the holder.',
+                  textAlign: TextAlign.center,
+                  style: text.bodyMedium,
+                ),
+              ),
               BigButton(label: _round < _rounds - 1 ? 'Next round' : 'See results', onPressed: _afterReveal),
             ],
           ),
         );
     }
+  }
+
+  Widget _verdictView(BuildContext context, Player guesser) {
+    final text = Theme.of(context).textTheme;
+    final (word, color) = switch (_lastVerdict!) {
+      Verdict.higher => ('Higher', AppColors.blue),
+      Verdict.lower => ('Lower', AppColors.pink),
+      Verdict.hit => ('Got it!', AppColors.success),
+    };
+    final lastInLap = _guessIndex >= _guessers.length - 1;
+    final next = _hitterId != null
+        ? 'Reveal'
+        : !lastInLap
+            ? '${_guessers[_guessIndex + 1].name} guesses next'
+            : _lap < HotSeatRules.maxLaps
+                ? 'Nobody yet. Another lap of questions'
+                : 'Reveal the number';
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        children: [
+          const Spacer(),
+          Text('${guesser.name} said ${numberText(_lastGuess!, _theme, ctx.region)}', textAlign: TextAlign.center, style: text.titleLarge),
+          const SizedBox(height: 24),
+          StickerText(word, color: color, size: 84, tilt: _lastVerdict == Verdict.hit ? -0.02 : 0),
+          const Spacer(),
+          BigButton(label: next, onPressed: _afterVerdict),
+        ],
+      ),
+    );
   }
 }
 
