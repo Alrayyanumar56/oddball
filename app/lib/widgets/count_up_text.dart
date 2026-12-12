@@ -44,7 +44,7 @@ class StaggerIn extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
       duration: total,
-      curve: Interval(total == Duration.zero ? 0 : delay / (240 + delay), 1, curve: Motion.easeOut),
+      curve: Interval(total == Duration.zero ? 0.0 : delay / (240 + delay), 1.0, curve: Motion.easeOut),
       builder: (context, t, child) => Opacity(
         opacity: t,
         child: Transform.translate(offset: Offset(0, (1 - t) * 10), child: child),

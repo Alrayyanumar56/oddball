@@ -45,12 +45,8 @@ class SyncService extends GetxService {
         _content.applyWeights(await _api.itemWeights(key));
       }
       await _content.saveCache();
-      final sent = await _outbox.flush(_api);
-      status.value = changed > 0
-          ? '$changed new or updated cards downloaded'
-          : sent > 0
-              ? 'Content up to date'
-              : 'Content up to date';
+      await _outbox.flush(_api);
+      status.value = changed > 0 ? '$changed new or updated cards downloaded' : 'Content up to date';
     } on ApiException catch (e) {
       status.value = 'Offline: playing with saved content (${e.message})';
     } catch (_) {
