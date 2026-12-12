@@ -1,0 +1,280 @@
+import 'package:flutter/material.dart';
+
+import '../../app/theme.dart';
+import '../../models/player.dart';
+import '../../widgets/big_button.dart';
+import '../../widgets/game_scaffold.dart';
+import '../../widgets/pass_phone.dart';
+import '../../widgets/player_avatar.dart';
+import '../../widgets/press_scale.dart';
+import '../game_context.dart';
+import '../phase_switcher.dart';
+
+enum _Phase { passHider, hide, passPicker, pick, turnResult, end }
+
+/// Don't Eat the Poison (duo) and Poison Pass (group), SDLC 4.8.
+/// One player hides two poison cards among six; the next player picks cards
+/// one at a time and can stop whenever they like. Poison costs a life.
+class PoisonGame extends StatefulWidget {
+  const PoisonGame({super.key, required this.ctx});
+
+  final GameContext ctx;
+
+  @override
+  State<PoisonGame> createState() => _PoisonGameState();
+}
+
+class _PoisonGameState extends State<PoisonGame> {
+  GameContext get ctx => widget.ctx;
+
+  static const int cards = 6;
+  static const int bombs = 2;
+  static const int startLives = 3;
+
+  late final List<Player> _order = List.of(ctx.players)..shuffle(ctx.rng);
+  late final Map<String, int> _lives = {for (final p in ctx.players) p.id: startLives};
+  late final Map<String, int> _safe = {for (final p in ctx.players) p.id: 0};
+  late final int _maxTurns = ctx.players.length * 2;
+
+  _Phase _phase = _Phase.passHider;
+  int _turn = 0;
+  final Set<int> _bombs = {};
+  final Set<int> _opened = {};
+  bool _hitPoison = false;
+  int _turnSafe = 0;
+
+  List<Player> get _alive => _order.where((p) => (_lives[p.id] ?? 0) > 0).toList();
+
+  /// Pickers take turns among living players; the hider is the living player before them.
+  Player get _picker => _alive[_turn % _alive.length];
+  Player get _hider {
+    final alive = _alive;
+    final index = _turn % alive.length;
+    return alive[(index - 1 + alive.length) % alive.length];
+  }
+
+  void _go(_Phase phase) => setState(() => _phase = phase);
+
+  void _toggleBomb(int index) {
+    setState(() {
+      if (_bombs.contains(index)) {
+        _bombs.remove(index);
+      } else if (_bombs.length < bombs) {
+        _bombs.add(index);
+      }
+    });
+    tapHaptic();
+  }
+
+  void _open(int index) {
+    if (_opened.contains(index) || _hitPoison) return;
+    setState(() {
+      _opened.add(index);
+      if (_bombs.contains(index)) {
+        _hitPoison = true;
+        _lives[_picker.id] = (_lives[_picker.id] ?? 1) - 1;
+      } else {
+        _turnSafe++;
+        _safe[_picker.id] = (_safe[_picker.id] ?? 0) + 1;
+      }
+    });
+    if (_hitPoison) {
+      revealHaptic();
+      Future.delayed(const Duration(milliseconds: 700), () {
+        if (mounted) _go(_Phase.turnResult);
+      });
+    } else if (_opened.length == cards - bombs) {
+      // Every safe card found: the turn ends on its own.
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (mounted) _go(_Phase.turnResult);
+      });
+    }
+  }
+
+  void _nextTurn() {
+    final pickerWasAlive = (_lives[_picker.id] ?? 0) > 0;
+    setState(() {
+      if (pickerWasAlive) _turn++;
+      _bombs.clear();
+      _opened.clear();
+      _hitPoison = false;
+      _turnSafe = 0;
+      final done = _alive.length <= 1 || _turn >= _maxTurns;
+      _phase = done ? _Phase.end : _Phase.passHider;
+    });
+  }
+
+  Map<String, int> _finalScores() => {
+        for (final p in ctx.players) p.id: (_safe[p.id] ?? 0) + ((_lives[p.id] ?? 0) > 0 ? 3 : 0),
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    return GameScaffold(
+      title: ctx.players.length == 2 ? "Don't Eat the Poison" : 'Poison Pass',
+      progress: 'Turn ${(_turn + 1).clamp(1, _maxTurns)} of $_maxTurns',
+      child: PhaseSwitcher(phaseKey: '$_phase-$_turn', child: _body(context)),
+    );
+  }
+
+  Widget _board({required bool hiding}) {
+    return GridView.count(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      crossAxisCount: 3,
+      mainAxisSpacing: 12,
+      crossAxisSpacing: 12,
+      children: [
+        for (var i = 0; i < cards; i++)
+          _Card(
+            state: hiding
+                ? (_bombs.contains(i) ? _CardState.bomb : _CardState.hidden)
+                : !_opened.contains(i)
+                    ? _CardState.hidden
+                    : _bombs.contains(i)
+                        ? _CardState.bomb
+                        : _CardState.safe,
+            onTap: hiding ? () => _toggleBomb(i) : () => _open(i),
+          ),
+      ],
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    switch (_phase) {
+      case _Phase.passHider:
+        return PassPhoneGate(
+          name: _hider.name,
+          hint: '${_picker.name} must look away while you hide the poison.',
+          onReady: () => _go(_Phase.hide),
+        );
+      case _Phase.hide:
+        return Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              PhaseHeader(title: 'Hide $bombs poison cards', body: 'Tap two cards. ${_picker.name} will pick from these.'),
+              const SizedBox(height: 24),
+              _board(hiding: true),
+              const Spacer(),
+              BigButton(label: 'Done hiding', onPressed: _bombs.length == bombs ? () => _go(_Phase.passPicker) : null),
+            ],
+          ),
+        );
+      case _Phase.passPicker:
+        return PassPhoneGate(name: _picker.name, hint: 'Two of the six cards are poison.', onReady: () => _go(_Phase.pick));
+      case _Phase.pick:
+        return Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  PlayerAvatar(name: _picker.name, size: 44),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(_picker.name, style: text.headlineMedium)),
+                  for (var i = 0; i < startLives; i++)
+                    Icon(i < (_lives[_picker.id] ?? 0) ? Icons.favorite : Icons.favorite_border, color: AppColors.danger),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text('Safe cards this turn: $_turnSafe', style: text.titleMedium),
+              const SizedBox(height: 24),
+              _board(hiding: false),
+              const Spacer(),
+              BigButton(
+                label: 'Stop and keep $_turnSafe',
+                style: BigButtonStyle.secondary,
+                onPressed: _hitPoison ? null : () => _go(_Phase.turnResult),
+              ),
+            ],
+          ),
+        );
+      case _Phase.turnResult:
+        return Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              const Spacer(),
+              Text(
+                _hitPoison ? '${_picker.name} ate the poison!' : '${_picker.name} played it safe',
+                textAlign: TextAlign.center,
+                style: text.displayMedium?.copyWith(color: _hitPoison ? AppColors.danger : AppColors.success),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                (_lives[_picker.id] ?? 0) <= 0 ? '${_picker.name} is out of lives.' : '+$_turnSafe safe cards',
+                style: text.titleLarge,
+              ),
+              const Spacer(),
+              BigButton(label: 'Next turn', onPressed: _nextTurn),
+            ],
+          ),
+        );
+      case _Phase.end:
+        final ranked = List.of(ctx.players)
+          ..sort((a, b) => (_finalScores()[b.id] ?? 0).compareTo(_finalScores()[a.id] ?? 0));
+        return Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              Text('Survivors get +3', style: text.headlineMedium),
+              const SizedBox(height: 16),
+              Expanded(
+                child: ListView(
+                  children: [
+                    for (final p in ranked)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                          decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16)),
+                          child: Row(
+                            children: [
+                              PlayerAvatar(name: p.name, size: 36),
+                              const SizedBox(width: 12),
+                              Expanded(child: Text(p.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
+                              Text('${_lives[p.id]} lives  ·  ${_safe[p.id]} safe', style: const TextStyle(color: AppColors.muted)),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              BigButton(label: 'See results', onPressed: () => ctx.onComplete(_finalScores())),
+            ],
+          ),
+        );
+    }
+  }
+}
+
+enum _CardState { hidden, safe, bomb }
+
+class _Card extends StatelessWidget {
+  const _Card({required this.state, required this.onTap});
+
+  final _CardState state;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final (color, icon) = switch (state) {
+      _CardState.hidden => (AppColors.surfaceHigh, Icons.help_outline_rounded),
+      _CardState.safe => (AppColors.success, Icons.check_rounded),
+      _CardState.bomb => (AppColors.danger, Icons.coronavirus_outlined),
+    };
+    return PressScale(
+      onTap: onTap,
+      semanticsLabel: state.name,
+      child: AnimatedContainer(
+        duration: Motion.of(context, Motion.reveal),
+        curve: Motion.easeOut,
+        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(20)),
+        child: Icon(icon, size: 40, color: state == _CardState.hidden ? AppColors.muted : AppColors.background),
+      ),
+    );
+  }
+}
