@@ -33,7 +33,6 @@ class _PlayersScreenState extends State<PlayersScreen> {
   late final List<Player> _players = List.of(widget.editGroup?.players ?? const []);
   String? _nameError;
   String? _countError;
-  bool _saveGroup = false;
 
   bool get _editing => widget.editGroup != null;
 
@@ -77,22 +76,37 @@ class _PlayersScreenState extends State<PlayersScreen> {
       return;
     }
     final groups = Get.find<GroupsController>();
-    final wantsGroup = _editing || _saveGroup;
-    if (wantsGroup && _groupController.text.trim().isEmpty) {
-      setState(() => _countError = 'Give the group a name, or untick "Save as a group".');
-      return;
-    }
+    final name = _groupController.text.trim().isEmpty ? _autoName() : _groupController.text.trim();
     if (_editing) {
-      groups.updateGroup(widget.editGroup!.copyWith(name: _groupController.text.trim(), players: _players));
+      groups.updateGroup(widget.editGroup!.copyWith(name: name, players: _players));
       Get.back();
-      Get.snackbar('Group saved', _groupController.text.trim(), snackPosition: SnackPosition.BOTTOM);
+      Get.snackbar('Group saved', name, snackPosition: SnackPosition.BOTTOM);
       return;
     }
-    if (_saveGroup) groups.create(_groupController.text, _players);
+    // Saved automatically: the same people again reuse their group instead of adding a copy.
+    final key = _rosterKey(_players);
+    final existing = groups.groups.firstWhereOrNull((g) => _rosterKey(g.players) == key);
+    if (existing != null) {
+      if (_groupController.text.trim().isNotEmpty) groups.updateGroup(existing.copyWith(name: name));
+      groups.touch(existing.id);
+    } else {
+      groups.create(name, _players);
+    }
     final night = Get.find<NightController>();
     night.startNight(_players, familyMode: Get.find<SettingsController>().familyMode.value);
     Get.off(() => GameHostScreen(gameKey: widget.startGameKey ?? night.nextGame()));
   }
+
+  /// "Najam, Aryan & 2 more" when nobody typed a group name.
+  String _autoName() {
+    final names = _players.map((p) => p.name).toList();
+    if (names.length <= 2) return names.join(' & ');
+    return '${names.take(2).join(', ')} & ${names.length - 2} more';
+  }
+
+  /// The same people in any order count as the same group.
+  static String _rosterKey(List<Player> players) =>
+      (players.map((p) => p.name.trim().toLowerCase()).toList()..sort()).join('|');
 
   @override
   Widget build(BuildContext context) {
@@ -153,14 +167,6 @@ class _PlayersScreenState extends State<PlayersScreen> {
                     ),
                   const SizedBox(height: 12),
                   if (!_editing)
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('Save as a group'),
-                      subtitle: const Text('Start next time in two taps'),
-                      value: _saveGroup,
-                      onChanged: (v) => setState(() => _saveGroup = v),
-                    ),
-                  if (!_editing)
                     Obx(
                       () => SwitchListTile(
                         contentPadding: EdgeInsets.zero,
@@ -170,13 +176,15 @@ class _PlayersScreenState extends State<PlayersScreen> {
                         onChanged: Get.find<SettingsController>().setFamilyMode,
                       ),
                     ),
-                  if (_editing || _saveGroup)
-                    TextField(
-                      controller: _groupController,
-                      textCapitalization: TextCapitalization.words,
-                      maxLength: 24,
-                      decoration: const InputDecoration(hintText: 'Group name, e.g. Cousins'),
+                  TextField(
+                    controller: _groupController,
+                    textCapitalization: TextCapitalization.words,
+                    maxLength: 24,
+                    decoration: const InputDecoration(
+                      hintText: 'Group name (optional), e.g. Cousins',
+                      helperText: 'Saved automatically. Hold a group on Home to edit or delete it.',
                     ),
+                  ),
                 ],
               ),
             ),

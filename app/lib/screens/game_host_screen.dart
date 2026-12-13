@@ -93,10 +93,18 @@ class _GameHostScreenState extends State<GameHostScreen> {
                       radius: 36,
                       topRadius: 0,
                       child: ColoredBox(
-                        color: style.color,
+                        color: GameStyle.artBackground(widget.gameKey),
                         child: SafeArea(
                           bottom: false,
-                          child: Image.asset(GameStyle.tileArt(widget.gameKey), fit: BoxFit.contain),
+                          // Soft left and right edges hide any tiny difference between art and band.
+                          child: ShaderMask(
+                            blendMode: BlendMode.dstIn,
+                            shaderCallback: (r) => const LinearGradient(
+                              colors: [Colors.transparent, Colors.black, Colors.black, Colors.transparent],
+                              stops: [0, 0.12, 0.88, 1],
+                            ).createShader(r),
+                            child: Image.asset(GameStyle.tileArt(widget.gameKey), fit: BoxFit.contain),
+                          ),
                         ),
                       ),
                     ),

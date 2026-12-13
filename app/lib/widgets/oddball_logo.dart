@@ -41,8 +41,8 @@ class OddballMark extends StatelessWidget {
         child: Stack(
           clipBehavior: Clip.none,
           children: [
-            dot(cx - gap, sideCy, small, AppColors.ink),
-            dot(cx + gap, sideCy, small, AppColors.ink),
+            dot(cx - gap, sideCy, small, AppColors.text),
+            dot(cx + gap, sideCy, small, AppColors.text),
             dot(cx, queenCy, r, AppColors.stamp),
           ],
         ),

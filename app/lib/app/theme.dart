@@ -75,6 +75,25 @@ class GameStyle {
     'math-duel': GameStyle(Color(0xFFF2668B), darkInk: true),
   };
 
+  /// The flat background colour inside each tile illustration, sampled from the
+  /// image border, so the art sits seamlessly on a full-width band.
+  static const Map<String, Color> _artBackground = {
+    'dont-eat-poison': Color(0xFF84D44C),
+    'guess-it': Color(0xFF44BCFC),
+    'guess-number': Color(0xFFFCC42C),
+    'math-duel': Color(0xFFF45484),
+    'math-rush': Color(0xFFF45484),
+    'number-duel': Color(0xFFFC8C2C),
+    'odd-one-out': Color(0xFF8C5CEC),
+    'poison-pass': Color(0xFF84D44C),
+    'reverse-audio': Color(0xFFFC548C),
+    'stop-timer': Color(0xFF24CCAC),
+    'word-chain-duel': Color(0xFF5484F4),
+    'word-chain': Color(0xFF5484F4),
+  };
+
+  static Color artBackground(String gameKey) => _artBackground[gameKey] ?? of(gameKey).color;
+
   static GameStyle of(String gameKey) => _styles[gameKey] ?? const GameStyle(AppColors.primary);
 
   /// Square tile illustration.
