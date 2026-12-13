@@ -273,7 +273,7 @@ class _PoisonGameState extends State<PoisonGame> {
                               PlayerAvatar(name: p.name, size: 36),
                               const SizedBox(width: 12),
                               Expanded(child: Text(p.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
-                              Text('${_lives[p.id]} lives  ·  ${_safe[p.id]} safe', style: const TextStyle(color: AppColors.muted)),
+                              Text('${_lives[p.id]} lives  ·  ${_safe[p.id]} safe', style: TextStyle(color: AppColors.muted)),
                             ],
                           ),
                         ),

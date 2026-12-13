@@ -120,7 +120,7 @@ class _MathDuelGameState extends State<MathDuelGame> {
                 children: [
                   const Spacer(),
                   Text('${ctx.players[_lastWinner!].name} wins!',
-                      style: Theme.of(context).textTheme.displayMedium?.copyWith(color: AppColors.primaryShade)),
+                      style: Theme.of(context).textTheme.displayMedium?.copyWith(color: AppColors.accentText)),
                   Text('${_score[0]} : ${_score[1]}', style: Theme.of(context).textTheme.headlineMedium),
                   const Spacer(),
                   BigButton(

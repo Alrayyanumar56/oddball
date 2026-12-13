@@ -99,7 +99,7 @@ class _HoldToRevealState extends State<HoldToReveal> {
                   key: const ValueKey('hidden'),
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.touch_app_outlined, size: 48, color: AppColors.muted),
+                    Icon(Icons.touch_app_outlined, size: 48, color: AppColors.muted),
                     const SizedBox(height: 12),
                     Text(widget.caption, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
                   ],

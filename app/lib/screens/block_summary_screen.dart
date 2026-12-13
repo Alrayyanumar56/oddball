@@ -88,7 +88,7 @@ class _BlockSummaryScreenState extends State<BlockSummaryScreen> {
                                 padding: const EdgeInsets.only(right: 12),
                                 child: Text('+$gained', style: const TextStyle(color: AppColors.success, fontWeight: FontWeight.w800)),
                               ),
-                            Text('${entry.value}', style: text.headlineMedium?.copyWith(color: AppColors.primaryShade)),
+                            Text('${entry.value}', style: text.headlineMedium?.copyWith(color: AppColors.accentText)),
                           ],
                         ),
                       ),

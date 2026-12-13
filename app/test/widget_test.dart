@@ -8,7 +8,7 @@ import 'package:oddball/app/theme.dart';
 import 'package:oddball/widgets/big_button.dart';
 import 'package:oddball/widgets/player_avatar.dart';
 
-Widget _host(Widget child) => MaterialApp(theme: AppTheme.light, home: Scaffold(body: Center(child: child)));
+Widget _host(Widget child) => MaterialApp(theme: AppTheme.current, home: Scaffold(body: Center(child: child)));
 
 void main() {
   group('BigButton', () {

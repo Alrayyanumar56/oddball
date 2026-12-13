@@ -5,16 +5,22 @@ import 'package:flutter/services.dart';
 /// deep-navy ink, and one saturated colour per game. Bright enough to say "party game",
 /// calm enough to read across a table. Flat colour, solid offset shadows, no gradients.
 class AppColors {
+  /// Set from Settings before the app rebuilds (see SettingsController.setDarkMode).
+  static bool dark = false;
+
   // The page
-  static const background = Color(0xFFFFF6E9); // warm cream
-  static const surface = Color(0xFFFFFFFF); // a card on the page
-  static const surfaceHigh = Color(0xFFFBEBD3); // chips, unselected pills
-  static const outline = Color(0xFFEADCC6); // hairline
-  static const pocket = Color(0xFFF3DFC2); // the well a secret sits in, and button lips
+  static Color get background => dark ? const Color(0xFF17172B) : const Color(0xFFFFF6E9); // cream / deep navy
+  static Color get surface => dark ? const Color(0xFF232339) : const Color(0xFFFFFFFF); // a card on the page
+  static Color get surfaceHigh => dark ? const Color(0xFF2E2E49) : const Color(0xFFFBEBD3); // chips, unselected pills
+  static Color get outline => dark ? const Color(0xFF41415F) : const Color(0xFFEADCC6); // hairline
+  static Color get pocket => dark ? const Color(0xFF111122) : const Color(0xFFF3DFC2); // secret well, button lips
 
   // The inks. Red-orange from the logo leads; highlighter stays for secrets.
   static const primary = Color(0xFFFF5A36);
   static const primaryShade = Color(0xFFC9381A);
+
+  /// Red-orange for text: the darker shade on cream, the bright one on navy.
+  static Color get accentText => dark ? primary : primaryShade;
   static const onPrimary = Color(0xFFFFFFFF);
   static const highlighter = Color(0xFFFFE14D); // secrets sit on this
   static const stamp = primary;
@@ -32,8 +38,8 @@ class AppColors {
   static const lilac = Color(0xFF8E6CF0);
 
   // Ink
-  static const text = ink;
-  static const muted = Color(0xFF6B6D84); // 4.7:1 on cream
+  static Color get text => dark ? const Color(0xFFF6F1E7) : ink;
+  static Color get muted => dark ? const Color(0xFFA9A9C4) : const Color(0xFF6B6D84); // 4.7:1 on cream, 7:1 on navy
   static const stickerEdge = ink; // outline around reveal text
 
   /// One colour per seat.
@@ -111,8 +117,8 @@ class AppTheme {
   /// Bricolage Grotesque (SIL OFL), bundled in assets/fonts so it works offline.
   static const font = 'Bricolage';
 
-  static ThemeData get light {
-    const scheme = ColorScheme.light(
+  static ThemeData get current {
+    final scheme = (AppColors.dark ? const ColorScheme.dark() : const ColorScheme.light()).copyWith(
       primary: AppColors.primary,
       onPrimary: AppColors.onPrimary,
       secondary: AppColors.teal,
@@ -120,41 +126,41 @@ class AppTheme {
       onSurface: AppColors.text,
       error: AppColors.danger,
     );
-    final base = ThemeData(useMaterial3: true, colorScheme: scheme, brightness: Brightness.light, fontFamily: AppTheme.font);
+    final base = ThemeData(useMaterial3: true, colorScheme: scheme, brightness: AppColors.dark ? Brightness.dark : Brightness.light, fontFamily: AppTheme.font);
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.background,
       textTheme: base.textTheme.apply(bodyColor: AppColors.text, displayColor: AppColors.text).copyWith(
-            displayLarge: const TextStyle(color: AppColors.text, fontSize: 56, fontWeight: FontWeight.w800, height: 0.95, letterSpacing: -1.5),
-            displayMedium: const TextStyle(color: AppColors.text, fontSize: 40, fontWeight: FontWeight.w800, height: 1.0, letterSpacing: -1),
-            headlineMedium: const TextStyle(color: AppColors.text, fontSize: 28, fontWeight: FontWeight.w800, height: 1.1, letterSpacing: -0.5),
-            titleLarge: const TextStyle(color: AppColors.text, fontSize: 22, fontWeight: FontWeight.w800),
-            titleMedium: const TextStyle(color: AppColors.text, fontSize: 17, fontWeight: FontWeight.w600),
-            bodyLarge: const TextStyle(color: AppColors.text, fontSize: 17, height: 1.4),
-            bodyMedium: const TextStyle(fontSize: 15, height: 1.4, color: AppColors.muted),
+            displayLarge: TextStyle(color: AppColors.text, fontSize: 56, fontWeight: FontWeight.w800, height: 0.95, letterSpacing: -1.5),
+            displayMedium: TextStyle(color: AppColors.text, fontSize: 40, fontWeight: FontWeight.w800, height: 1.0, letterSpacing: -1),
+            headlineMedium: TextStyle(color: AppColors.text, fontSize: 28, fontWeight: FontWeight.w800, height: 1.1, letterSpacing: -0.5),
+            titleLarge: TextStyle(color: AppColors.text, fontSize: 22, fontWeight: FontWeight.w800),
+            titleMedium: TextStyle(color: AppColors.text, fontSize: 17, fontWeight: FontWeight.w600),
+            bodyLarge: TextStyle(color: AppColors.text, fontSize: 17, height: 1.4),
+            bodyMedium: TextStyle(fontSize: 15, height: 1.4, color: AppColors.muted),
           ),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: AppColors.background,
         foregroundColor: AppColors.text,
         elevation: 0,
         centerTitle: false,
         scrolledUnderElevation: 0,
-        systemOverlayStyle: SystemUiOverlayStyle.dark,
+        systemOverlayStyle: AppColors.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(fontFamily: AppTheme.font, fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.text),
       ),
-      dialogTheme: const DialogThemeData(
+      dialogTheme: DialogThemeData(
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(24))),
       ),
-      popupMenuTheme: const PopupMenuThemeData(color: AppColors.surfaceHigh),
+      popupMenuTheme: PopupMenuThemeData(color: AppColors.surfaceHigh),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.primaryShade,
+          foregroundColor: AppColors.accentText,
           textStyle: const TextStyle(fontFamily: AppTheme.font, fontWeight: FontWeight.w800, fontSize: 16),
         ),
       ),
       dividerColor: AppColors.outline,
-      cardTheme: const CardThemeData(
+      cardTheme: CardThemeData(
         color: AppColors.surface,
         elevation: 0,
         margin: EdgeInsets.zero,
@@ -172,9 +178,9 @@ class AppTheme {
           borderRadius: BorderRadius.circular(16),
           borderSide: const BorderSide(color: AppColors.danger, width: 2),
         ),
-        hintStyle: const TextStyle(color: AppColors.muted),
+        hintStyle: TextStyle(color: AppColors.muted),
       ),
-      snackBarTheme: const SnackBarThemeData(
+      snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.surfaceHigh,
         contentTextStyle: TextStyle(fontFamily: AppTheme.font, color: AppColors.text, fontSize: 15),
         behavior: SnackBarBehavior.floating,

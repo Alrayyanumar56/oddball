@@ -147,7 +147,7 @@ class _NumberDuelGameState extends State<NumberDuelGame> {
             children: [
               const Spacer(),
               Text('$_lastGuess is too ${_feedback == 'HIGHER' ? 'low' : 'high'}', style: text.titleLarge),
-              Text(_feedback!, style: text.displayLarge?.copyWith(color: AppColors.primaryShade)),
+              Text(_feedback!, style: text.displayLarge?.copyWith(color: AppColors.accentText)),
               const Spacer(),
               BigButton(label: 'Pass the phone', onPressed: _afterFeedback),
             ],
@@ -160,7 +160,7 @@ class _NumberDuelGameState extends State<NumberDuelGame> {
           child: Column(
             children: [
               const Spacer(),
-              Text('$winnerName cracked it!', textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primaryShade)),
+              Text('$winnerName cracked it!', textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.accentText)),
               const SizedBox(height: 12),
               Text('in ${_attempts[_winnerId]} guesses', style: text.titleLarge),
               const SizedBox(height: 24),

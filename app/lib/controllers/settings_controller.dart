@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
+import '../app/theme.dart';
 import '../logic/undercover.dart';
 import '../services/api_client.dart';
 import '../services/storage_service.dart';
@@ -20,6 +21,7 @@ class SettingsController extends GetxController {
   final romanUrdu = false.obs;
   final familyMode = false.obs;
   final haptics = true.obs;
+  final darkMode = false.obs;
   final music = true.obs;
   final sounds = true.obs;
   final apiBaseUrl = ApiClient.defaultBaseUrl.obs;
@@ -54,6 +56,8 @@ class SettingsController extends GetxController {
       familyMode.value = (saved['familyMode'] as bool?) ?? false;
       haptics.value = (saved['haptics'] as bool?) ?? true;
       music.value = (saved['music'] as bool?) ?? true;
+      darkMode.value = (saved['darkMode'] as bool?) ?? false;
+      AppColors.dark = darkMode.value;
       sounds.value = (saved['sounds'] as bool?) ?? true;
       // An address saved from the emulator days (10.0.2.2) is unreachable on a
       // real phone, so treat it as "not set" and use the current default.
@@ -83,6 +87,7 @@ class SettingsController extends GetxController {
         'familyMode': familyMode.value,
         'haptics': haptics.value,
         'music': music.value,
+        'darkMode': darkMode.value,
         'sounds': sounds.value,
         'apiBaseUrl': apiBaseUrl.value,
         'whiteFirst': whiteFirst.value.name,
@@ -134,6 +139,15 @@ class SettingsController extends GetxController {
 
   void setWhiteFirst(WhiteFirst value) {
     whiteFirst.value = value;
+    save();
+  }
+
+  /// Swaps the page colours and rebuilds every screen with the new theme.
+  void setDarkMode(bool value) {
+    darkMode.value = value;
+    AppColors.dark = value;
+    Get.changeTheme(AppTheme.current);
+    Get.forceAppUpdate();
     save();
   }
 

@@ -64,6 +64,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
+              title: const Text('Dark mode'),
+              subtitle: const Text('Navy pages for late nights'),
+              value: _settings.darkMode.value,
+              onChanged: (v) => _toggle(v, _settings.setDarkMode),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
               title: const Text('Music'),
               subtitle: const Text('Calm music on the menus, lighter music in games'),
               value: _settings.music.value,

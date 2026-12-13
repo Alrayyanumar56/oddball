@@ -205,7 +205,7 @@ class _GuessItGameState extends State<GuessItGame> {
               const Spacer(),
               Text('This round', style: text.titleMedium?.copyWith(color: AppColors.muted)),
               const SizedBox(height: 8),
-              Text(_deck!.label, textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primaryShade)),
+              Text(_deck!.label, textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.accentText)),
               const SizedBox(height: 16),
               Text('${_holder.name} holds the secret. Everyone else asks.', textAlign: TextAlign.center, style: text.bodyLarge),
               const Spacer(),
@@ -260,7 +260,7 @@ class _GuessItGameState extends State<GuessItGame> {
               ),
               SizedBox(
                 height: 28,
-                child: _message == null ? null : Center(child: Text(_message!, style: const TextStyle(color: AppColors.muted))),
+                child: _message == null ? null : Center(child: Text(_message!, style: TextStyle(color: AppColors.muted))),
               ),
               if (_questionsUsed >= hintAfter)
                 _hintShown
@@ -316,7 +316,7 @@ class _GuessItGameState extends State<GuessItGame> {
               const Spacer(),
               Text('It was', style: text.titleMedium),
               const SizedBox(height: 8),
-              Text(_item!.text, textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.primaryShade)),
+              Text(_item!.text, textAlign: TextAlign.center, style: text.displayMedium?.copyWith(color: AppColors.accentText)),
               const SizedBox(height: 20),
               Text(
                 winner == null

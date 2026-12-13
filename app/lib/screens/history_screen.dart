@@ -73,7 +73,7 @@ class HistoryScreen extends StatelessWidget {
                           child: Row(
                             children: [
                               Expanded(child: Text(night.playerNames[e.key] ?? '?', style: text.titleMedium)),
-                              Text('${e.value}', style: text.titleMedium?.copyWith(color: AppColors.primaryShade)),
+                              Text('${e.value}', style: text.titleMedium?.copyWith(color: AppColors.accentText)),
                             ],
                           ),
                         ),

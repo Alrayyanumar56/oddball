@@ -88,7 +88,7 @@ class GameScaffold extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(right: 16),
                 child: Center(
-                  child: Text(progress!, style: const TextStyle(color: AppColors.muted, fontWeight: FontWeight.w800)),
+                  child: Text(progress!, style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w800)),
                 ),
               ),
           ],

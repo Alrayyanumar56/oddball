@@ -217,7 +217,7 @@ class _HotSeatGameState extends State<HotSeatGame> {
                     FittedBox(
                       child: Text(
                         numberText(_secret.value, _theme, ctx.region),
-                        style: text.displayMedium?.copyWith(color: AppColors.primaryShade),
+                        style: text.displayMedium?.copyWith(color: AppColors.accentText),
                       ),
                     ),
                     if (_secret.flavour != null) ...[
@@ -446,11 +446,11 @@ class _GuessRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-                Text(guess, style: const TextStyle(color: AppColors.muted)),
+                Text(guess, style: TextStyle(color: AppColors.muted)),
               ],
             ),
           ),
-          Text('+$points', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.primaryShade)),
+          Text('+$points', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.accentText)),
         ],
       ),
     );

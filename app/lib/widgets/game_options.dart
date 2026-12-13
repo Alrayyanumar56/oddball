@@ -126,7 +126,7 @@ class _Stepper extends StatelessWidget {
                   fontFamily: AppTheme.font,
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
-                  color: filled ? ink : (onTap == null ? AppColors.muted : AppColors.ink),
+                  color: filled ? ink : (onTap == null ? AppColors.muted : AppColors.text),
                 )),
           ),
         );

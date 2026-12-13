@@ -330,7 +330,7 @@ class _GroupChip extends StatelessWidget {
                 fontFamily: AppTheme.font,
                 fontSize: 15,
                 fontWeight: FontWeight.w800,
-                color: selected ? Colors.white : AppColors.ink,
+                color: selected ? Colors.white : AppColors.text,
               ),
             ),
           ],
@@ -358,10 +358,10 @@ class _NewGroupChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: AppColors.outline, width: 1.5),
         ),
-        child: const Row(
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.add_rounded, size: 20, color: AppColors.ink),
+            Icon(Icons.add_rounded, size: 20, color: AppColors.text),
             SizedBox(width: 6),
             Text('New group', style: TextStyle(fontFamily: AppTheme.font, fontSize: 15, fontWeight: FontWeight.w800)),
           ],
@@ -455,7 +455,7 @@ class _RoundIconButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.outline, width: 1.5),
           ),
-          child: Icon(icon, color: AppColors.ink, size: 26),
+          child: Icon(icon, color: AppColors.text, size: 26),
         ),
       ),
     );
@@ -498,15 +498,16 @@ class _MenuDrawer extends StatelessWidget {
 }
 
 class _SheetAction extends StatelessWidget {
-  const _SheetAction({required this.icon, required this.label, required this.onTap, this.color = AppColors.ink});
+  const _SheetAction({required this.icon, required this.label, required this.onTap, this.color});
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.text;
     return PressScale(
       onTap: onTap,
       semanticsLabel: label,

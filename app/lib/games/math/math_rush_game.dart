@@ -158,7 +158,7 @@ class _MathRushGameState extends State<MathRushGame> {
             children: [
               const Spacer(),
               Text("Time's up, $name!", style: text.headlineMedium),
-              Text('$_correct', style: text.displayLarge?.copyWith(color: AppColors.primaryShade, fontSize: 96)),
+              Text('$_correct', style: text.displayLarge?.copyWith(color: AppColors.accentText, fontSize: 96)),
               Text('correct answers', style: text.titleMedium),
               const Spacer(),
               BigButton(label: _player < ctx.players.length - 1 ? 'Next player' : 'Results', onPressed: _next),
@@ -187,7 +187,7 @@ class _MathRushGameState extends State<MathRushGame> {
                               PlayerAvatar(name: p.name, size: 36),
                               const SizedBox(width: 12),
                               Expanded(child: Text(p.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
-                              Text('${_scores[p.id]}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.primaryShade)),
+                              Text('${_scores[p.id]}', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.accentText)),
                             ],
                           ),
                         ),

@@ -222,7 +222,7 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     FittedBox(
-                      child: Text(_valueText(player.id), style: text.displayMedium?.copyWith(color: AppColors.primaryShade)),
+                      child: Text(_valueText(player.id), style: text.displayMedium?.copyWith(color: AppColors.accentText)),
                     ),
                     if (value.flavour != null) ...[
                       const SizedBox(height: 12),
@@ -314,7 +314,7 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
               Text(
                 _huntHigh ? high : low,
                 textAlign: TextAlign.center,
-                style: text.displayLarge?.copyWith(color: AppColors.primaryShade),
+                style: text.displayLarge?.copyWith(color: AppColors.accentText),
               ),
               const SizedBox(height: 8),
               Text('Talk it over, agree on one name, then tap it.', textAlign: TextAlign.center, style: text.bodyMedium),
@@ -396,13 +396,13 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
                                   Text(p.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                                   Text(
                                     v.tier == Tier.chaos && v.flavour != null ? '${_valueText(p.id)}  ${v.flavour}' : _valueText(p.id),
-                                    style: const TextStyle(color: AppColors.muted),
+                                    style: TextStyle(color: AppColors.muted),
                                   ),
                                 ],
                               ),
                             ),
                             Text('+${_scores[p.id] ?? 0}',
-                                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.primaryShade)),
+                                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.accentText)),
                           ],
                         ),
                       ),

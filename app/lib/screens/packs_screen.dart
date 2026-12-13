@@ -54,7 +54,7 @@ class PacksScreen extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.style_outlined, size: 64, color: AppColors.muted),
+                Icon(Icons.style_outlined, size: 64, color: AppColors.muted),
                 const SizedBox(height: 16),
                 Text('No packs yet', style: text.headlineMedium),
                 const SizedBox(height: 8),
@@ -127,7 +127,7 @@ class _PackTile extends StatelessWidget {
             Column(
               children: [
                 Switch(value: pack.useInGames, onChanged: (v) => controller.toggleUse(pack, v)),
-                const Text('Play', style: TextStyle(color: AppColors.muted, fontSize: 12)),
+                Text('Play', style: TextStyle(color: AppColors.muted, fontSize: 12)),
               ],
             ),
             if (pack.isImported)
