@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
+import '../../logic/everyone_holds_rules.dart';
 import '../../logic/number_generator.dart';
 import '../../logic/scoring.dart';
 import '../../models/content.dart';
@@ -174,12 +175,12 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
     final a = _alive[0], b = _alive[1];
     final distanceA = guessDistance(_duelGuesses[a.id]!, _values[b.id]!.value);
     final distanceB = guessDistance(_duelGuesses[b.id]!, _values[a.id]!.value);
-    final winner = distanceA <= distanceB ? a : b;
-    final loser = winner == a ? b : a;
     final n = ctx.players.length;
-    _scores[winner.id] = (_scores[winner.id] ?? 0) + n + 1;
-    _scores[loser.id] = (_scores[loser.id] ?? 0) + n - 1;
-    _duelWinner = winner.id;
+    final outcome = EveryoneHoldsRules.duel(distanceA, distanceB, n);
+    _scores[a.id] = (_scores[a.id] ?? 0) + outcome.a;
+    _scores[b.id] = (_scores[b.id] ?? 0) + outcome.b;
+    // Equally close guesses are a draw: same points, no winner named.
+    _duelWinner = outcome.a == outcome.b ? null : (outcome.a > outcome.b ? a.id : b.id);
     revealHaptic();
     _go(_Phase.results);
   }
@@ -371,7 +372,7 @@ class _EveryoneHoldsGameState extends State<EveryoneHoldsGame> {
           padding: const EdgeInsets.all(24),
           child: Column(
             children: [
-              Text('${ctx.names[_duelWinner] ?? ''} wins the duel!', textAlign: TextAlign.center, style: text.headlineMedium),
+              Text(_duelWinner == null ? 'A draw! Equally close.' : '${ctx.names[_duelWinner]} wins the duel!', textAlign: TextAlign.center, style: text.headlineMedium),
               const SizedBox(height: 16),
               Expanded(
                 child: ListView.separated(
