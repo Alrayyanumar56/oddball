@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../app/theme.dart';
 import '../controllers/settings_controller.dart';
 import '../games/game_catalog.dart';
+import 'ink_frame.dart';
 import 'press_scale.dart';
 
 /// Opens the how-to-play cards for [gameKey]: one illustrated card per rule,
@@ -85,12 +86,8 @@ class _HowToPlayState extends State<_HowToPlay> {
                       onPageChanged: (i) => setState(() => _index = i),
                       itemBuilder: (context, i) => Column(
                         children: [
-                          Container(
-                            clipBehavior: Clip.antiAlias,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(22),
-                              border: Border.all(color: AppColors.ink, width: 2.5),
-                            ),
+                          InkFrame(
+                            radius: 22,
                             child: AspectRatio(
                               aspectRatio: 4 / 3,
                               child: Image.asset(scenes[i.clamp(0, scenes.length - 1)], fit: BoxFit.cover, cacheWidth: 800),

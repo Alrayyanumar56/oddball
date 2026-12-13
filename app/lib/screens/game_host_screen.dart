@@ -10,6 +10,7 @@ import '../games/game_registry.dart';
 import '../services/sound_service.dart';
 import '../widgets/game_options.dart';
 import '../widgets/how_to_play.dart';
+import '../widgets/ink_frame.dart';
 import '../widgets/option_chips.dart';
 import '../widgets/press_scale.dart';
 import 'block_summary_screen.dart';
@@ -77,18 +78,29 @@ class _GameHostScreenState extends State<GameHostScreen> {
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
-            child: Container(
-              height: 250,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: style.color,
-                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(36)),
-                border: const Border(bottom: BorderSide(color: AppColors.ink, width: 2.5)),
-              ),
+            // The outline runs round the curved bottom; its top and sides sit just off-screen.
+            child: SizedBox(
+              height: 270,
               child: Stack(
-                fit: StackFit.expand,
+                clipBehavior: Clip.none,
                 children: [
-                  Image.asset(GameStyle.tileArt(widget.gameKey), fit: BoxFit.cover, alignment: const Alignment(0, -0.2)),
+                  Positioned(
+                    left: -3,
+                    right: -3,
+                    top: -3,
+                    bottom: 0,
+                    child: InkFrame(
+                      radius: 36,
+                      topRadius: 0,
+                      child: ColoredBox(
+                        color: style.color,
+                        child: SafeArea(
+                          bottom: false,
+                          child: Image.asset(GameStyle.tileArt(widget.gameKey), fit: BoxFit.contain),
+                        ),
+                      ),
+                    ),
+                  ),
                   SafeArea(
                     bottom: false,
                     child: Padding(
