@@ -82,6 +82,8 @@ dotnet run    # http://localhost:5080
 
 ## Documentation
 
+- **Study guide** (start here): [`docs/study/01-overview.md`](docs/study/01-overview.md), then the [Flutter app](docs/study/02-flutter-app.md), [API and database](docs/study/03-api-and-database.md) and [viva questions](docs/study/04-viva-questions.md)
+- Code map: [`graphify-out/graph.html`](graphify-out/graph.html) (download and open in a browser) and [`graphify-out/GRAPH_REPORT.md`](graphify-out/GRAPH_REPORT.md)
 - Design system: [`DESIGN.md`](DESIGN.md)
 - Handoff and project status: [`HANDOFF.md`](HANDOFF.md)
 - Course requirement mapping: [`docs/course-requirements.md`](docs/course-requirements.md)

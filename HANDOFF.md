@@ -75,7 +75,7 @@ Key rules:
 1. Phone test of the latest build; retake README screenshots in `docs/screenshots/` (add `how-to-play.png`).
 2. Results/summary and history screens still use the older layout.
 3. Odd One Out word pairs: same content pass as the other packs.
-4. Republish the API so it serves the new content (no code changes needed).
+4. Serve the new content from the API: republish (the publish output includes `content/`), then call `POST /api/v1/admin/packs/import` with the `X-Admin-Key` header, because startup only seeds an empty database.
 5. Clean architecture for the API (Domain / Application / Infrastructure / Api, like his JobBoard API): only on a branch, after the demo. It already has repository interfaces (`Data/I*Repository.cs`), EF and in-memory implementations, services, and DI in `Program.cs` and `StorageSetup.cs`, so the split is mostly moving files into projects.
 6. Report and viva: CCPC matrix in `docs/report-notes.md`, SDLC doc, a study page, his own rewrite of `lib/logic/scoring.dart`.
 7. Sharing: `flutter build apk --release`, then share `app-release.apk` through a GitHub Release or a Drive link. Play Store only through a course account; he will not pay for one.

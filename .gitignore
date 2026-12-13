@@ -33,3 +33,6 @@ Thumbs.db
 
 # Overnight build runner state
 .runner/
+graphify-out/.graphify_*
+graphify-out/label.py
+graphify-out/cache/
