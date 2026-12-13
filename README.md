@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Alrayyanumar56/oddball/releases/latest"><img alt="Download the APK" src="https://img.shields.io/badge/Download-Android%20APK-FF5A36?style=for-the-badge&logo=android&logoColor=white"></a>
-  <br><sub>Android 7+ · open the file and allow “Install unknown apps”</sub>
+  <br><sub>Android phones · open the file and allow “Install unknown apps”</sub>
 </p>
 
 Party games for one phone. Add your friends, tap **Start a game night**, and pass the phone round: Oddball deals the secrets, runs the turns, judges the guesses, keeps the score and picks the next game.
