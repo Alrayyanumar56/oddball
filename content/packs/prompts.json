@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "prompts": [
     {
       "id": "prompt-number-how-many-digits-is-it",
@@ -16,39 +16,6 @@
       "id": "prompt-number-is-it-a-round-number",
       "scope": "number",
       "text": "Is it a round number?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-number-is-it-negative",
-      "scope": "number",
-      "text": "Is it negative?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-number-is-there-a-decimal-point-in-it",
-      "scope": "number",
-      "text": "Is there a decimal point in it?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-number-is-it-a-meme-number",
-      "scope": "number",
-      "text": "Is it a meme number?",
       "tier": "normal",
       "regions": [
         "*"
@@ -79,6 +46,28 @@
       "familySafe": true
     },
     {
+      "id": "prompt-number-is-it-a-meme-number",
+      "scope": "number",
+      "text": "Is it a meme number?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-number-is-it-negative",
+      "scope": "number",
+      "text": "Is it negative?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
       "id": "prompt-number-is-it-smaller-than-1",
       "scope": "number",
       "text": "Is it smaller than 1?",
@@ -90,9 +79,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-number-could-you-count-to-it-before-this-round-ends",
+      "id": "prompt-number-is-it-in-the-hundreds",
       "scope": "number",
-      "text": "Could you count to it before this round ends?",
+      "text": "Is it in the hundreds?",
       "tier": "normal",
       "regions": [
         "*"
@@ -101,9 +90,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-number-would-it-fit-on-a-calculator-screen",
+      "id": "prompt-number-is-it-above-1-000",
       "scope": "number",
-      "text": "Would it fit on a calculator screen?",
+      "text": "Is it above 1,000?",
       "tier": "normal",
       "regions": [
         "*"
@@ -112,9 +101,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-number-could-you-fight-off-this-many-hamsters",
+      "id": "prompt-number-is-it-divisible-by-five",
       "scope": "number",
-      "text": "Could you fight off this many hamsters?",
+      "text": "Is it divisible by five?",
       "tier": "normal",
       "regions": [
         "*"
@@ -123,9 +112,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-number-if-this-was-your-exam-score-how-would-your-paren",
+      "id": "prompt-number-do-its-digits-add-up-to-under-10",
       "scope": "number",
-      "text": "If this was your exam score, how would your parents react?",
+      "text": "Do its digits add up to under 10?",
       "tier": "normal",
       "regions": [
         "*"
@@ -134,9 +123,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-number-if-you-had-this-many-followers-would-you-be-famo",
+      "id": "prompt-number-could-you-say-it-in-one-breath",
       "scope": "number",
-      "text": "If you had this many followers, would you be famous?",
+      "text": "Could you say it in one breath?",
       "tier": "normal",
       "regions": [
         "*"
@@ -145,9 +134,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-number-if-this-many-people-came-to-your-wedding-is-it-a",
+      "id": "prompt-number-has-it-ever-been-a-cricket-score",
       "scope": "number",
-      "text": "If this many people came to your wedding, is it a small one?",
+      "text": "Has it ever been a cricket score?",
       "tier": "normal",
       "regions": [
         "*"
@@ -156,9 +145,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-number-if-this-was-the-temperature-outside-would-you-le",
+      "id": "prompt-number-would-it-look-good-on-a-jersey",
       "scope": "number",
-      "text": "If this was the temperature outside, would you leave the house?",
+      "text": "Would it look good on a jersey?",
       "tier": "normal",
       "regions": [
         "*"
@@ -167,9 +156,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-number-if-you-ate-this-many-samosas-would-you-survive",
+      "id": "prompt-number-is-it-bigger-than-the-year-you-were-born",
       "scope": "number",
-      "text": "If you ate this many samosas, would you survive?",
+      "text": "Is it bigger than the year you were born?",
       "tier": "normal",
       "regions": [
         "*"
@@ -178,9 +167,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-number-if-this-was-your-phone-battery-would-you-panic",
+      "id": "prompt-number-if-it-was-your-exam-mark-would-your-parents-be-h",
       "scope": "number",
-      "text": "If this was your phone battery, would you panic?",
+      "text": "If it was your exam mark, would your parents be happy?",
       "tier": "normal",
       "regions": [
         "*"
@@ -189,9 +178,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-number-if-this-many-mosquitoes-were-in-your-room-could",
+      "id": "prompt-number-if-it-was-your-phone-battery-would-you-panic",
       "scope": "number",
-      "text": "If this many mosquitoes were in your room, could you sleep?",
+      "text": "If it was your phone battery, would you panic?",
       "tier": "normal",
       "regions": [
         "*"
@@ -200,9 +189,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-if-you-stacked-it-in-notes-and-stood-on-it-how-t",
-      "scope": "money",
-      "text": "If you stacked it in notes and stood on it, how tall would you be?",
+      "id": "prompt-number-if-this-many-people-showed-up-is-it-a-party",
+      "scope": "number",
+      "text": "If this many people showed up, is it a party?",
       "tier": "normal",
       "regions": [
         "*"
@@ -211,9 +200,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-what-does-your-mcdonald-s-order-look-like-with-t",
-      "scope": "money",
-      "text": "What does your McDonald's order look like with this?",
+      "id": "prompt-number-could-you-count-to-it-before-the-round-ends",
+      "scope": "number",
+      "text": "Could you count to it before the round ends?",
       "tier": "normal",
       "regions": [
         "*"
@@ -222,9 +211,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-could-you-pay-for-everyone-s-food-tonight",
+      "id": "prompt-money-what-does-your-life-look-like-with-this-much",
       "scope": "money",
-      "text": "Could you pay for everyone's food tonight?",
+      "text": "What does your life look like with this much?",
       "tier": "normal",
       "regions": [
         "*"
@@ -233,9 +222,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-what-s-the-first-thing-you-buy-tomorrow",
+      "id": "prompt-money-if-it-hit-your-account-now-how-happy-are-you",
       "scope": "money",
-      "text": "What's the first thing you buy tomorrow?",
+      "text": "If it hit your account now, how happy are you?",
       "tier": "normal",
       "regions": [
         "*"
@@ -244,9 +233,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-would-you-lend-it-to-the-person-on-your-left",
+      "id": "prompt-money-could-you-keep-netflix-running-on-it",
       "scope": "money",
-      "text": "Would you lend it to the person on your left?",
+      "text": "Could you keep Netflix running on it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -255,9 +244,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-could-you-buy-the-phone-you-re-holding",
+      "id": "prompt-money-could-you-buy-a-ps5-with-it",
       "scope": "money",
-      "text": "Could you buy the phone you're holding?",
+      "text": "Could you buy a PS5 with it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -266,9 +255,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-would-you-need-a-bag-to-carry-it-in-cash",
+      "id": "prompt-money-could-you-buy-the-phone-in-your-hand",
       "scope": "money",
-      "text": "Would you need a bag to carry it in cash?",
+      "text": "Could you buy the phone in your hand?",
       "tier": "normal",
       "regions": [
         "*"
@@ -277,9 +266,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-would-the-bank-call-you-about-it",
+      "id": "prompt-money-could-you-buy-a-birkin-with-it",
       "scope": "money",
-      "text": "Would the bank call you about it?",
+      "text": "Could you buy a Birkin with it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -288,9 +277,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-could-it-fit-in-your-wallet",
+      "id": "prompt-money-how-many-coffees-is-it",
       "scope": "money",
-      "text": "Could it fit in your wallet?",
+      "text": "How many coffees is it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -299,9 +288,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-would-your-relatives-suddenly-start-calling-you",
+      "id": "prompt-money-could-you-take-everyone-here-out-for-dinner",
       "scope": "money",
-      "text": "Would your relatives suddenly start calling you?",
+      "text": "Could you take everyone here out for dinner?",
       "tier": "normal",
       "regions": [
         "*"
@@ -310,9 +299,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-would-you-tell-your-mum",
+      "id": "prompt-money-could-you-carry-it-in-small-notes-in-a-backpack",
       "scope": "money",
-      "text": "Would you tell your mum?",
+      "text": "Could you carry it in small notes in a backpack?",
       "tier": "normal",
       "regions": [
         "*"
@@ -321,9 +310,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-could-you-buy-a-ps5",
+      "id": "prompt-money-would-it-be-a-fair-wedding-gift-or-an-insult",
       "scope": "money",
-      "text": "Could you buy a PS5?",
+      "text": "Would it be a fair wedding gift, or an insult?",
       "tier": "normal",
       "regions": [
         "*"
@@ -332,9 +321,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-could-you-rent-a-whole-cinema-for-a-night",
+      "id": "prompt-money-how-many-zeros-does-it-have",
       "scope": "money",
-      "text": "Could you rent a whole cinema for a night?",
+      "text": "How many zeros does it have?",
       "tier": "normal",
       "regions": [
         "*"
@@ -343,9 +332,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-do-you-go-home-in-a-rickshaw-or-a-private-jet",
+      "id": "prompt-money-could-you-quit-your-job-and-live-off-it",
       "scope": "money",
-      "text": "Do you go home in a rickshaw or a private jet?",
+      "text": "Could you quit your job and live off it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -354,9 +343,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-would-you-keep-it-under-the-mattress",
+      "id": "prompt-money-could-you-buy-a-second-hand-car",
       "scope": "money",
-      "text": "Would you keep it under the mattress?",
+      "text": "Could you buy a second-hand car?",
       "tier": "normal",
       "regions": [
         "*"
@@ -365,9 +354,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-could-you-buy-everything-in-a-corner-shop",
+      "id": "prompt-money-could-you-buy-a-house-with-it",
       "scope": "money",
-      "text": "Could you buy everything in a corner shop?",
+      "text": "Could you buy a house with it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -376,9 +365,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-would-a-thief-even-bother",
+      "id": "prompt-money-could-you-buy-a-plane-ticket-abroad",
       "scope": "money",
-      "text": "Would a thief even bother?",
+      "text": "Could you buy a plane ticket abroad?",
       "tier": "normal",
       "regions": [
         "*"
@@ -387,9 +376,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-how-long-until-it-s-gone-if-you-stop-working",
+      "id": "prompt-money-would-you-still-fly-economy",
       "scope": "money",
-      "text": "How long until it's gone if you stop working?",
+      "text": "Would you still fly economy?",
       "tier": "normal",
       "regions": [
         "*"
@@ -398,9 +387,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-would-you-still-be-sitting-here-or-on-a-yacht",
+      "id": "prompt-money-is-it-more-than-a-year-of-uni-fees",
       "scope": "money",
-      "text": "Would you still be sitting here, or on a yacht?",
+      "text": "Is it more than a year of uni fees?",
       "tier": "normal",
       "regions": [
         "*"
@@ -409,9 +398,86 @@
       "familySafe": true
     },
     {
-      "id": "prompt-money-could-you-buy-a-cricket-team",
+      "id": "prompt-money-would-your-bank-call-you-about-it",
       "scope": "money",
-      "text": "Could you buy a cricket team?",
+      "text": "Would your bank call you about it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-money-how-long-does-a-normal-person-take-to-earn-it",
+      "scope": "money",
+      "text": "How long does a normal person take to earn it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-money-could-you-buy-a-football-club",
+      "scope": "money",
+      "text": "Could you buy a football club?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-money-would-you-tell-your-mum-or-hide-it",
+      "scope": "money",
+      "text": "Would you tell your mum or hide it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-money-what-would-you-do-for-your-friend-s-birthday-wit",
+      "scope": "money",
+      "text": "What would you do for your friend's birthday with it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-money-could-you-pay-your-rent-for-a-year",
+      "scope": "money",
+      "text": "Could you pay your rent for a year?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-money-would-it-make-the-news",
+      "scope": "money",
+      "text": "Would it make the news?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-money-is-it-more-than-you-have-right-now",
+      "scope": "money",
+      "text": "Is it more than you have right now?",
       "tier": "normal",
       "regions": [
         "*"
@@ -444,6 +510,30 @@
       "familySafe": true
     },
     {
+      "id": "prompt-money-is-it-a-good-eidi-or-a-rude-one",
+      "scope": "money",
+      "text": "Is it a good Eidi or a rude one?",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-money-could-you-pay-a-month-of-rent-in-karachi",
+      "scope": "money",
+      "text": "Could you pay a month of rent in Karachi?",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
       "id": "prompt-money-could-you-pay-one-month-of-uni-fees",
       "scope": "money",
       "text": "Could you pay one month of uni fees?",
@@ -459,6 +549,28 @@
       "id": "prompt-money-could-you-buy-a-plot-in-dha",
       "scope": "money",
       "text": "Could you buy a plot in DHA?",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-money-could-you-buy-a-honda-70",
+      "scope": "money",
+      "text": "Could you buy a Honda 70?",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-money-could-you-buy-a-flat-in-islamabad",
+      "scope": "money",
+      "text": "Could you buy a flat in Islamabad?",
       "tier": "normal",
       "regions": [
         "PK"
@@ -491,9 +603,78 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-what-do-you-do-for-a-living",
+      "id": "prompt-money-is-mein-netflix-chal-jayega",
+      "scope": "money",
+      "text": "Is mein Netflix chal jayega?",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-money-shaadi-pe-shagun-mein-itna-doge",
+      "scope": "money",
+      "text": "Shaadi pe shagun mein itna doge?",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-money-is-se-ek-mahine-ka-kiraya-nikal-jayega",
+      "scope": "money",
+      "text": "Is se ek mahine ka kiraya nikal jayega?",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-salary-what-s-your-living-situation-on-this",
       "scope": "salary",
-      "text": "What do you do for a living?",
+      "text": "What's your living situation on this?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-salary-do-you-still-live-with-your-parents",
+      "scope": "salary",
+      "text": "Do you still live with your parents?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-salary-could-you-afford-rent-on-your-own",
+      "scope": "salary",
+      "text": "Could you afford rent on your own?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-salary-what-car-is-parked-outside",
+      "scope": "salary",
+      "text": "What car is parked outside?",
       "tier": "normal",
       "regions": [
         "*"
@@ -513,9 +694,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-what-car-is-parked-outside-right-now",
+      "id": "prompt-salary-who-pays-when-the-group-goes-out",
       "scope": "salary",
-      "text": "What car is parked outside right now?",
+      "text": "Who pays when the group goes out?",
       "tier": "normal",
       "regions": [
         "*"
@@ -524,9 +705,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-do-you-pay-your-employees-or-do-they-pay-you",
+      "id": "prompt-salary-could-you-buy-a-tesla-after-a-year-of-saving",
       "scope": "salary",
-      "text": "Do you pay your employees, or do they pay you?",
+      "text": "Could you buy a Tesla after a year of saving?",
       "tier": "normal",
       "regions": [
         "*"
@@ -535,9 +716,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-do-you-wake-up-before-noon",
+      "id": "prompt-salary-how-many-years-until-you-could-buy-a-house",
       "scope": "salary",
-      "text": "Do you wake up before noon?",
+      "text": "How many years until you could buy a house?",
       "tier": "normal",
       "regions": [
         "*"
@@ -546,9 +727,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-could-you-afford-your-own-wedding",
+      "id": "prompt-salary-would-a-bank-give-you-a-car-loan",
       "scope": "salary",
-      "text": "Could you afford your own wedding?",
+      "text": "Would a bank give you a car loan?",
       "tier": "normal",
       "regions": [
         "*"
@@ -557,9 +738,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-would-a-bank-approve-your-loan",
+      "id": "prompt-salary-do-you-fly-economy-or-business",
       "scope": "salary",
-      "text": "Would a bank approve your loan?",
+      "text": "Do you fly economy or business?",
       "tier": "normal",
       "regions": [
         "*"
@@ -568,9 +749,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-would-you-quit-if-your-boss-shouted-at-you",
+      "id": "prompt-salary-could-you-pay-for-your-own-wedding",
       "scope": "salary",
-      "text": "Would you quit if your boss shouted at you?",
+      "text": "Could you pay for your own wedding?",
       "tier": "normal",
       "regions": [
         "*"
@@ -579,9 +760,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-is-your-job-legal",
+      "id": "prompt-salary-is-it-a-desk-job",
       "scope": "salary",
-      "text": "Is your job legal?",
+      "text": "Is it a desk job?",
       "tier": "normal",
       "regions": [
         "*"
@@ -590,9 +771,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-could-you-support-your-whole-family-on-it",
+      "id": "prompt-salary-do-you-wear-a-uniform-to-work",
       "scope": "salary",
-      "text": "Could you support your whole family on it?",
+      "text": "Do you wear a uniform to work?",
       "tier": "normal",
       "regions": [
         "*"
@@ -601,9 +782,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-do-you-wait-for-sales",
+      "id": "prompt-salary-do-you-need-a-side-hustle",
       "scope": "salary",
-      "text": "Do you wait for sales?",
+      "text": "Do you need a side hustle?",
       "tier": "normal",
       "regions": [
         "*"
@@ -612,9 +793,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-what-does-your-friday-night-look-like",
+      "id": "prompt-salary-would-your-parents-brag-about-it",
       "scope": "salary",
-      "text": "What does your Friday night look like?",
+      "text": "Would your parents brag about it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -623,9 +804,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-do-you-fly-economy",
+      "id": "prompt-salary-would-you-quit-tomorrow-if-your-boss-shouted",
       "scope": "salary",
-      "text": "Do you fly economy?",
+      "text": "Would you quit tomorrow if your boss shouted?",
       "tier": "normal",
       "regions": [
         "*"
@@ -634,9 +815,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-do-people-ask-you-for-donations",
+      "id": "prompt-salary-do-you-take-uber-or-the-bus",
       "scope": "salary",
-      "text": "Do people ask you for donations?",
+      "text": "Do you take Uber or the bus?",
       "tier": "normal",
       "regions": [
         "*"
@@ -645,9 +826,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-do-you-even-have-a-job-or-is-this-pocket-money",
+      "id": "prompt-salary-could-you-retire-in-ten-years",
       "scope": "salary",
-      "text": "Do you even have a job, or is this pocket money?",
+      "text": "Could you retire in ten years?",
       "tier": "normal",
       "regions": [
         "*"
@@ -656,9 +837,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-do-you-get-paid-in-coins",
+      "id": "prompt-salary-is-it-more-than-a-doctor-makes",
       "scope": "salary",
-      "text": "Do you get paid in coins?",
+      "text": "Is it more than a doctor makes?",
       "tier": "normal",
       "regions": [
         "*"
@@ -667,9 +848,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-would-you-post-it-on-linkedin",
+      "id": "prompt-salary-could-you-support-your-whole-family",
       "scope": "salary",
-      "text": "Would you post it on LinkedIn?",
+      "text": "Could you support your whole family?",
       "tier": "normal",
       "regions": [
         "*"
@@ -678,9 +859,31 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-who-pays-when-you-go-out-with-friends",
+      "id": "prompt-salary-what-does-your-friday-night-cost",
       "scope": "salary",
-      "text": "Who pays when you go out with friends?",
+      "text": "What does your Friday night cost?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-salary-how-many-netflix-accounts-could-you-run",
+      "scope": "salary",
+      "text": "How many Netflix accounts could you run?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-salary-is-it-enough-to-buy-a-football-club",
+      "scope": "salary",
+      "text": "Is it enough to buy a football club?",
       "tier": "normal",
       "regions": [
         "*"
@@ -713,9 +916,21 @@
       "familySafe": true
     },
     {
-      "id": "prompt-salary-is-ki-tankhwah-mein-ghar-chal-jata-hai",
+      "id": "prompt-salary-could-you-buy-a-honda-civic-in-a-year",
       "scope": "salary",
-      "text": "Is ki tankhwah mein ghar chal jata hai?",
+      "text": "Could you buy a Honda Civic in a year?",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-salary-is-tankhwah-mein-ghar-ka-kharcha-chal-jata-hai",
+      "scope": "salary",
+      "text": "Is tankhwah mein ghar ka kharcha chal jata hai?",
       "tier": "normal",
       "regions": [
         "PK",
@@ -725,9 +940,33 @@
       "familySafe": true
     },
     {
-      "id": "prompt-age-have-you-been-born-yet",
+      "id": "prompt-salary-kya-tum-abhi-bhi-ammi-ke-ghar-rehte-ho",
+      "scope": "salary",
+      "text": "Kya tum abhi bhi Ammi ke ghar rehte ho?",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-salary-rishta-aa-sakta-hai-is-tankhwah-pe",
+      "scope": "salary",
+      "text": "Rishta aa sakta hai is tankhwah pe?",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-are-you-older-than-tiktok",
       "scope": "age",
-      "text": "Have you been born yet?",
+      "text": "Are you older than TikTok?",
       "tier": "normal",
       "regions": [
         "*"
@@ -736,9 +975,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-age-what-do-your-knees-say-about-stairs",
+      "id": "prompt-age-are-you-older-than-the-iphone",
       "scope": "age",
-      "text": "What do your knees say about stairs?",
+      "text": "Are you older than the iPhone?",
       "tier": "normal",
       "regions": [
         "*"
@@ -747,9 +986,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-age-are-you-allowed-out-after-10",
+      "id": "prompt-age-are-you-older-than-taylor-swift",
       "scope": "age",
-      "text": "Are you allowed out after 10?",
+      "text": "Are you older than Taylor Swift?",
       "tier": "normal",
       "regions": [
         "*"
@@ -758,9 +997,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-age-who-s-your-favourite-cartoon-character",
+      "id": "prompt-age-are-you-older-than-ronaldo",
       "scope": "age",
-      "text": "Who's your favourite cartoon character?",
+      "text": "Are you older than Ronaldo?",
       "tier": "normal",
       "regions": [
         "*"
@@ -769,9 +1008,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-age-what-do-you-think-of-tiktok",
+      "id": "prompt-age-were-you-alive-for-the-2011-world-cup",
       "scope": "age",
-      "text": "What do you think of TikTok?",
+      "text": "Were you alive for the 2011 World Cup?",
       "tier": "normal",
       "regions": [
         "*"
@@ -780,97 +1019,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-age-do-you-remember-life-before-phones",
+      "id": "prompt-age-did-you-ever-own-a-nokia-3310",
       "scope": "age",
-      "text": "Do you remember life before phones?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-age-school-office-or-retired",
-      "scope": "age",
-      "text": "School, office or retired?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-age-what-s-your-saturday-like",
-      "scope": "age",
-      "text": "What's your Saturday like?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-age-do-you-still-get-pocket-money",
-      "scope": "age",
-      "text": "Do you still get pocket money?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-age-do-people-give-you-their-seat-on-the-bus",
-      "scope": "age",
-      "text": "Do people give you their seat on the bus?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-age-what-s-your-bedtime",
-      "scope": "age",
-      "text": "What's your bedtime?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-age-do-you-have-grandchildren",
-      "scope": "age",
-      "text": "Do you have grandchildren?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-age-can-you-vote",
-      "scope": "age",
-      "text": "Can you vote?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-age-what-s-your-biggest-worry-right-now",
-      "scope": "age",
-      "text": "What's your biggest worry right now?",
+      "text": "Did you ever own a Nokia 3310?",
       "tier": "normal",
       "regions": [
         "*"
@@ -890,9 +1041,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-age-could-you-beat-me-in-a-race",
+      "id": "prompt-age-would-it-be-weird-to-be-in-my-class",
       "scope": "age",
-      "text": "Could you beat me in a race?",
+      "text": "Would it be weird to be in my class?",
       "tier": "normal",
       "regions": [
         "*"
@@ -901,9 +1052,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-age-what-s-your-go-to-snack",
+      "id": "prompt-age-can-you-vote",
       "scope": "age",
-      "text": "What's your go-to snack?",
+      "text": "Can you vote?",
       "tier": "normal",
       "regions": [
         "*"
@@ -912,9 +1063,130 @@
       "familySafe": true
     },
     {
-      "id": "prompt-age-have-you-met-a-dinosaur",
+      "id": "prompt-age-could-you-have-kids-already",
       "scope": "age",
-      "text": "Have you met a dinosaur?",
+      "text": "Could you have kids already?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-do-you-have-grandchildren",
+      "scope": "age",
+      "text": "Do you have grandchildren?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-school-uni-or-work",
+      "scope": "age",
+      "text": "School, uni or work?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-are-you-in-the-prime-of-your-life",
+      "scope": "age",
+      "text": "Are you in the prime of your life?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-what-do-your-knees-say-about-stairs",
+      "scope": "age",
+      "text": "What do your knees say about stairs?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-what-s-your-bedtime",
+      "scope": "age",
+      "text": "What's your bedtime?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-do-your-digits-add-up-to-under-7",
+      "scope": "age",
+      "text": "Do your digits add up to under 7?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-is-your-age-a-prime-number",
+      "scope": "age",
+      "text": "Is your age a prime number?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-is-it-more-than-30",
+      "scope": "age",
+      "text": "Is it more than 30?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-do-you-remember-when-cartoon-network-was-good",
+      "scope": "age",
+      "text": "Do you remember when Cartoon Network was good?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-do-people-give-you-their-seat-on-the-bus",
+      "scope": "age",
+      "text": "Do people give you their seat on the bus?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-are-you-younger-than-your-boss",
+      "scope": "age",
+      "text": "Are you younger than your boss?",
       "tier": "normal",
       "regions": [
         "*"
@@ -947,9 +1219,69 @@
       "familySafe": true
     },
     {
-      "id": "prompt-age-ammi-ab-bhi-daant-ti-hain",
+      "id": "prompt-age-do-you-still-get-eidi",
       "scope": "age",
-      "text": "Ammi ab bhi daant ti hain?",
+      "text": "Do you still get Eidi?",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-are-you-older-than-babar-azam",
+      "scope": "age",
+      "text": "Are you older than Babar Azam?",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-were-you-alive-when-we-won-the-1992-world-cup",
+      "scope": "age",
+      "text": "Were you alive when we won the 1992 World Cup?",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-log-tumhe-bhai-bulate-hain-ya-uncle",
+      "scope": "age",
+      "text": "Log tumhe bhai bulate hain ya uncle?",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-ammi-se-ab-bhi-daant-parti-hai",
+      "scope": "age",
+      "text": "Ammi se ab bhi daant parti hai?",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-age-abhi-tak-school-jaate-ho",
+      "scope": "age",
+      "text": "Abhi tak school jaate ho?",
       "tier": "normal",
       "regions": [
         "PK",
@@ -992,9 +1324,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-weight-would-you-float",
+      "id": "prompt-weight-would-you-float-in-a-pool",
       "scope": "weight",
-      "text": "Would you float?",
+      "text": "Would you float in a pool?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1014,17 +1346,6 @@
       "familySafe": true
     },
     {
-      "id": "prompt-weight-on-a-seesaw-with-me-who-goes-up",
-      "scope": "weight",
-      "text": "On a seesaw with me, who goes up?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "prompt-weight-could-a-pigeon-carry-you",
       "scope": "weight",
       "text": "Could a pigeon carry you?",
@@ -1036,9 +1357,119 @@
       "familySafe": true
     },
     {
-      "id": "prompt-weight-do-you-need-a-crane-to-move",
+      "id": "prompt-weight-would-you-break-a-bathroom-scale",
       "scope": "weight",
-      "text": "Do you need a crane to move?",
+      "text": "Would you break a bathroom scale?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-weight-is-it-heavier-than-you-in-real-life",
+      "scope": "weight",
+      "text": "Is it heavier than you in real life?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-weight-could-you-carry-it-in-one-hand",
+      "scope": "weight",
+      "text": "Could you carry it in one hand?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-weight-could-you-curl-it-ten-times",
+      "scope": "weight",
+      "text": "Could you curl it ten times?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-weight-could-you-bench-press-it",
+      "scope": "weight",
+      "text": "Could you bench press it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-weight-would-it-fit-in-a-school-bag",
+      "scope": "weight",
+      "text": "Would it fit in a school bag?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-weight-is-it-a-newborn-s-weight",
+      "scope": "weight",
+      "text": "Is it a newborn's weight?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-weight-is-it-a-man-s-weight-or-a-woman-s",
+      "scope": "weight",
+      "text": "Is it a man's weight or a woman's?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-weight-would-you-survive-a-trampoline",
+      "scope": "weight",
+      "text": "Would you survive a trampoline?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-weight-could-you-throw-it",
+      "scope": "weight",
+      "text": "Could you throw it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-weight-how-many-of-you-make-one-car",
+      "scope": "weight",
+      "text": "How many of you make one car?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1058,9 +1489,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-weight-could-you-be-posted-in-an-envelope",
+      "id": "prompt-weight-how-many-dumbbells-is-it",
       "scope": "weight",
-      "text": "Could you be posted in an envelope?",
+      "text": "How many dumbbells is it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1069,9 +1500,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-weight-how-many-of-you-make-one-elephant",
+      "id": "prompt-weight-is-it-heavier-than-a-laptop",
       "scope": "weight",
-      "text": "How many of you make one elephant?",
+      "text": "Is it heavier than a laptop?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1080,42 +1511,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-weight-would-you-break-the-bathroom-scale",
+      "id": "prompt-weight-would-a-seesaw-lift-me-or-you",
       "scope": "weight",
-      "text": "Would you break the bathroom scale?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-weight-could-you-sit-on-my-shoulder",
-      "scope": "weight",
-      "text": "Could you sit on my shoulder?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-weight-what-do-you-eat-for-breakfast",
-      "scope": "weight",
-      "text": "What do you eat for breakfast?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-weight-could-you-fit-in-a-backpack",
-      "scope": "weight",
-      "text": "Could you fit in a backpack?",
+      "text": "Would a seesaw lift me or you?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1136,9 +1534,20 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-is-it-a-real-thing-not-made-up",
+      "id": "prompt-weight-could-a-honda-70-carry-you",
+      "scope": "weight",
+      "text": "Could a Honda 70 carry you?",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-is-it-real-not-made-up",
       "scope": "guess-it",
-      "text": "Is it a real thing, not made up?",
+      "text": "Is it real, not made up?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1158,20 +1567,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-have-you-seen-it-this-week",
+      "id": "prompt-guess-it-would-your-parents-know-it",
       "scope": "guess-it",
-      "text": "Have you seen it this week?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-would-your-parents-know-what-it-is",
-      "scope": "guess-it",
-      "text": "Would your parents know what it is?",
+      "text": "Would your parents know it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1202,6 +1600,28 @@
       "familySafe": true
     },
     {
+      "id": "prompt-guess-it-can-you-touch-it",
+      "scope": "guess-it",
+      "text": "Can you touch it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-is-it-alive-or-was-it-ever",
+      "scope": "guess-it",
+      "text": "Is it alive, or was it ever?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
       "id": "prompt-guess-it-would-you-find-it-at-a-wedding",
       "scope": "guess-it",
       "text": "Would you find it at a wedding?",
@@ -1213,9 +1633,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-is-it-something-you-can-touch",
+      "id": "prompt-guess-it-could-you-buy-it",
       "scope": "guess-it",
-      "text": "Is it something you can touch?",
+      "text": "Could you buy it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1224,9 +1644,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-is-it-alive-or-was-it-ever-alive",
+      "id": "prompt-guess-it-is-it-in-this-room",
       "scope": "guess-it",
-      "text": "Is it alive, or was it ever alive?",
+      "text": "Is it in this room?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1235,9 +1655,20 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-would-you-hear-about-it-on-the-news",
-      "scope": "guess-it",
-      "text": "Would you hear about it on the news?",
+      "id": "prompt-guess-it-animals-would-you-win-a-fight-with-it",
+      "scope": "guess-it:animals",
+      "text": "Would you win a fight with it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-animals-would-you-survive-a-cage-fight-with-it",
+      "scope": "guess-it:animals",
+      "text": "Would you survive a cage fight with it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1268,9 +1699,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-animals-can-it-fly",
+      "id": "prompt-guess-it-animals-does-it-live-alone-or-in-a-group",
       "scope": "guess-it:animals",
-      "text": "Can it fly?",
+      "text": "Does it live alone or in a group?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1279,9 +1710,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-animals-does-it-live-in-water",
+      "id": "prompt-guess-it-animals-how-big-is-it-when-it-s-grown",
       "scope": "guess-it:animals",
-      "text": "Does it live in water?",
+      "text": "How big is it when it's grown?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1290,75 +1721,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-animals-is-it-bigger-than-a-goat",
+      "id": "prompt-guess-it-animals-is-it-in-a-famous-film",
       "scope": "guess-it:animals",
-      "text": "Is it bigger than a goat?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-animals-would-you-see-it-in-pakistan-without-going-to-a",
-      "scope": "guess-it:animals",
-      "text": "Would you see it in Pakistan without going to a zoo?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-animals-does-it-have-more-than-four-legs",
-      "scope": "guess-it:animals",
-      "text": "Does it have more than four legs?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-animals-is-it-cute-or-terrifying",
-      "scope": "guess-it:animals",
-      "text": "Is it cute or terrifying?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-animals-would-it-win-a-fight-with-a-cat",
-      "scope": "guess-it:animals",
-      "text": "Would it win a fight with a cat?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-animals-could-you-ride-it",
-      "scope": "guess-it:animals",
-      "text": "Could you ride it?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-animals-is-it-awake-at-night",
-      "scope": "guess-it:animals",
-      "text": "Is it awake at night?",
+      "text": "Is it in a famous film?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1378,9 +1743,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-brands-do-you-have-something-from-them-on-you-right-now",
-      "scope": "guess-it:brands",
-      "text": "Do you have something from them on you right now?",
+      "id": "prompt-guess-it-animals-does-it-live-in-water",
+      "scope": "guess-it:animals",
+      "text": "Does it live in water?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1389,9 +1754,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-brands-is-it-something-you-eat-or-drink",
-      "scope": "guess-it:brands",
-      "text": "Is it something you eat or drink?",
+      "id": "prompt-guess-it-animals-can-it-fly",
+      "scope": "guess-it:animals",
+      "text": "Can it fly?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1400,9 +1765,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-brands-is-it-an-app-or-a-website",
-      "scope": "guess-it:brands",
-      "text": "Is it an app or a website?",
+      "id": "prompt-guess-it-animals-would-you-see-it-in-pakistan-without-a-zoo",
+      "scope": "guess-it:animals",
+      "text": "Would you see it in Pakistan without a zoo?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1411,9 +1776,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-brands-is-it-a-car-brand",
-      "scope": "guess-it:brands",
-      "text": "Is it a car brand?",
+      "id": "prompt-guess-it-animals-is-it-in-a-cartoon",
+      "scope": "guess-it:animals",
+      "text": "Is it in a cartoon?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1422,9 +1787,75 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-brands-is-it-older-than-your-parents",
+      "id": "prompt-guess-it-animals-would-you-eat-it-if-you-were-stranded",
+      "scope": "guess-it:animals",
+      "text": "Would you eat it if you were stranded?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-animals-could-you-fit-it-in-a-school-bag",
+      "scope": "guess-it:animals",
+      "text": "Could you fit it in a school bag?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-animals-is-it-cute-or-terrifying",
+      "scope": "guess-it:animals",
+      "text": "Is it cute or terrifying?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-animals-is-it-awake-at-night",
+      "scope": "guess-it:animals",
+      "text": "Is it awake at night?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-brands-do-you-own-something-from-them-right-now",
       "scope": "guess-it:brands",
-      "text": "Is it older than your parents?",
+      "text": "Do you own something from them right now?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-brands-is-it-an-app-or-a-thing-you-hold",
+      "scope": "guess-it:brands",
+      "text": "Is it an app or a thing you hold?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-brands-about-how-much-does-it-cost",
+      "scope": "guess-it:brands",
+      "text": "About how much does it cost?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1444,9 +1875,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-brands-would-a-teenager-wear-it",
+      "id": "prompt-guess-it-brands-would-you-wear-it-to-a-wedding",
       "scope": "guess-it:brands",
-      "text": "Would a teenager wear it?",
+      "text": "Would you wear it to a wedding?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1455,9 +1886,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-brands-is-it-luxury-or-something-everyone-can-afford",
+      "id": "prompt-guess-it-brands-would-your-dad-know-it",
       "scope": "guess-it:brands",
-      "text": "Is it luxury, or something everyone can afford?",
+      "text": "Would your dad know it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1466,9 +1897,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-brands-is-it-american",
+      "id": "prompt-guess-it-brands-is-the-logo-a-letter-an-animal-or-a-shape",
       "scope": "guess-it:brands",
-      "text": "Is it American?",
+      "text": "Is the logo a letter, an animal or a shape?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1477,20 +1908,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-brands-have-they-ever-been-boycotted",
+      "id": "prompt-guess-it-brands-would-you-find-it-in-a-mall",
       "scope": "guess-it:brands",
-      "text": "Have they ever been boycotted?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-brands-does-it-sell-clothes-or-shoes",
-      "scope": "guess-it:brands",
-      "text": "Does it sell clothes or shoes?",
+      "text": "Would you find it in a mall?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1510,9 +1930,86 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-celebrities-is-this-person-alive",
+      "id": "prompt-guess-it-brands-is-it-older-than-2000",
+      "scope": "guess-it:brands",
+      "text": "Is it older than 2000?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-brands-do-they-sell-food",
+      "scope": "guess-it:brands",
+      "text": "Do they sell food?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-brands-is-it-luxury-or-for-everyone",
+      "scope": "guess-it:brands",
+      "text": "Is it luxury or for everyone?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-brands-is-it-american",
+      "scope": "guess-it:brands",
+      "text": "Is it American?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-brands-would-a-teenager-be-proud-to-have-it",
+      "scope": "guess-it:brands",
+      "text": "Would a teenager be proud to have it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-celebrities-on-1-to-10-how-relevant-are-they-right-now",
       "scope": "guess-it:celebrities",
-      "text": "Is this person alive?",
+      "text": "On 1 to 10, how relevant are they right now?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-celebrities-man-or-woman",
+      "scope": "guess-it:celebrities",
+      "text": "Man or woman?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-celebrities-are-they-alive",
+      "scope": "guess-it:celebrities",
+      "text": "Are they alive?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1532,9 +2029,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-celebrities-are-they-a-man",
+      "id": "prompt-guess-it-celebrities-are-they-an-athlete",
       "scope": "guess-it:celebrities",
-      "text": "Are they a man?",
+      "text": "Are they an athlete?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1543,9 +2040,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-celebrities-are-they-an-actor",
+      "id": "prompt-guess-it-celebrities-could-you-dress-up-as-them",
       "scope": "guess-it:celebrities",
-      "text": "Are they an actor?",
+      "text": "Could you dress up as them?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1554,31 +2051,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-celebrities-do-they-sing",
+      "id": "prompt-guess-it-celebrities-were-they-in-a-film-this-year",
       "scope": "guess-it:celebrities",
-      "text": "Do they sing?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-celebrities-do-they-play-a-sport",
-      "scope": "guess-it:celebrities",
-      "text": "Do they play a sport?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-celebrities-are-they-a-politician",
-      "scope": "guess-it:celebrities",
-      "text": "Are they a politician?",
+      "text": "Were they in a film this year?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1609,9 +2084,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-celebrities-are-they-famous-mostly-online",
+      "id": "prompt-guess-it-celebrities-are-they-more-famous-on-tiktok-or-on-tv",
       "scope": "guess-it:celebrities",
-      "text": "Are they famous mostly online?",
+      "text": "Are they more famous on TikTok or on TV?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1631,9 +2106,53 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-celebrities-are-they-a-cricketer",
+      "id": "prompt-guess-it-celebrities-would-you-take-a-selfie-if-you-met-them",
       "scope": "guess-it:celebrities",
-      "text": "Are they a cricketer?",
+      "text": "Would you take a selfie if you met them?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-celebrities-would-you-know-their-voice",
+      "scope": "guess-it:celebrities",
+      "text": "Would you know their voice?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-celebrities-is-it-a-real-person-or-a-character",
+      "scope": "guess-it:celebrities",
+      "text": "Is it a real person or a character?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-celebrities-would-they-win-a-fight-with-you",
+      "scope": "guess-it:celebrities",
+      "text": "Would they win a fight with you?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-characters-hero-or-villain",
+      "scope": "guess-it:characters",
+      "text": "Hero or villain?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1653,42 +2172,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-characters-are-they-from-a-video-game",
+      "id": "prompt-guess-it-characters-are-they-from-a-game",
       "scope": "guess-it:characters",
-      "text": "Are they from a video game?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-characters-are-they-a-villain",
-      "scope": "guess-it:characters",
-      "text": "Are they a villain?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-characters-are-they-human",
-      "scope": "guess-it:characters",
-      "text": "Are they human?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-characters-do-they-have-superpowers",
-      "scope": "guess-it:characters",
-      "text": "Do they have superpowers?",
+      "text": "Are they from a game?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1708,9 +2194,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-characters-are-they-from-a-pakistani-drama",
+      "id": "prompt-guess-it-characters-are-they-human",
       "scope": "guess-it:characters",
-      "text": "Are they from a Pakistani drama?",
+      "text": "Are they human?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1719,9 +2205,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-characters-do-they-talk",
+      "id": "prompt-guess-it-characters-do-they-have-a-catchphrase",
       "scope": "guess-it:characters",
-      "text": "Do they talk?",
+      "text": "Do they have a catchphrase?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1730,9 +2216,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-characters-are-they-older-than-2000",
+      "id": "prompt-guess-it-characters-did-you-watch-them-as-a-kid",
       "scope": "guess-it:characters",
-      "text": "Are they older than 2000?",
+      "text": "Did you watch them as a kid?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1741,9 +2227,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-characters-would-a-kid-have-them-on-a-lunchbox",
+      "id": "prompt-guess-it-characters-could-you-dress-as-them-in-two-minutes",
       "scope": "guess-it:characters",
-      "text": "Would a kid have them on a lunchbox?",
+      "text": "Could you dress as them in two minutes?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1752,9 +2238,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-characters-do-they-wear-a-mask-or-a-costume",
+      "id": "prompt-guess-it-characters-do-they-wear-a-mask-or-a-cape",
       "scope": "guess-it:characters",
-      "text": "Do they wear a mask or a costume?",
+      "text": "Do they wear a mask or a cape?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1763,9 +2249,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-characters-are-they-from-a-film-series",
+      "id": "prompt-guess-it-characters-would-they-win-a-fight-with-batman",
       "scope": "guess-it:characters",
-      "text": "Are they from a film series?",
+      "text": "Would they win a fight with Batman?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1774,9 +2260,64 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-everyday-items-would-you-find-it-in-a-kitchen",
+      "id": "prompt-guess-it-characters-are-they-on-a-kid-s-lunchbox",
+      "scope": "guess-it:characters",
+      "text": "Are they on a kid's lunchbox?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-characters-are-they-from-a-pakistani-show",
+      "scope": "guess-it:characters",
+      "text": "Are they from a Pakistani show?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-characters-would-they-be-fun-at-a-party",
+      "scope": "guess-it:characters",
+      "text": "Would they be fun at a party?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-characters-do-they-have-superpowers",
+      "scope": "guess-it:characters",
+      "text": "Do they have superpowers?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-everyday-items-where-would-you-buy-it",
       "scope": "guess-it:everyday-items",
-      "text": "Would you find it in a kitchen?",
+      "text": "Where would you buy it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-everyday-items-about-how-much-does-it-cost",
+      "scope": "guess-it:everyday-items",
+      "text": "About how much does it cost?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1796,9 +2337,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-everyday-items-does-it-need-electricity",
+      "id": "prompt-guess-it-everyday-items-about-how-much-does-it-weigh",
       "scope": "guess-it:everyday-items",
-      "text": "Does it need electricity?",
+      "text": "About how much does it weigh?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1807,9 +2348,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-everyday-items-is-it-wearable",
+      "id": "prompt-guess-it-everyday-items-how-many-could-you-hold-in-your-hands",
       "scope": "guess-it:everyday-items",
-      "text": "Is it wearable?",
+      "text": "How many could you hold in your hands?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1818,9 +2359,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-everyday-items-would-it-survive-the-washing-machine",
+      "id": "prompt-guess-it-everyday-items-would-you-bring-it-to-class",
       "scope": "guess-it:everyday-items",
-      "text": "Would it survive the washing machine?",
+      "text": "Would you bring it to class?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1829,9 +2370,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-everyday-items-could-you-hurt-someone-with-it",
+      "id": "prompt-guess-it-everyday-items-could-you-wear-it",
       "scope": "guess-it:everyday-items",
-      "text": "Could you hurt someone with it?",
+      "text": "Could you wear it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1840,9 +2381,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-everyday-items-would-airport-security-stop-you-with-it",
+      "id": "prompt-guess-it-everyday-items-would-it-break-if-you-dropped-it",
       "scope": "guess-it:everyday-items",
-      "text": "Would airport security stop you with it?",
+      "text": "Would it break if you dropped it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1851,9 +2392,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-everyday-items-does-it-cost-more-than-lunch",
+      "id": "prompt-guess-it-everyday-items-does-it-need-electricity-or-a-battery",
       "scope": "guess-it:everyday-items",
-      "text": "Does it cost more than lunch?",
+      "text": "Does it need electricity or a battery?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1862,9 +2403,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-everyday-items-do-you-use-it-every-day",
+      "id": "prompt-guess-it-everyday-items-what-s-it-made-of",
       "scope": "guess-it:everyday-items",
-      "text": "Do you use it every day?",
+      "text": "What's it made of?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1873,9 +2414,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-everyday-items-is-it-bigger-than-a-cat",
+      "id": "prompt-guess-it-everyday-items-how-much-would-it-hurt-if-i-threw-it-at-you",
       "scope": "guess-it:everyday-items",
-      "text": "Is it bigger than a cat?",
+      "text": "How much would it hurt if I threw it at you?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1884,20 +2425,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-everyday-items-does-it-make-a-sound",
+      "id": "prompt-guess-it-everyday-items-is-it-in-this-room-right-now",
       "scope": "guess-it:everyday-items",
-      "text": "Does it make a sound?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-everyday-items-could-you-sit-on-it",
-      "scope": "guess-it:everyday-items",
-      "text": "Could you sit on it?",
+      "text": "Is it in this room right now?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1917,9 +2447,75 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-everyday-items-is-it-in-this-room-right-now",
+      "id": "prompt-guess-it-everyday-items-would-airport-security-stop-you-with-it",
       "scope": "guess-it:everyday-items",
-      "text": "Is it in this room right now?",
+      "text": "Would airport security stop you with it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-everyday-items-what-s-its-main-use",
+      "scope": "guess-it:everyday-items",
+      "text": "What's its main use?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-everyday-items-do-you-use-it-every-day",
+      "scope": "guess-it:everyday-items",
+      "text": "Do you use it every day?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-food-how-fast-could-you-finish-it-with-endless-supply",
+      "scope": "guess-it:food",
+      "text": "How fast could you finish it with endless supply?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-food-soft-and-mushy-or-crunchy",
+      "scope": "guess-it:food",
+      "text": "Soft and mushy, or crunchy?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-food-what-colour-is-it",
+      "scope": "guess-it:food",
+      "text": "What colour is it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-food-would-you-want-it-as-your-school-lunch",
+      "scope": "guess-it:food",
+      "text": "Would you want it as your school lunch?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1950,9 +2546,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-food-do-you-eat-it-with-your-hands",
+      "id": "prompt-guess-it-food-how-many-calories-roughly",
       "scope": "guess-it:food",
-      "text": "Do you eat it with your hands?",
+      "text": "How many calories, roughly?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1961,9 +2557,53 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-food-is-it-a-drink",
+      "id": "prompt-guess-it-food-is-it-a-fruit-or-a-vegetable",
       "scope": "guess-it:food",
-      "text": "Is it a drink?",
+      "text": "Is it a fruit or a vegetable?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-food-is-it-on-a-mcdonald-s-menu",
+      "scope": "guess-it:food",
+      "text": "Is it on a McDonald's menu?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-food-does-it-come-in-a-bottle-or-a-packet",
+      "scope": "guess-it:food",
+      "text": "Does it come in a bottle or a packet?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-food-how-would-you-feel-being-covered-in-it",
+      "scope": "guess-it:food",
+      "text": "How would you feel being covered in it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-food-do-you-eat-it-with-your-hands",
+      "scope": "guess-it:food",
+      "text": "Do you eat it with your hands?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1983,9 +2623,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-food-is-it-street-food",
+      "id": "prompt-guess-it-food-is-it-filling-on-its-own",
       "scope": "guess-it:food",
-      "text": "Is it street food?",
+      "text": "Is it filling on its own?",
       "tier": "normal",
       "regions": [
         "*"
@@ -1994,9 +2634,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-food-is-it-pakistani",
+      "id": "prompt-guess-it-food-when-did-you-last-eat-it",
       "scope": "guess-it:food",
-      "text": "Is it Pakistani?",
+      "text": "When did you last eat it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2005,9 +2645,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-food-is-it-fried",
+      "id": "prompt-guess-it-food-would-it-be-at-a-wedding",
       "scope": "guess-it:food",
-      "text": "Is it fried?",
+      "text": "Would it be at a wedding?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2016,75 +2656,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-food-does-it-have-meat-in-it",
-      "scope": "guess-it:food",
-      "text": "Does it have meat in it?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-food-would-you-find-it-at-a-wedding",
-      "scope": "guess-it:food",
-      "text": "Would you find it at a wedding?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-food-is-it-a-fast-food-item",
-      "scope": "guess-it:food",
-      "text": "Is it a fast-food item?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-food-is-it-from-a-cartoon-or-a-film",
-      "scope": "guess-it:food",
-      "text": "Is it from a cartoon or a film?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-food-could-you-make-it-at-home",
-      "scope": "guess-it:food",
-      "text": "Could you make it at home?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-food-is-it-served-hot",
-      "scope": "guess-it:food",
-      "text": "Is it served hot?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-gaming-is-it-a-game-not-a-character",
+      "id": "prompt-guess-it-gaming-is-it-a-game-or-a-character",
       "scope": "guess-it:gaming",
-      "text": "Is it a game, not a character?",
+      "text": "Is it a game or a character?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2093,20 +2667,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-gaming-is-it-a-character",
+      "id": "prompt-guess-it-gaming-is-it-a-console-or-hardware",
       "scope": "guess-it:gaming",
-      "text": "Is it a character?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-gaming-is-it-a-console-or-a-piece-of-hardware",
-      "scope": "guess-it:gaming",
-      "text": "Is it a console or a piece of hardware?",
+      "text": "Is it a console or hardware?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2159,9 +2722,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-gaming-is-it-nintendo",
+      "id": "prompt-guess-it-gaming-can-you-play-it-with-friends-online",
       "scope": "guess-it:gaming",
-      "text": "Is it Nintendo?",
+      "text": "Can you play it with friends online?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2170,9 +2733,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-gaming-can-you-play-it-online-with-friends",
+      "id": "prompt-guess-it-gaming-did-you-play-it-as-a-kid",
       "scope": "guess-it:gaming",
-      "text": "Can you play it online with friends?",
+      "text": "Did you play it as a kid?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2192,9 +2755,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-gaming-is-it-from-a-famous-series",
+      "id": "prompt-guess-it-gaming-does-it-have-a-boss-fight",
       "scope": "guess-it:gaming",
-      "text": "Is it from a famous series?",
+      "text": "Does it have a boss fight?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2203,9 +2766,31 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-gaming-have-you-played-it",
+      "id": "prompt-guess-it-gaming-is-it-nintendo",
       "scope": "guess-it:gaming",
-      "text": "Have you played it?",
+      "text": "Is it Nintendo?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-gaming-would-your-parents-let-you-play-it",
+      "scope": "guess-it:gaming",
+      "text": "Would your parents let you play it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-gaming-could-you-speedrun-it",
+      "scope": "guess-it:gaming",
+      "text": "Could you speedrun it?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2217,17 +2802,6 @@
       "id": "prompt-guess-it-history-did-it-happen-before-1947",
       "scope": "guess-it:history",
       "text": "Did it happen before 1947?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-history-did-it-happen-in-pakistan-or-india",
-      "scope": "guess-it:history",
-      "text": "Did it happen in Pakistan or India?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2269,53 +2843,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-history-was-anyone-killed",
+      "id": "prompt-guess-it-history-did-it-happen-in-pakistan-or-india",
       "scope": "guess-it:history",
-      "text": "Was anyone killed?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-history-is-it-in-the-school-textbook",
-      "scope": "guess-it:history",
-      "text": "Is it in the school textbook?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-history-did-it-happen-in-space",
-      "scope": "guess-it:history",
-      "text": "Did it happen in space?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-history-was-it-a-sporting-moment",
-      "scope": "guess-it:history",
-      "text": "Was it a sporting moment?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-history-did-it-change-a-country-s-borders",
-      "scope": "guess-it:history",
-      "text": "Did it change a country's borders?",
+      "text": "Did it happen in Pakistan or India?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2335,9 +2865,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-history-is-there-a-famous-film-about-it",
+      "id": "prompt-guess-it-history-was-anyone-killed",
       "scope": "guess-it:history",
-      "text": "Is there a famous film about it?",
+      "text": "Was anyone killed?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2346,9 +2876,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-jobs-do-you-need-a-degree-for-it",
-      "scope": "guess-it:jobs",
-      "text": "Do you need a degree for it?",
+      "id": "prompt-guess-it-history-was-it-in-your-school-textbook",
+      "scope": "guess-it:history",
+      "text": "Was it in your school textbook?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2357,9 +2887,152 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-jobs-do-you-work-outdoors",
+      "id": "prompt-guess-it-history-is-there-a-film-about-it",
+      "scope": "guess-it:history",
+      "text": "Is there a film about it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-history-did-it-change-a-country-s-borders",
+      "scope": "guess-it:history",
+      "text": "Did it change a country's borders?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-history-would-it-be-a-meme-today",
+      "scope": "guess-it:history",
+      "text": "Would it be a meme today?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-history-did-it-happen-in-space",
+      "scope": "guess-it:history",
+      "text": "Did it happen in space?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-jobs-how-proud-would-your-parents-be",
       "scope": "guess-it:jobs",
-      "text": "Do you work outdoors?",
+      "text": "How proud would your parents be?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-jobs-is-it-a-physical-job",
+      "scope": "guess-it:jobs",
+      "text": "Is it a physical job?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-jobs-would-people-get-angry-at-you-for-doing-it",
+      "scope": "guess-it:jobs",
+      "text": "Would people get angry at you for doing it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-jobs-what-does-it-pay-roughly",
+      "scope": "guess-it:jobs",
+      "text": "What does it pay, roughly?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-jobs-what-are-the-hours",
+      "scope": "guess-it:jobs",
+      "text": "What are the hours?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-jobs-would-a-high-schooler-dream-of-it",
+      "scope": "guess-it:jobs",
+      "text": "Would a high schooler dream of it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-jobs-do-you-sell-a-service-or-a-product",
+      "scope": "guess-it:jobs",
+      "text": "Do you sell a service or a product?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-jobs-does-society-fall-apart-without-it",
+      "scope": "guess-it:jobs",
+      "text": "Does society fall apart without it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-jobs-could-ai-do-it-soon",
+      "scope": "guess-it:jobs",
+      "text": "Could AI do it soon?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-jobs-how-long-has-this-job-existed",
+      "scope": "guess-it:jobs",
+      "text": "How long has this job existed?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2379,108 +3052,31 @@
       "familySafe": true
     },
     {
+      "id": "prompt-guess-it-jobs-do-you-work-outdoors",
+      "scope": "guess-it:jobs",
+      "text": "Do you work outdoors?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-jobs-do-you-need-a-degree",
+      "scope": "guess-it:jobs",
+      "text": "Do you need a degree?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
       "id": "prompt-guess-it-jobs-do-you-work-at-night",
       "scope": "guess-it:jobs",
       "text": "Do you work at night?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-jobs-do-you-work-with-your-hands",
-      "scope": "guess-it:jobs",
-      "text": "Do you work with your hands?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-jobs-does-it-pay-more-than-a-doctor",
-      "scope": "guess-it:jobs",
-      "text": "Does it pay more than a doctor?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-jobs-do-you-deal-with-customers-all-day",
-      "scope": "guess-it:jobs",
-      "text": "Do you deal with customers all day?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-jobs-would-your-parents-be-proud",
-      "scope": "guess-it:jobs",
-      "text": "Would your parents be proud?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-jobs-is-it-dangerous",
-      "scope": "guess-it:jobs",
-      "text": "Is it dangerous?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-jobs-do-you-work-for-the-government",
-      "scope": "guess-it:jobs",
-      "text": "Do you work for the government?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-jobs-could-a-robot-do-it-soon",
-      "scope": "guess-it:jobs",
-      "text": "Could a robot do it soon?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-jobs-do-you-drive-for-it",
-      "scope": "guess-it:jobs",
-      "text": "Do you drive for it?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-jobs-is-it-a-job-you-can-do-from-home",
-      "scope": "guess-it:jobs",
-      "text": "Is it a job you can do from home?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2500,6 +3096,17 @@
       "familySafe": true
     },
     {
+      "id": "prompt-guess-it-jobs-could-you-do-it-from-your-bed",
+      "scope": "guess-it:jobs",
+      "text": "Could you do it from your bed?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
       "id": "prompt-guess-it-places-is-it-in-pakistan",
       "scope": "guess-it:places",
       "text": "Is it in Pakistan?",
@@ -2511,20 +3118,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-places-is-it-a-city",
+      "id": "prompt-guess-it-places-is-it-a-city-or-a-country",
       "scope": "guess-it:places",
-      "text": "Is it a city?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-places-is-it-a-country",
-      "scope": "guess-it:places",
-      "text": "Is it a country?",
+      "text": "Is it a city or a country?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2599,20 +3195,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-places-could-you-get-there-by-car-from-here",
+      "id": "prompt-guess-it-places-is-it-in-a-film-or-a-game",
       "scope": "guess-it:places",
-      "text": "Could you get there by car from here?",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "prompt-guess-it-places-is-it-a-place-in-a-film-or-a-game",
-      "scope": "guess-it:places",
-      "text": "Is it a place in a film or a game?",
+      "text": "Is it in a film or a game?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2624,6 +3209,39 @@
       "id": "prompt-guess-it-places-is-it-famous-for-food",
       "scope": "guess-it:places",
       "text": "Is it famous for food?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-places-could-you-drive-there-from-here",
+      "scope": "guess-it:places",
+      "text": "Could you drive there from here?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-places-would-you-go-there-on-a-first-date",
+      "scope": "guess-it:places",
+      "text": "Would you go there on a first date?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-places-would-your-parents-let-you-go-alone",
+      "scope": "guess-it:places",
+      "text": "Would your parents let you go alone?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2665,9 +3283,9 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-sports-moments-did-it-happen-in-a-final",
+      "id": "prompt-guess-it-sports-moments-was-it-a-final",
       "scope": "guess-it:sports-moments",
-      "text": "Did it happen in a final?",
+      "text": "Was it a final?",
       "tier": "normal",
       "regions": [
         "*"
@@ -2753,9 +3371,31 @@
       "familySafe": true
     },
     {
-      "id": "prompt-guess-it-sports-moments-did-it-happen-in-a-world-cup",
+      "id": "prompt-guess-it-sports-moments-would-your-dad-still-talk-about-it",
       "scope": "guess-it:sports-moments",
-      "text": "Did it happen in a World Cup?",
+      "text": "Would your dad still talk about it?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-sports-moments-did-someone-cry",
+      "scope": "guess-it:sports-moments",
+      "text": "Did someone cry?",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "prompt-guess-it-sports-moments-was-it-at-a-world-cup",
+      "scope": "guess-it:sports-moments",
+      "text": "Was it at a World Cup?",
       "tier": "normal",
       "regions": [
         "*"

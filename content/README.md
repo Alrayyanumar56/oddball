@@ -19,4 +19,8 @@ Content is the product, so it lives here as versioned JSON. The API imports thes
 - `locale`: `en` or `ur-Latn` (Roman Urdu).
 - `familySafe`: `false` hides the item when family-friendly mode is on.
 
-Run `python3 content/validate_content.py` after editing; it checks ids, tiers, duplicates and references.
+Run `node content/validate_content.mjs` after editing (the `.py` validator does the same where Python is installed); it checks ids, tiers, duplicates, references and that `app/assets/content/` matches `content/packs/`.
+
+`packs/prompts.json` is generated: edit the lists in `content/generate_prompts.mjs` and run `node content/generate_prompts.mjs` from the repo root (it writes both copies). `generate_prompts.py` is only a pointer to it.
+
+When you change a pack file, bump its `version` by 1 so installed apps pick it up on their next sync.
