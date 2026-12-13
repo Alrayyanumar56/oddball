@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import '../controllers/settings_controller.dart';
 
 /// Short sound effects. Files are made by tool/make_sounds.js.
-enum Sfx { tap, reveal, card, success, fail, win }
+enum Sfx { tap, toggleOn, toggleOff, reveal, card, success, fail, win }
 
 /// Music loops: calm on the home screens, lighter during games.
 enum Music { home, game, none }
@@ -31,7 +31,7 @@ class SoundService with WidgetsBindingObserver {
   int _openGames = 0;
 
   static const double _musicVolume = 0.32;
-  static const double _sfxVolume = 0.7;
+  static const double _sfxVolume = 0.8; // the files themselves are mixed quiet
 
   Future<void> init() async {
     // Let effects play over the music (and over other apps) without stealing audio focus.

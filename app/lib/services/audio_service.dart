@@ -47,12 +47,27 @@ class AudioService {
   }
 
   /// Plays a file and completes when it finishes (or after a safety timeout).
+  ///
+  /// Some Android players report an error after (or while) a short WAV has played;
+  /// the group heard it, so that is not a failure. Only a clip that never started
+  /// playing throws.
   Future<void> play(String path) async {
-    await _player.stop();
-    await _player.setReleaseMode(ReleaseMode.stop);
-    final done = _player.onPlayerComplete.first;
-    await _player.play(DeviceFileSource(path, mimeType: 'audio/wav'));
-    await done.timeout(const Duration(seconds: 12), onTimeout: () {});
+    var started = false;
+    final sub = _player.onPlayerStateChanged.listen((s) {
+      if (s == PlayerState.playing) started = true;
+    });
+    try {
+      await _player.stop();
+      await _player.setReleaseMode(ReleaseMode.stop);
+      final done = _player.onPlayerComplete.first;
+      await _player.play(DeviceFileSource(path, mimeType: 'audio/wav'));
+      started = true;
+      await done.timeout(const Duration(seconds: 12), onTimeout: () {});
+    } catch (_) {
+      if (!started) rethrow;
+    } finally {
+      await sub.cancel();
+    }
   }
 
   Future<void> stopPlayback() => _player.stop();

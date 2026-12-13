@@ -537,7 +537,7 @@ class _SyncLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final offline = status.startsWith('Offline') || status.startsWith('Not synced');
+    final offline = status.startsWith('Using saved') || status.startsWith('Not synced');
     return Row(
       children: [
         Container(

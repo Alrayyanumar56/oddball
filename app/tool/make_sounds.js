@@ -92,39 +92,35 @@ function echo(b, delaySec, feedback) {
 }
 
 // ---------- Sound effects ----------
-{ // tap: a soft wooden tick
-  const b = buf(0.06);
-  for (let i = 0; i < b.length; i++) { const t = i / RATE; b[i] = 0.6 * Math.exp(-90 * t) * Math.sin(2 * Math.PI * 1500 * t) + 0.25 * Math.exp(-140 * t) * Math.sin(2 * Math.PI * 3100 * t); }
-  wav("sfx_tap", b);
+// Recipes from the ui-sound-design skill, tuned "subtle, professional": quiet,
+// short, sine or band-passed noise, exponential decays, nothing buzzy.
+function bandpassNoise(b, start, dur, centre, q, vol, centreEnd = centre) {
+  const s0 = Math.round(start * RATE), n = Math.round(dur * RATE);
+  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let i = 0; i < n && s0 + i < b.length; i++) {
+    const t = i / RATE, fc = centre * Math.pow(centreEnd / centre, t / dur);
+    const w = 2 * Math.PI * fc / RATE, alpha = Math.sin(w) / (2 * q), a0 = 1 + alpha;
+    const x = Math.random() * 2 - 1;
+    const y = ((alpha) * x - alpha * x2 - (-2 * Math.cos(w)) * y1 - (1 - alpha) * y2) / a0;
+    x2 = x1; x1 = x; y2 = y1; y1 = y;
+    b[s0 + i] += vol * Math.exp(-5 * t / dur) * Math.min(1, t / 0.002) * y;
+  }
 }
-{ // reveal: a quick rising pop
-  const b = buf(0.22);
-  let ph = 0;
-  for (let i = 0; i < b.length; i++) { const t = i / RATE; const f = 380 + 900 * (t / 0.22); ph += 2 * Math.PI * f / RATE; b[i] = 0.7 * Math.min(1, t / 0.01) * Math.exp(-14 * t) * Math.sin(ph); }
-  wav("sfx_reveal", b);
+function sweep(b, start, dur, f0, f1, vol) {
+  const s0 = Math.round(start * RATE), n = Math.round(dur * RATE); let ph = 0;
+  for (let i = 0; i < n; i++) { const t = i / RATE; ph += 2 * Math.PI * (f0 * Math.pow(f1 / f0, t / dur)) / RATE; b[s0 + i] += vol * Math.min(1, t / 0.004) * Math.exp(-4.6 * t / dur) * Math.sin(ph); }
 }
-{ // card: a papery flip
-  const b = buf(0.12);
-  let last = 0;
-  for (let i = 0; i < b.length; i++) { const t = i / RATE; const n = Math.random() * 2 - 1; last = last * 0.55 + n * 0.45; b[i] = 0.6 * Math.exp(-35 * t) * last + 0.25 * Math.exp(-40 * t) * Math.sin(2 * Math.PI * 520 * t); }
-  wav("sfx_card", b);
-}
-{ // success: a bright three-note chime
-  const b = buf(0.9);
-  [84, 88, 91].forEach((m, k) => bell(b, k * 0.08, hz(m), 0.8, 0.35, 5));
-  wav("sfx_success", b);
-}
-{ // fail: two soft falling notes
-  const b = buf(0.6);
-  bell(b, 0, hz(64), 0.35, 0.4, 7);
-  bell(b, 0.16, hz(58), 0.45, 0.45, 6);
-  wav("sfx_fail", b);
-}
-{ // win: a little fanfare for results
-  const b = buf(1.6);
-  [72, 76, 79].forEach((m, k) => bell(b, k * 0.11, hz(m), 0.5, 0.3, 6));
-  [72, 76, 79, 84].forEach((m) => bell(b, 0.36, hz(m), 1.2, 0.22, 2.2));
-  echo(b, 0.18, 0.25);
-  wav("sfx_win", b);
-}
+function tone(b, start, dur, f, vol) { sweep(b, start, dur, f, f, vol); }
+const NORM = 0.5; // final level: effects sit well under the music
+function sfx(name, sec, draw) { const b = buf(sec); draw(b); let p = 0; for (const v of b) p = Math.max(p, Math.abs(v)); for (let i = 0; i < b.length; i++) b[i] = b[i] / (p || 1) * NORM * (sfx.level[name] ?? 1); wav("sfx_" + name, b); }
+sfx.level = { tap: 0.35, toggleOn: 0.4, toggleOff: 0.4, card: 0.55, reveal: 0.6, success: 0.7, fail: 0.6, win: 0.8 };
+
+sfx("tap", 0.07, (b) => bandpassNoise(b, 0, 0.06, 1200, 1, 1));            // soft click
+sfx("toggleOn", 0.1, (b) => sweep(b, 0, 0.08, 550, 650, 1));                // minimal toggle, rising
+sfx("toggleOff", 0.1, (b) => sweep(b, 0, 0.08, 650, 550, 1));               // and falling
+sfx("card", 0.12, (b) => bandpassNoise(b, 0, 0.1, 2600, 1.2, 1, 900));      // papery flick
+sfx("reveal", 0.09, (b) => sweep(b, 0, 0.07, 900, 480, 1));                 // bubble pop
+sfx("success", 0.4, (b) => { tone(b, 0, 0.18, 1046.5, 1); tone(b, 0.09, 0.3, 1318.5, 1); }); // C6 then E6
+sfx("fail", 0.35, (b) => { tone(b, 0, 0.16, 392, 1); tone(b, 0.1, 0.24, 311.1, 0.9); });      // G4 then Eb4, soft
+sfx("win", 0.9, (b) => { [523.3, 659.3, 784, 1046.5].forEach((f, k) => tone(b, k * 0.09, 0.5, f, 0.8)); });
 console.log("written to", out);

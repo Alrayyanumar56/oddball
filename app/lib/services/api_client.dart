@@ -29,7 +29,8 @@ class ApiClient {
   String _baseUrl;
   final String installId;
   final http.Client _client;
-  static const Duration _timeout = Duration(seconds: 12);
+  /// Long enough for the free Azure plan to wake from sleep (often 20-40 s).
+  static const Duration _timeout = Duration(seconds: 45);
 
   String get baseUrl => _baseUrl;
   set baseUrl(String value) => _baseUrl = value.endsWith('/') ? value.substring(0, value.length - 1) : value;

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../app/theme.dart';
 import '../controllers/settings_controller.dart';
 import '../services/content_repository.dart';
+import '../services/sound_service.dart';
 import '../widgets/option_chips.dart';
 
 /// Region, language, family and rounds settings. Content syncs on its own in the background.
@@ -16,6 +17,12 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   final SettingsController _settings = Get.find<SettingsController>();
+  /// Switches click softly up when turned on and down when turned off.
+  void _toggle(bool value, void Function(bool) set) {
+    set(value);
+    playSfx(value ? Sfx.toggleOn : Sfx.toggleOff);
+  }
+
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
@@ -46,34 +53,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
               title: const Text('Roman Urdu content'),
               subtitle: const Text('Adds Roman Urdu phrases and words alongside English'),
               value: _settings.romanUrdu.value,
-              onChanged: _settings.setRomanUrdu,
+              onChanged: (v) => _toggle(v, _settings.setRomanUrdu),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text('Family friendly'),
               subtitle: const Text('Keeps things milder and hides cards not meant for kids'),
               value: _settings.familyMode.value,
-              onChanged: _settings.setFamilyMode,
+              onChanged: (v) => _toggle(v, _settings.setFamilyMode),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text('Music'),
               subtitle: const Text('Calm music on the menus, lighter music in games'),
               value: _settings.music.value,
-              onChanged: _settings.setMusic,
+              onChanged: (v) => _toggle(v, _settings.setMusic),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text('Sound effects'),
               subtitle: const Text('Taps, card flips, right and wrong answers'),
               value: _settings.sounds.value,
-              onChanged: _settings.setSounds,
+              onChanged: (v) => _toggle(v, _settings.setSounds),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text('Vibration'),
               value: _settings.haptics.value,
-              onChanged: _settings.setHaptics,
+              onChanged: (v) => _toggle(v, _settings.setHaptics),
             ),
             const SizedBox(height: 16),
             OptionChips<int>(
