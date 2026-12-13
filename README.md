@@ -1,16 +1,25 @@
 # Oddball
 
+<p align="center">
+  <a href="https://github.com/Alrayyanumar56/oddball/releases/latest"><img alt="Download the APK" src="https://img.shields.io/badge/Download-Android%20APK-FF5A36?style=for-the-badge&logo=android&logoColor=white"></a>
+  <br><sub>Android 7+ · open the file and allow “Install unknown apps”</sub>
+</p>
+
 Party games for one phone. Add your friends, tap **Start a game night**, and pass the phone round: Oddball deals the secrets, runs the turns, judges the guesses, keeps the score and picks the next game.
 
 > Mobile Application Development, Project 2 (Fall 2026), Riphah International University. Flutter Android app + ASP.NET Core Web API + PostgreSQL.
 
 ## Screenshots
 
-| Home | Up next | How to play | Settings |
+| Home | Up next | How to play | Secret |
 | --- | --- | --- | --- |
-| ![Home](docs/screenshots/home.png) | ![Up next](docs/screenshots/rules-reverse-audio.png) | ![How to play](docs/screenshots/how-to-play.png) | ![Settings](docs/screenshots/settings.png) |
+| ![Home](docs/screenshots/home.png) | ![Up next](docs/screenshots/up-next.png) | ![How to play](docs/screenshots/how-to-play.png) | ![Secret](docs/screenshots/secret.png) |
 
-_Screenshots of the cream + candy build; dark mode is a switch in Settings._
+| Vote | Results | Settings | Dark mode |
+| --- | --- | --- | --- |
+| ![Vote](docs/screenshots/vote.png) | ![Results](docs/screenshots/results.png) | ![Settings](docs/screenshots/settings.png) | ![Dark mode](docs/screenshots/home-dark.png) |
+
+_Captured on a Pixel 8 Pro from the 1.0.1 build. Each game carries its own colour; dark mode is a switch in Settings._
 
 ## What it does
 
