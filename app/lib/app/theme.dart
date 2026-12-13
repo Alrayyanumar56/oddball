@@ -16,14 +16,21 @@ class AppColors {
   static Color get pocket => dark ? const Color(0xFF111122) : const Color(0xFFF3DFC2); // secret well, button lips
 
   // The inks. Red-orange from the logo leads; highlighter stays for secrets.
-  static const primary = Color(0xFFFF5A36);
-  static const primaryShade = Color(0xFFC9381A);
+  static const brand = Color(0xFFFF5A36);
+  static const brandShade = Color(0xFFC9381A);
+
+  /// While a game is open its colour replaces the brand red-orange, so the Up next
+  /// screen and every screen of that game read as one (set by GameHostScreen).
+  static GameStyle? accent;
+
+  static Color get primary => accent?.color ?? brand;
+  static Color get primaryShade => accent?.shade ?? brandShade;
 
   /// Red-orange for text: the darker shade on cream, the bright one on navy.
-  static Color get accentText => dark ? primary : primaryShade;
-  static const onPrimary = Color(0xFFFFFFFF);
+  static Color get accentText => dark ? (accent?.color ?? brand) : primaryShade;
+  static Color get onPrimary => accent?.ink ?? const Color(0xFFFFFFFF);
   static const highlighter = Color(0xFFFFE14D); // secrets sit on this
-  static const stamp = primary;
+  static const stamp = brand;
   static const queen = stamp; // kept for the logo and avatars
   static const danger = Color(0xFFC8262B);
   static const ivory = Color(0xFFFFFFFF); // light ink on a coloured block
@@ -43,7 +50,7 @@ class AppColors {
   static const stickerEdge = ink; // outline around reveal text
 
   /// One colour per seat.
-  static const players = [Color(0xFFFFC53D), primary, chalk, success, pink, lilac];
+  static const players = [Color(0xFFFFC53D), brand, chalk, success, pink, lilac];
 }
 
 /// One colour and one illustration per game (DESIGN.md "Every game owns a colour").
@@ -94,7 +101,7 @@ class GameStyle {
 
   static Color artBackground(String gameKey) => _artBackground[gameKey] ?? of(gameKey).color;
 
-  static GameStyle of(String gameKey) => _styles[gameKey] ?? const GameStyle(AppColors.primary);
+  static GameStyle of(String gameKey) => _styles[gameKey] ?? const GameStyle(AppColors.brand);
 
   /// Square tile illustration.
   static String tileArt(String gameKey) => 'assets/art/tiles/$gameKey.jpg';
@@ -191,7 +198,7 @@ class AppTheme {
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+          borderSide: BorderSide(color: AppColors.primary, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),

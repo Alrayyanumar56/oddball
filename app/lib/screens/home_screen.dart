@@ -279,7 +279,7 @@ class _StartButton extends StatelessWidget {
                 width: 52,
                 height: 52,
                 decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                child: const Icon(Icons.play_arrow_rounded, color: AppColors.primary, size: 34),
+                child: Icon(Icons.play_arrow_rounded, color: AppColors.primary, size: 34),
               ),
             ],
           ),

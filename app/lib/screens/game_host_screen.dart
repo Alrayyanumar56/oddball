@@ -44,6 +44,7 @@ class _GameHostScreenState extends State<GameHostScreen> {
   void initState() {
     super.initState();
     _night.currentGame = widget.gameKey;
+    AppColors.accent = GameStyle.of(widget.gameKey);
     if (Get.isRegistered<SoundService>()) {
       Get.find<SoundService>().gameOpened(silent: widget.gameKey == GameCatalog.reverseAudio);
     }
@@ -57,6 +58,7 @@ class _GameHostScreenState extends State<GameHostScreen> {
 
   @override
   void dispose() {
+    if (AppColors.accent == GameStyle.of(widget.gameKey)) AppColors.accent = null;
     if (Get.isRegistered<SoundService>()) Get.find<SoundService>().gameClosed();
     super.dispose();
   }
