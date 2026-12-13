@@ -8,7 +8,7 @@ Android app built with Flutter and GetX. Everyone plays on one phone, passed aro
 flutter create . --platforms=android --org com.alrayyan --project-name oddball   # first time only: generates the Gradle files
 flutter pub get
 flutter test
-flutter run                                                                          # debug build, talks to http://10.0.2.2:5080
+flutter run                                                                          # talks to the Azure API by default
 flutter build apk --dart-define=API_BASE_URL=https://<your-api>.onrender.com         # release build against the live API
 ```
 

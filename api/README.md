@@ -53,13 +53,11 @@ python api/tests/smoke_test.py http://localhost:5080 local-dev-admin-key
 | `Models/` | Database entities |
 | `Contracts/` | Request and response shapes |
 
-## Deploy (Render + Aiven)
+## Deploy (Azure App Service + Aiven)
 
-1. Create a free PostgreSQL service on Aiven and copy its connection details.
-2. On Render: New > Blueprint > this repository (uses `render.yaml` and `api/Dockerfile`).
-3. Set `Storage__ConnectionString`, for example:
-   `Host=<host>;Port=<port>;Database=defaultdb;Username=avnadmin;Password=<password>;SSL Mode=Require`
-4. Render generates `Admin__Key`; keep it private. Never commit passwords or keys.
-5. Check `https://<your-service>.onrender.com/health`, then run the smoke tests against that URL.
+1. Create a free PostgreSQL service on Aiven and copy its service URI.
+2. In Visual Studio, publish `PartyGames.Api` with the Zip Deploy profile to the App Service `oddball-api` (Linux, .NET 10, UAE North).
+3. In the Azure portal, set the app settings: `Storage__Provider=Postgres`, `Storage__ConnectionString` (the Aiven URI; `postgres://` URIs are accepted), `Admin__Key`, `Content__Path=content`. Never commit passwords or keys.
+4. Check `/health` and `/api/v1/catalog`, then run the smoke tests against the Azure URL.
 
-Free Render services sleep when idle; the first request after a pause can take a while. The app plays offline, so this never blocks a game.
+The Free plan sleeps when idle and takes about 30 seconds to wake. The app waits up to 45 s and retries, and `.github/workflows/keep-warm.yml` pings the API and database every 10 minutes. The app always has bundled content, so a slow server never blocks a game.

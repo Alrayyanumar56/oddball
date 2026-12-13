@@ -16,4 +16,4 @@
 | 12 | External integration | Own ASP.NET Core API: content sync, custom packs, usage events |
 | 13 | Error handling | Offline fallback to bundled content, failed-request messages, outbox retry |
 | 14 | Responsive layout | Portrait phone layouts with scrollable content |
-| 15 | Runnable delivery | `flutter run` / APK; API runs locally with SQLite or on Render |
+| 15 | Runnable delivery | `flutter run` / APK; API runs locally with SQLite or on Azure App Service |

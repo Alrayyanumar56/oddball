@@ -1,63 +1,80 @@
 # Oddball
 
-![Oddball](docs/brand/wordmark.png)
+Party games for one phone. Add your friends, tap **Start a game night**, and pass the phone round: Oddball deals the secrets, runs the turns, judges the guesses, keeps the score and picks the next game.
 
-Turn any gathering into a game night on one phone. Add names, tap Play, and the app deals secrets, runs turns, scores rounds and picks the next game.
-
-> Mobile Application Development, Project 2 (Fall 2026), Riphah International University.
-
-## Repository layout
-
-| Folder | What it holds |
-| --- | --- |
-| `app/` | Flutter Android app (GetX, http, shared_preferences) |
-| `api/` | ASP.NET Core Web API (.NET 10, EF Core, PostgreSQL in production, SQLite locally) |
-| `content/` | Launch content packs (JSON) imported into the database and bundled into the app |
-| `docs/` | Project notes, report material and run instructions |
-| `tools/` | Helper scripts |
-
-## Features
-
-- **12 games** for 2 to 12 players: Guess the Number (money, salary, age, weight), Guess It, Odd One Out, Reverse Audio Battle, Stop the Timer, Word Chain, Poison Pass, Math Rush, and four head-to-head duo games.
-- **Autopilot**: picks the next game to fit the group and the mood, so nobody has to choose.
-- **Never repeats**: every deck is dealt from a saved shuffle, so a word does not come back until the deck has run out.
-- **Gets wilder as the night goes on**: a hidden spice level slowly lets in stranger values and cards; family mode caps it.
-- **Local everywhere**: money in lakh and crore for Pakistan and India, millions elsewhere; kg or lb; optional Roman Urdu content.
-- **Your own word packs**: create, edit, delete, and share them with a six-character code.
-- **Works offline**: content ships with the app; the API adds new content when there is a connection.
-
-## Technologies
-
-| Layer | Stack |
-| --- | --- |
-| App | Flutter (Android), Dart, GetX, http, shared_preferences, record, audioplayers |
-| API | ASP.NET Core Web API (.NET 10), EF Core 10, rate limiting, OpenAPI with Scalar |
-| Database | PostgreSQL (Aiven) in production, SQLite locally |
-| Hosting | Render (Docker) |
-
-## Run it
-
-See [`MORNING.md`](MORNING.md) for the full first-run steps. In short:
-
-```bash
-# API
-cd api/src/PartyGames.Api && dotnet run          # http://localhost:5080, docs at /docs
-
-# App
-cd app
-flutter create . --platforms=android --org com.alrayyan --project-name oddball   # first time only
-flutter pub get && flutter test && flutter run
-```
-
-More detail: [`app/README.md`](app/README.md), [`api/README.md`](api/README.md), [`content/README.md`](content/README.md).
+> Mobile Application Development, Project 2 (Fall 2026), Riphah International University. Flutter Android app + ASP.NET Core Web API + PostgreSQL.
 
 ## Screenshots
 
-_Added after the first device run._
+| Home | Up next | How to play | Settings |
+| --- | --- | --- | --- |
+| ![Home](docs/screenshots/home.png) | ![Up next](docs/screenshots/rules-reverse-audio.png) | ![How to play](docs/screenshots/how-to-play.png) | ![Settings](docs/screenshots/settings.png) |
+
+_Screenshots of the cream + candy build; dark mode is a switch in Settings._
+
+## What it does
+
+- **12 games, 2 to 12 players.** Guess the Number (money, salary, age, weight; Hot Seat or Everyone Holds), Guess It (11 decks), Odd One Out (Undercover with Mr. White and number rounds), Reverse Audio Battle, Stop the Timer, Poison Pass, Word Chain, Math Rush, and the duo games Number Duel, Don't Eat the Poison, Math Duel and Word Chain Duel.
+- **Game night autopilot.** One button starts a night with your saved group; the app picks a game that fits the group size and alternates the energy (talk, bluff, reflex, audio).
+- **Per-game setup.** Choose how many Undercovers and Mr. Whites, a difficulty (Easy to Extra hard) for the timer, word and maths games, and how many rounds.
+- **How to play cards.** Illustrated, swipeable, skippable; shown once per game, then on the `?` button.
+- **Real content.** Question tips, number ranges with real extremes, decks of real people, places, foods and jobs; Roman Urdu content for Pakistan; local money (lakh and crore) and units; family mode hides adult cards.
+- **Your own word packs**, shared between phones with a six-character code (stored in the API's database).
+- **Music, sound effects and haptics**, each switchable. **Light and dark themes.**
+- **Never waits for the network.** Content ships inside the app; the API delivers new and updated cards in the background.
+
+## Architecture
+
+```
+Flutter app (GetX)  ── HTTPS/JSON ──>  ASP.NET Core Web API (Azure App Service)  ──EF Core──>  PostgreSQL (Aiven)
+  screens, games,                        endpoints -> services -> repositories
+  controllers, services                  (interfaces + dependency injection)
+```
+
+| Layer | Stack | Lives in |
+| --- | --- | --- |
+| App | Flutter 3.50 (Android), Dart 3.14, GetX, http, shared_preferences, path_provider, record, audioplayers | `app/` |
+| API | ASP.NET Core Web API (.NET 10), minimal APIs, EF Core 10, rate limiting, OpenAPI | `api/` |
+| Database | PostgreSQL on Aiven (production), SQLite (local) | set in Azure app settings |
+| Hosting | Azure App Service Free F1, UAE North; GitHub Actions keeps it warm | `.github/workflows/keep-warm.yml` |
+| Content | JSON packs, validated and versioned | `content/` |
+
+### API endpoints (`/api/v1`)
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /health` | Liveness check |
+| `GET /catalog`, `GET /regions` | Games, deck versions, regions (currency, number style, units) |
+| `GET /decks/{key}?since=`, `/word-pairs`, `/phrases`, `/prompts`, `/number-themes` | Content deltas: only what changed since the app's version |
+| `POST /events`, `GET /item-weights` | Anonymous usage events; which cards get skipped, to weight future deals |
+| `GET/POST/PUT/DELETE /custom-packs`, `GET /custom-packs/code/{shareCode}` | Full CRUD for player-made word packs and share codes |
+| `POST /admin/packs/import` | Imports content packs (needs the admin key) |
+
+## Run it
+
+**App** (Android phone with USB debugging, from `app/`):
+
+```bash
+flutter pub get
+flutter run --release
+```
+
+**API locally** (from `api/src/PartyGames.Api`, uses SQLite):
+
+```bash
+dotnet run    # http://localhost:5080
+```
+
+**Build an APK to share:** `flutter build apk --release` → `app/build/app/outputs/flutter-apk/app-release.apk`.
+
+**Content:** edit `content/packs/`, then `node content/generate_prompts.mjs` and `node content/validate_content.mjs`; copy the changed files to `app/assets/content/`.
+
+**Tests:** `flutter test` (93 tests: scoring, rules, generators, widgets) and `python api/tests/smoke_test.py` against a running API.
 
 ## Documentation
 
-- SDLC document (requirements, design, diagrams, test plan): linked from [`docs/README.md`](docs/README.md)
+- Design system: [`DESIGN.md`](DESIGN.md)
+- Handoff and project status: [`HANDOFF.md`](HANDOFF.md)
 - Course requirement mapping: [`docs/course-requirements.md`](docs/course-requirements.md)
 - Report material and CCPC matrix: [`docs/report-notes.md`](docs/report-notes.md)
-- Design (Figma file, tokens, logo): [`docs/design.md`](docs/design.md)
+- Per-part notes: [`app/README.md`](app/README.md), [`api/README.md`](api/README.md), [`content/README.md`](content/README.md)

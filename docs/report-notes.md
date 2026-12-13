@@ -87,13 +87,13 @@ Fill this in during the first runs.
 - Big-screen games (movie by one frame, celebrity photos) are left for a later web version.
 - Not on the Play Store yet. A new personal developer account needs a closed test with 12 testers for 14 days first.
 - No user accounts. A random install ID identifies the owner of a custom pack, so reinstalling the app loses edit rights to packs made earlier (they can still be imported by code).
-- The free Render instance sleeps when idle, so the first request after a pause is slow.
+- The free Azure App Service (F1) sleeps when idle and takes about 30 s to wake; the app waits 45 s, retries, and a GitHub Actions job pings it every 10 minutes.
 
 ## References
 
 - Flutter and Dart; packages: get, http, shared_preferences, path_provider, record, audioplayers, flutter_lints
 - ASP.NET Core (.NET 10), Entity Framework Core, Npgsql, Scalar (API reference UI)
-- Render (hosting) and Aiven (PostgreSQL), as shown in the course API lecture
+- Azure App Service (hosting, published from Visual Studio) and Aiven (PostgreSQL)
 - Course reference app: MShariq1/ExpenseManager (GetX structure)
 - Game inspiration: the social deduction game Undercover; CrossOver Bros and Blaise short-form videos
 - All game content (words, pairs, phrases, prompts) was written for this app
