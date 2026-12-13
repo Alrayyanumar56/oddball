@@ -3,7 +3,7 @@
   "name": "History",
   "label": "Guess the Historical Moment",
   "game": "guess-it",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "history-the-moon-landing",
@@ -437,16 +437,6 @@
       "familySafe": true
     },
     {
-      "id": "history-the-first-computer",
-      "text": "The first computer",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "history-the-gold-rush",
       "text": "The Gold Rush",
       "tier": "normal",
@@ -579,28 +569,8 @@
       "familySafe": true
     },
     {
-      "id": "history-discovering-electricity",
-      "text": "Discovering electricity",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "history-splitting-the-atom",
       "text": "Splitting the atom",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "history-the-first-moon-rover",
-      "text": "The first moon rover",
       "tier": "normal",
       "regions": [
         "*"
@@ -700,8 +670,40 @@
       "familySafe": true
     },
     {
-      "id": "history-the-first-time-someone-said-bro",
-      "text": "The first time someone said bro",
+      "id": "history-the-1857-uprising",
+      "text": "The 1857 uprising",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-partition-of-1947",
+      "text": "The Partition of 1947",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-cuban-missile-crisis",
+      "text": "The Cuban Missile Crisis",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-the-hindenburg-disaster",
+      "text": "The Hindenburg disaster",
       "tier": "chaos",
       "regions": [
         "*"
@@ -710,8 +712,8 @@
       "familySafe": true
     },
     {
-      "id": "history-the-invention-of-homework",
-      "text": "The invention of homework",
+      "id": "history-the-great-stink-of-london",
+      "text": "The Great Stink of London",
       "tier": "chaos",
       "regions": [
         "*"
@@ -720,8 +722,8 @@
       "familySafe": true
     },
     {
-      "id": "history-the-day-the-first-meme-was-made",
-      "text": "The day the first meme was made",
+      "id": "history-tulip-mania",
+      "text": "Tulip mania",
       "tier": "chaos",
       "regions": [
         "*"
@@ -730,8 +732,8 @@
       "familySafe": true
     },
     {
-      "id": "history-the-first-argument-about-pineapple-on-pizza",
-      "text": "The first argument about pineapple on pizza",
+      "id": "history-the-bitcoin-pizza-purchase",
+      "text": "The Bitcoin pizza purchase",
       "tier": "chaos",
       "regions": [
         "*"
@@ -740,8 +742,8 @@
       "familySafe": true
     },
     {
-      "id": "history-the-first-person-to-lose-the-tv-remote",
-      "text": "The first person to lose the TV remote",
+      "id": "history-the-boston-tea-party",
+      "text": "The Boston Tea Party",
       "tier": "chaos",
       "regions": [
         "*"
@@ -750,11 +752,22 @@
       "familySafe": true
     },
     {
-      "id": "history-the-day-monday-was-invented",
-      "text": "The day Monday was invented",
+      "id": "history-the-salem-witch-trials",
+      "text": "The Salem witch trials",
       "tier": "chaos",
       "regions": [
         "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "history-kapil-dev-lifting-the-1983-world-cup",
+      "text": "Kapil Dev lifting the 1983 World Cup",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
       ],
       "locale": "en",
       "familySafe": true

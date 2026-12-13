@@ -3,7 +3,7 @@
   "name": "Brands",
   "label": "Guess the Brand",
   "game": "guess-it",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "brands-apple",
@@ -386,26 +386,6 @@
       "familySafe": true
     },
     {
-      "id": "brands-colgate",
-      "text": "Colgate",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "brands-gillette",
-      "text": "Gillette",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "brands-ikea",
       "text": "IKEA",
       "tier": "normal",
@@ -717,16 +697,6 @@
       "familySafe": true
     },
     {
-      "id": "brands-barbie",
-      "text": "Barbie",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "brands-nutella",
       "text": "Nutella",
       "tier": "normal",
@@ -739,36 +709,6 @@
     {
       "id": "brands-pringles",
       "text": "Pringles",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "brands-tabasco",
-      "text": "Tabasco",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "brands-duracell",
-      "text": "Duracell",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "brands-tic-tac",
-      "text": "Tic Tac",
       "tier": "normal",
       "regions": [
         "*"
@@ -878,8 +818,68 @@
       "familySafe": true
     },
     {
-      "id": "brands-a-brand-that-sells-air-in-jars",
-      "text": "A brand that sells air in jars",
+      "id": "brands-cadbury-dairy-milk",
+      "text": "Cadbury Dairy Milk",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "brands-crocs",
+      "text": "Crocs",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "brands-shein",
+      "text": "Shein",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "brands-louis-vuitton",
+      "text": "Louis Vuitton",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "brands-khaadi",
+      "text": "Khaadi",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "brands-easypaisa",
+      "text": "Easypaisa",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "brands-google-glass",
+      "text": "Google Glass",
       "tier": "chaos",
       "regions": [
         "*"
@@ -888,8 +888,8 @@
       "familySafe": true
     },
     {
-      "id": "brands-a-phone-company-for-cats",
-      "text": "A phone company for cats",
+      "id": "brands-tesla-cybertruck",
+      "text": "Tesla Cybertruck",
       "tier": "chaos",
       "regions": [
         "*"
@@ -898,8 +898,8 @@
       "familySafe": true
     },
     {
-      "id": "brands-a-fast-food-chain-that-only-sells-napkins",
-      "text": "A fast-food chain that only sells napkins",
+      "id": "brands-fyre-festival",
+      "text": "Fyre Festival",
       "tier": "chaos",
       "regions": [
         "*"
@@ -908,8 +908,8 @@
       "familySafe": true
     },
     {
-      "id": "brands-luxury-socks-for-snakes",
-      "text": "Luxury socks for snakes",
+      "id": "brands-microsoft-zune",
+      "text": "Microsoft Zune",
       "tier": "chaos",
       "regions": [
         "*"
@@ -918,8 +918,8 @@
       "familySafe": true
     },
     {
-      "id": "brands-a-car-brand-for-ants",
-      "text": "A car brand for ants",
+      "id": "brands-segway",
+      "text": "Segway",
       "tier": "chaos",
       "regions": [
         "*"
@@ -928,8 +928,8 @@
       "familySafe": true
     },
     {
-      "id": "brands-bottled-silence",
-      "text": "Bottled silence",
+      "id": "brands-juicero",
+      "text": "Juicero",
       "tier": "chaos",
       "regions": [
         "*"

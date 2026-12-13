@@ -3,7 +3,7 @@
   "name": "Famous People",
   "label": "Guess the Celebrity",
   "game": "guess-it",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "celebrities-cristiano-ronaldo",
@@ -240,16 +240,6 @@
     {
       "id": "celebrities-albert-einstein",
       "text": "Albert Einstein",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "celebrities-isaac-newton",
-      "text": "Isaac Newton",
       "tier": "normal",
       "regions": [
         "*"
@@ -538,16 +528,6 @@
       "familySafe": true
     },
     {
-      "id": "celebrities-walt-disney",
-      "text": "Walt Disney",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "celebrities-charlie-chaplin",
       "text": "Charlie Chaplin",
       "tier": "normal",
@@ -728,28 +708,8 @@
       "familySafe": true
     },
     {
-      "id": "celebrities-pablo-picasso",
-      "text": "Pablo Picasso",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "celebrities-william-shakespeare",
       "text": "William Shakespeare",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "celebrities-mozart",
-      "text": "Mozart",
       "tier": "normal",
       "regions": [
         "*"
@@ -949,8 +909,50 @@
       "familySafe": true
     },
     {
-      "id": "celebrities-the-person-sitting-on-your-left",
-      "text": "The person sitting on your left",
+      "id": "celebrities-hania-aamir",
+      "text": "Hania Aamir",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-cillian-murphy",
+      "text": "Cillian Murphy",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-shaheen-afridi",
+      "text": "Shaheen Afridi",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-margot-robbie",
+      "text": "Margot Robbie",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "celebrities-pedro-pascal",
+      "text": "Pedro Pascal",
       "tier": "chaos",
       "regions": [
         "*"
@@ -959,8 +961,8 @@
       "familySafe": true
     },
     {
-      "id": "celebrities-your-future-self",
-      "text": "Your future self",
+      "id": "celebrities-sabrina-carpenter",
+      "text": "Sabrina Carpenter",
       "tier": "chaos",
       "regions": [
         "*"
@@ -969,8 +971,8 @@
       "familySafe": true
     },
     {
-      "id": "celebrities-the-inventor-of-homework",
-      "text": "The inventor of homework",
+      "id": "celebrities-chuck-norris",
+      "text": "Chuck Norris",
       "tier": "chaos",
       "regions": [
         "*"
@@ -979,8 +981,8 @@
       "familySafe": true
     },
     {
-      "id": "celebrities-santa-claus",
-      "text": "Santa Claus",
+      "id": "celebrities-kim-kardashian",
+      "text": "Kim Kardashian",
       "tier": "chaos",
       "regions": [
         "*"
@@ -989,8 +991,8 @@
       "familySafe": true
     },
     {
-      "id": "celebrities-the-first-person-who-ever-sneezed",
-      "text": "The first person who ever sneezed",
+      "id": "celebrities-tom-hanks",
+      "text": "Tom Hanks",
       "tier": "chaos",
       "regions": [
         "*"
@@ -999,8 +1001,8 @@
       "familySafe": true
     },
     {
-      "id": "celebrities-whoever-is-holding-this-phone",
-      "text": "Whoever is holding this phone",
+      "id": "celebrities-travis-kelce",
+      "text": "Travis Kelce",
       "tier": "chaos",
       "regions": [
         "*"

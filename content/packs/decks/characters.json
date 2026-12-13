@@ -3,7 +3,7 @@
   "name": "Characters",
   "label": "Guess the Character",
   "game": "guess-it",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "characters-harry-potter",
@@ -266,16 +266,6 @@
       "familySafe": true
     },
     {
-      "id": "characters-olaf",
-      "text": "Olaf",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "characters-simba",
       "text": "Simba",
       "tier": "normal",
@@ -446,26 +436,6 @@
       "familySafe": true
     },
     {
-      "id": "characters-bugs-bunny",
-      "text": "Bugs Bunny",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "characters-garfield",
-      "text": "Garfield",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "characters-homer-simpson",
       "text": "Homer Simpson",
       "tier": "normal",
@@ -478,16 +448,6 @@
     {
       "id": "characters-peppa-pig",
       "text": "Peppa Pig",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "characters-dora-the-explorer",
-      "text": "Dora the Explorer",
       "tier": "normal",
       "regions": [
         "*"
@@ -778,16 +738,6 @@
       "familySafe": true
     },
     {
-      "id": "characters-squid-game-guard",
-      "text": "Squid Game guard",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "characters-sully-from-monsters-inc",
       "text": "Sully from Monsters, Inc.",
       "tier": "normal",
@@ -908,8 +858,68 @@
       "familySafe": true
     },
     {
-      "id": "characters-a-superhero-whose-only-power-is-sneezing",
-      "text": "A superhero whose only power is sneezing",
+      "id": "characters-walter-white",
+      "text": "Walter White",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": false
+    },
+    {
+      "id": "characters-michael-scott",
+      "text": "Michael Scott",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "characters-tommy-shelby",
+      "text": "Tommy Shelby",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": false
+    },
+    {
+      "id": "characters-joey-tribbiani",
+      "text": "Joey Tribbiani",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "characters-eleven-from-stranger-things",
+      "text": "Eleven from Stranger Things",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "characters-the-squid-game-doll",
+      "text": "The Squid Game doll",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": false
+    },
+    {
+      "id": "characters-cookie-monster",
+      "text": "Cookie Monster",
       "tier": "chaos",
       "regions": [
         "*"
@@ -918,8 +928,8 @@
       "familySafe": true
     },
     {
-      "id": "characters-batman-s-grandmother",
-      "text": "Batman's grandmother",
+      "id": "characters-mike-wazowski",
+      "text": "Mike Wazowski",
       "tier": "chaos",
       "regions": [
         "*"
@@ -928,8 +938,18 @@
       "familySafe": true
     },
     {
-      "id": "characters-a-villain-who-just-wants-a-nap",
-      "text": "A villain who just wants a nap",
+      "id": "characters-peter-griffin",
+      "text": "Peter Griffin",
+      "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": false
+    },
+    {
+      "id": "characters-squidward",
+      "text": "Squidward",
       "tier": "chaos",
       "regions": [
         "*"
@@ -938,28 +958,18 @@
       "familySafe": true
     },
     {
-      "id": "characters-shrek-s-accountant",
-      "text": "Shrek's accountant",
+      "id": "characters-dexter-morgan",
+      "text": "Dexter Morgan",
       "tier": "chaos",
       "regions": [
         "*"
       ],
       "locale": "en",
-      "familySafe": true
+      "familySafe": false
     },
     {
-      "id": "characters-the-joker-s-dentist",
-      "text": "The Joker's dentist",
-      "tier": "chaos",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "characters-a-pirate-who-is-afraid-of-water",
-      "text": "A pirate who is afraid of water",
+      "id": "characters-spider-man-tom-holland",
+      "text": "Spider-Man (Tom Holland)",
       "tier": "chaos",
       "regions": [
         "*"

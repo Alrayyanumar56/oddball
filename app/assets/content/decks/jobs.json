@@ -3,7 +3,7 @@
   "name": "Jobs",
   "label": "Guess the Job",
   "game": "guess-it",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "jobs-doctor",
@@ -426,16 +426,6 @@
       "familySafe": true
     },
     {
-      "id": "jobs-sports-coach",
-      "text": "Sports coach",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "jobs-personal-trainer",
       "text": "Personal trainer",
       "tier": "normal",
@@ -468,26 +458,6 @@
     {
       "id": "jobs-zookeeper",
       "text": "Zookeeper",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "jobs-gardener",
-      "text": "Gardener",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "jobs-house-painter",
-      "text": "House painter",
       "tier": "normal",
       "regions": [
         "*"
@@ -636,16 +606,6 @@
       "familySafe": true
     },
     {
-      "id": "jobs-ice-cream-seller",
-      "text": "Ice cream seller",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "jobs-rickshaw-driver",
       "text": "Rickshaw driver",
       "tier": "normal",
@@ -728,16 +688,6 @@
       "familySafe": true
     },
     {
-      "id": "jobs-dance-teacher",
-      "text": "Dance teacher",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "jobs-fashion-designer",
       "text": "Fashion designer",
       "tier": "normal",
@@ -760,26 +710,6 @@
     {
       "id": "jobs-surgeon",
       "text": "Surgeon",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "jobs-receptionist",
-      "text": "Receptionist",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "jobs-cleaner",
-      "text": "Cleaner",
       "tier": "normal",
       "regions": [
         "*"
@@ -910,8 +840,100 @@
       "familySafe": true
     },
     {
-      "id": "jobs-dragon-dentist",
-      "text": "Dragon dentist",
+      "id": "jobs-politician",
+      "text": "Politician",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "jobs-influencer",
+      "text": "Influencer",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "jobs-stay-at-home-parent",
+      "text": "Stay-at-home parent",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "jobs-bouncer",
+      "text": "Bouncer",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "jobs-bartender",
+      "text": "Bartender",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": false
+    },
+    {
+      "id": "jobs-tattoo-artist",
+      "text": "Tattoo artist",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "jobs-css-officer",
+      "text": "CSS officer",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "jobs-property-dealer",
+      "text": "Property dealer",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "jobs-freelancer",
+      "text": "Freelancer",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "jobs-professional-mourner",
+      "text": "Professional mourner",
       "tier": "chaos",
       "regions": [
         "*"
@@ -920,8 +942,8 @@
       "familySafe": true
     },
     {
-      "id": "jobs-cloud-painter",
-      "text": "Cloud painter",
+      "id": "jobs-bounty-hunter",
+      "text": "Bounty hunter",
       "tier": "chaos",
       "regions": [
         "*"
@@ -930,8 +952,8 @@
       "familySafe": true
     },
     {
-      "id": "jobs-professional-bubble-wrap-popper",
-      "text": "Professional bubble wrap popper",
+      "id": "jobs-gravedigger",
+      "text": "Gravedigger",
       "tier": "chaos",
       "regions": [
         "*"
@@ -940,8 +962,8 @@
       "familySafe": true
     },
     {
-      "id": "jobs-time-traveller",
-      "text": "Time traveller",
+      "id": "jobs-pawn-shop-owner",
+      "text": "Pawn shop owner",
       "tier": "chaos",
       "regions": [
         "*"
@@ -950,8 +972,8 @@
       "familySafe": true
     },
     {
-      "id": "jobs-unicorn-groomer",
-      "text": "Unicorn groomer",
+      "id": "jobs-forensic-accountant",
+      "text": "Forensic accountant",
       "tier": "chaos",
       "regions": [
         "*"
@@ -960,8 +982,8 @@
       "familySafe": true
     },
     {
-      "id": "jobs-penguin-translator",
-      "text": "Penguin translator",
+      "id": "jobs-undertaker",
+      "text": "Undertaker",
       "tier": "chaos",
       "regions": [
         "*"

@@ -3,7 +3,7 @@
   "name": "Sports Moments",
   "label": "Guess the Sports Moment",
   "game": "guess-it",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "sports-moments-messi-lifting-the-world-cup",
@@ -353,16 +353,6 @@
       "familySafe": true
     },
     {
-      "id": "sports-moments-a-rain-delayed-cricket-match",
-      "text": "A rain-delayed cricket match",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "sports-moments-a-var-review",
       "text": "A VAR review",
       "tier": "normal",
@@ -483,38 +473,8 @@
       "familySafe": true
     },
     {
-      "id": "sports-moments-wimbledon-strawberries-and-cream",
-      "text": "Wimbledon strawberries and cream",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "sports-moments-the-super-bowl-halftime-show",
       "text": "The Super Bowl halftime show",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "sports-moments-a-mascot-dancing-in-the-stands",
-      "text": "A mascot dancing in the stands",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "sports-moments-a-mexican-wave-in-a-stadium",
-      "text": "A Mexican wave in a stadium",
       "tier": "normal",
       "regions": [
         "*"
@@ -696,8 +656,61 @@
       "familySafe": true
     },
     {
-      "id": "sports-moments-a-cricket-match-played-on-the-moon",
-      "text": "A cricket match played on the Moon",
+      "id": "sports-moments-pakistan-s-2017-champions-trophy-win-over-india",
+      "text": "Pakistan's 2017 Champions Trophy win over India",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-wasim-akram-s-two-deliveries-in-the-1992-final",
+      "text": "Wasim Akram's two deliveries in the 1992 final",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-javed-miandad-s-last-ball-six-in-sharjah",
+      "text": "Javed Miandad's last-ball six in Sharjah",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-dhoni-s-helicopter-shot",
+      "text": "Dhoni's helicopter shot",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-ben-stokes-at-headingley-in-2019",
+      "text": "Ben Stokes at Headingley in 2019",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "sports-moments-suarez-biting-chiellini",
+      "text": "Suarez biting Chiellini",
       "tier": "chaos",
       "regions": [
         "*"
@@ -706,8 +719,8 @@
       "familySafe": true
     },
     {
-      "id": "sports-moments-a-referee-getting-a-red-card",
-      "text": "A referee getting a red card",
+      "id": "sports-moments-ronaldo-s-wink-after-rooney-s-red-card",
+      "text": "Ronaldo's wink after Rooney's red card",
       "tier": "chaos",
       "regions": [
         "*"
@@ -716,8 +729,8 @@
       "familySafe": true
     },
     {
-      "id": "sports-moments-football-with-two-balls-at-once",
-      "text": "Football with two balls at once",
+      "id": "sports-moments-southgate-s-waistcoat",
+      "text": "Southgate's waistcoat",
       "tier": "chaos",
       "regions": [
         "*"
@@ -726,8 +739,8 @@
       "familySafe": true
     },
     {
-      "id": "sports-moments-a-penalty-taken-by-the-team-bus",
-      "text": "A penalty taken by the team bus",
+      "id": "sports-moments-cricket-s-mankad-run-out",
+      "text": "Cricket's 'Mankad' run out",
       "tier": "chaos",
       "regions": [
         "*"
@@ -736,18 +749,8 @@
       "familySafe": true
     },
     {
-      "id": "sports-moments-the-olympics-of-napping",
-      "text": "The Olympics of napping",
-      "tier": "chaos",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "sports-moments-a-marathon-run-backwards",
-      "text": "A marathon run backwards",
+      "id": "sports-moments-grand-slam-final-cut-short-by-rain",
+      "text": "Grand Slam final cut short by rain",
       "tier": "chaos",
       "regions": [
         "*"

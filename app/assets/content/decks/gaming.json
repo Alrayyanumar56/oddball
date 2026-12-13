@@ -3,21 +3,11 @@
   "name": "Gaming",
   "label": "Guess the Gaming Thing",
   "game": "guess-it",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "gaming-game-controller",
       "text": "Game controller",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "gaming-joystick",
-      "text": "Joystick",
       "tier": "normal",
       "regions": [
         "*"
@@ -46,26 +36,6 @@
       "familySafe": true
     },
     {
-      "id": "gaming-health-bar",
-      "text": "Health bar",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "gaming-extra-life",
-      "text": "Extra life",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "gaming-boss-fight",
       "text": "Boss fight",
       "tier": "normal",
@@ -86,16 +56,6 @@
       "familySafe": true
     },
     {
-      "id": "gaming-respawn",
-      "text": "Respawn",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "gaming-power-up",
       "text": "Power-up",
       "tier": "normal",
@@ -106,78 +66,8 @@
       "familySafe": true
     },
     {
-      "id": "gaming-speed-boost",
-      "text": "Speed boost",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "gaming-shield",
-      "text": "Shield",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "gaming-treasure-chest",
       "text": "Treasure chest",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "gaming-gold-coin",
-      "text": "Gold coin",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "gaming-diamond",
-      "text": "Diamond",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "gaming-key-card",
-      "text": "Key card",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "gaming-mini-map",
-      "text": "Mini-map",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "gaming-checkpoint",
-      "text": "Checkpoint",
       "tier": "normal",
       "regions": [
         "*"
@@ -198,36 +88,6 @@
     {
       "id": "gaming-cheat-code",
       "text": "Cheat code",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "gaming-lag",
-      "text": "Lag",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "gaming-loading-screen",
-      "text": "Loading screen",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "gaming-game-over-screen",
-      "text": "Game over screen",
       "tier": "normal",
       "regions": [
         "*"
@@ -258,16 +118,6 @@
     {
       "id": "gaming-character-skin",
       "text": "Character skin",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "gaming-victory-dance-emote",
-      "text": "Victory dance emote",
       "tier": "normal",
       "regions": [
         "*"
@@ -528,26 +378,6 @@
       "familySafe": true
     },
     {
-      "id": "gaming-chess-knight",
-      "text": "Chess knight",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "gaming-rubik-s-cube",
-      "text": "Rubik's cube",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "gaming-gaming-chair",
       "text": "Gaming chair",
       "tier": "normal",
@@ -748,8 +578,168 @@
       "familySafe": true
     },
     {
-      "id": "gaming-a-controller-with-100-buttons",
-      "text": "A controller with 100 buttons",
+      "id": "gaming-gta-v",
+      "text": "GTA V",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-call-of-duty",
+      "text": "Call of Duty",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-pubg-mobile",
+      "text": "PUBG Mobile",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-free-fire",
+      "text": "Free Fire",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-valorant",
+      "text": "Valorant",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-counter-strike",
+      "text": "Counter-Strike",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-fifa",
+      "text": "FIFA",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-the-sims",
+      "text": "The Sims",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-temple-run",
+      "text": "Temple Run",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-clash-of-clans",
+      "text": "Clash of Clans",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-brawl-stars",
+      "text": "Brawl Stars",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-skyrim",
+      "text": "Skyrim",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-elden-ring",
+      "text": "Elden Ring",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-zelda-breath-of-the-wild",
+      "text": "Zelda: Breath of the Wild",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-red-dead-redemption",
+      "text": "Red Dead Redemption",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": false
+    },
+    {
+      "id": "gaming-cyberpunk-2077",
+      "text": "Cyberpunk 2077",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": false
+    },
+    {
+      "id": "gaming-herobrine",
+      "text": "Herobrine",
       "tier": "chaos",
       "regions": [
         "*"
@@ -758,8 +748,8 @@
       "familySafe": true
     },
     {
-      "id": "gaming-a-game-where-you-just-wait-in-a-queue",
-      "text": "A game where you just wait in a queue",
+      "id": "gaming-skibidi-toilet",
+      "text": "Skibidi Toilet",
       "tier": "chaos",
       "regions": [
         "*"
@@ -768,8 +758,8 @@
       "familySafe": true
     },
     {
-      "id": "gaming-a-boss-who-apologises-before-fighting",
-      "text": "A boss who apologises before fighting",
+      "id": "gaming-chicken-jockey",
+      "text": "Chicken jockey",
       "tier": "chaos",
       "regions": [
         "*"
@@ -778,8 +768,8 @@
       "familySafe": true
     },
     {
-      "id": "gaming-respawning-as-a-potato",
-      "text": "Respawning as a potato",
+      "id": "gaming-the-cake-is-a-lie",
+      "text": "The cake is a lie",
       "tier": "chaos",
       "regions": [
         "*"
@@ -788,8 +778,8 @@
       "familySafe": true
     },
     {
-      "id": "gaming-a-loading-screen-that-never-ends",
-      "text": "A loading screen that never ends",
+      "id": "gaming-doge",
+      "text": "Doge",
       "tier": "chaos",
       "regions": [
         "*"
@@ -798,9 +788,19 @@
       "familySafe": true
     },
     {
-      "id": "gaming-a-health-bar-for-your-homework",
-      "text": "A health bar for your homework",
+      "id": "gaming-siuuu-emote",
+      "text": "Siuuu emote",
       "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "gaming-steam-sale",
+      "text": "Steam sale",
+      "tier": "wild",
       "regions": [
         "*"
       ],

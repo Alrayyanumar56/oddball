@@ -3,7 +3,7 @@
   "name": "Food",
   "label": "Guess the Food",
   "game": "guess-it",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "food-pizza",
@@ -268,16 +268,6 @@
       "familySafe": true
     },
     {
-      "id": "food-boiled-egg",
-      "text": "Boiled egg",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "food-cereal",
       "text": "Cereal",
       "tier": "normal",
@@ -300,26 +290,6 @@
     {
       "id": "food-sandwich",
       "text": "Sandwich",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "food-salad",
-      "text": "Salad",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "food-soup",
-      "text": "Soup",
       "tier": "normal",
       "regions": [
         "*"
@@ -388,28 +358,8 @@
       "familySafe": true
     },
     {
-      "id": "food-mashed-potatoes",
-      "text": "Mashed potatoes",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "food-baked-potato",
       "text": "Baked potato",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "food-corn-on-the-cob",
-      "text": "Corn on the cob",
       "tier": "normal",
       "regions": [
         "*"
@@ -918,56 +868,6 @@
       "familySafe": true
     },
     {
-      "id": "food-pita-bread",
-      "text": "Pita bread",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "food-meatballs",
-      "text": "Meatballs",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "food-fruit-salad",
-      "text": "Fruit salad",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "food-pudding",
-      "text": "Pudding",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "food-ketchup",
-      "text": "Ketchup",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "food-durian",
       "text": "Durian",
       "tier": "wild",
@@ -1194,36 +1094,6 @@
       "familySafe": true
     },
     {
-      "id": "food-chicken-parm-big-crispy",
-      "text": "Chicken Parm Big Crispy",
-      "tier": "wild",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "food-honey-straight-from-the-jar",
-      "text": "Honey straight from the jar",
-      "tier": "wild",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "food-a-single-grape",
-      "text": "A single grape",
-      "tier": "wild",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "food-cold-leftover-pizza",
       "text": "Cold leftover pizza",
       "tier": "wild",
@@ -1329,6 +1199,141 @@
       "id": "food-chocolate-frog-from-hogwarts",
       "text": "Chocolate Frog from Hogwarts",
       "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-chicken-tikka",
+      "text": "Chicken tikka",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-seekh-kebab",
+      "text": "Seekh kebab",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-zinger-burger",
+      "text": "Zinger burger",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-chicken-wings",
+      "text": "Chicken wings",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-falooda",
+      "text": "Falooda",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-chana-chaat",
+      "text": "Chana chaat",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-maggi-noodles",
+      "text": "Maggi noodles",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-bubble-tea",
+      "text": "Bubble tea",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-churros",
+      "text": "Churros",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-tiramisu",
+      "text": "Tiramisu",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-baklava",
+      "text": "Baklava",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-nutella-straight-from-the-jar",
+      "text": "Nutella straight from the jar",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "food-raw-onion-like-an-apple",
+      "text": "Raw onion like an apple",
+      "tier": "wild",
       "regions": [
         "*"
       ],

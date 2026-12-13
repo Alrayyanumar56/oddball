@@ -3,7 +3,7 @@
   "name": "Places",
   "label": "Guess the Place",
   "game": "guess-it",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "places-eiffel-tower",
@@ -316,16 +316,6 @@
       "familySafe": true
     },
     {
-      "id": "places-bank",
-      "text": "Bank",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "places-train-station",
       "text": "Train station",
       "tier": "normal",
@@ -346,58 +336,8 @@
       "familySafe": true
     },
     {
-      "id": "places-hotel",
-      "text": "Hotel",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "places-swimming-pool",
       "text": "Swimming pool",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "places-car-wash",
-      "text": "Car wash",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "places-petrol-station",
-      "text": "Petrol station",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "places-bakery",
-      "text": "Bakery",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "places-barber-shop",
-      "text": "Barber shop",
       "tier": "normal",
       "regions": [
         "*"
@@ -466,16 +406,6 @@
       "familySafe": true
     },
     {
-      "id": "places-cave",
-      "text": "Cave",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "places-waterfall",
       "text": "Waterfall",
       "tier": "normal",
@@ -498,76 +428,6 @@
     {
       "id": "places-space-station",
       "text": "Space station",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "places-funfair",
-      "text": "Funfair",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "places-bus-stop",
-      "text": "Bus stop",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "places-classroom",
-      "text": "Classroom",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "places-kitchen",
-      "text": "Kitchen",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "places-bathroom",
-      "text": "Bathroom",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "places-rooftop",
-      "text": "Rooftop",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "places-parking-lot",
-      "text": "Parking lot",
       "tier": "normal",
       "regions": [
         "*"
@@ -918,8 +778,150 @@
       "familySafe": true
     },
     {
-      "id": "places-the-inside-of-a-volcano",
-      "text": "The inside of a volcano",
+      "id": "places-anarkali-bazaar",
+      "text": "Anarkali Bazaar",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-gaddafi-stadium",
+      "text": "Gaddafi Stadium",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-skardu",
+      "text": "Skardu",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-fairy-meadows",
+      "text": "Fairy Meadows",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-wagah-border",
+      "text": "Wagah Border",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-santorini",
+      "text": "Santorini",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-central-park",
+      "text": "Central Park",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-old-trafford",
+      "text": "Old Trafford",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-camp-nou",
+      "text": "Camp Nou",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-lord-s-cricket-ground",
+      "text": "Lord's cricket ground",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-bali",
+      "text": "Bali",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-swat-valley",
+      "text": "Swat Valley",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-shalimar-gardens",
+      "text": "Shalimar Gardens",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-disney-world",
+      "text": "Disney World",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "places-hogwarts",
+      "text": "Hogwarts",
       "tier": "chaos",
       "regions": [
         "*"
@@ -928,8 +930,8 @@
       "familySafe": true
     },
     {
-      "id": "places-a-hotel-on-the-moon",
-      "text": "A hotel on the Moon",
+      "id": "places-wakanda",
+      "text": "Wakanda",
       "tier": "chaos",
       "regions": [
         "*"
@@ -938,8 +940,8 @@
       "familySafe": true
     },
     {
-      "id": "places-a-traffic-jam-in-the-ocean",
-      "text": "A traffic jam in the ocean",
+      "id": "places-gotham-city",
+      "text": "Gotham City",
       "tier": "chaos",
       "regions": [
         "*"
@@ -948,8 +950,8 @@
       "familySafe": true
     },
     {
-      "id": "places-your-neighbour-s-fridge",
-      "text": "Your neighbour's fridge",
+      "id": "places-springfield-from-the-simpsons",
+      "text": "Springfield from The Simpsons",
       "tier": "chaos",
       "regions": [
         "*"
@@ -958,8 +960,8 @@
       "familySafe": true
     },
     {
-      "id": "places-a-library-with-no-books",
-      "text": "A library with no books",
+      "id": "places-atlantis",
+      "text": "Atlantis",
       "tier": "chaos",
       "regions": [
         "*"
@@ -968,8 +970,8 @@
       "familySafe": true
     },
     {
-      "id": "places-the-middle-of-a-cloud",
-      "text": "The middle of a cloud",
+      "id": "places-bikini-bottom",
+      "text": "Bikini Bottom",
       "tier": "chaos",
       "regions": [
         "*"

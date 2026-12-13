@@ -3,7 +3,7 @@
   "name": "Animals",
   "label": "Guess the Animal",
   "game": "guess-it",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "animals-lion",
@@ -476,16 +476,6 @@
       "familySafe": true
     },
     {
-      "id": "animals-starfish",
-      "text": "Starfish",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "animals-turtle",
       "text": "Turtle",
       "tier": "normal",
@@ -598,16 +588,6 @@
     {
       "id": "animals-snail",
       "text": "Snail",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "animals-earthworm",
-      "text": "Earthworm",
       "tier": "normal",
       "regions": [
         "*"
@@ -746,68 +726,8 @@
       "familySafe": true
     },
     {
-      "id": "animals-gecko",
-      "text": "Gecko",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "animals-hummingbird",
-      "text": "Hummingbird",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "animals-woodpecker",
-      "text": "Woodpecker",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "animals-seahorse",
       "text": "Seahorse",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "animals-bull",
-      "text": "Bull",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "animals-puppy",
-      "text": "Puppy",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "animals-kitten",
-      "text": "Kitten",
       "tier": "normal",
       "regions": [
         "*"
@@ -946,8 +866,89 @@
       "familySafe": true
     },
     {
-      "id": "animals-a-cat-that-barks",
-      "text": "A cat that barks",
+      "id": "animals-chimpanzee",
+      "text": "Chimpanzee",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-orca",
+      "text": "Orca",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-red-panda",
+      "text": "Red panda",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-alpaca",
+      "text": "Alpaca",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-moose",
+      "text": "Moose",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-tasmanian-devil",
+      "text": "Tasmanian devil",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-snow-leopard",
+      "text": "Snow leopard",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-cobra",
+      "text": "Cobra",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "animals-woolly-mammoth",
+      "text": "Woolly mammoth",
       "tier": "chaos",
       "regions": [
         "*"
@@ -956,8 +957,8 @@
       "familySafe": true
     },
     {
-      "id": "animals-a-flying-cow",
-      "text": "A flying cow",
+      "id": "animals-t-rex",
+      "text": "T. rex",
       "tier": "chaos",
       "regions": [
         "*"
@@ -966,8 +967,8 @@
       "familySafe": true
     },
     {
-      "id": "animals-a-shark-with-legs",
-      "text": "A shark with legs",
+      "id": "animals-dodo",
+      "text": "Dodo",
       "tier": "chaos",
       "regions": [
         "*"
@@ -976,8 +977,8 @@
       "familySafe": true
     },
     {
-      "id": "animals-a-goat-that-does-your-homework",
-      "text": "A goat that does your homework",
+      "id": "animals-loch-ness-monster",
+      "text": "Loch Ness Monster",
       "tier": "chaos",
       "regions": [
         "*"
@@ -986,8 +987,8 @@
       "familySafe": true
     },
     {
-      "id": "animals-a-dinosaur-wearing-a-raincoat",
-      "text": "A dinosaur wearing a raincoat",
+      "id": "animals-dragon",
+      "text": "Dragon",
       "tier": "chaos",
       "regions": [
         "*"
@@ -996,8 +997,8 @@
       "familySafe": true
     },
     {
-      "id": "animals-a-penguin-on-holiday-in-the-desert",
-      "text": "A penguin on holiday in the desert",
+      "id": "animals-unicorn",
+      "text": "Unicorn",
       "tier": "chaos",
       "regions": [
         "*"

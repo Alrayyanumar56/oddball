@@ -3,7 +3,7 @@
   "name": "Everyday Items",
   "label": "Guess the Item",
   "game": "guess-it",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "everyday-items-toothbrush",
@@ -18,16 +18,6 @@
     {
       "id": "everyday-items-umbrella",
       "text": "Umbrella",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "everyday-items-doorknob",
-      "text": "Doorknob",
       "tier": "normal",
       "regions": [
         "*"
@@ -108,16 +98,6 @@
     {
       "id": "everyday-items-pencil",
       "text": "Pencil",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "everyday-items-eraser",
-      "text": "Eraser",
       "tier": "normal",
       "regions": [
         "*"
@@ -586,46 +566,6 @@
       "familySafe": true
     },
     {
-      "id": "everyday-items-rubber-band",
-      "text": "Rubber band",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "everyday-items-sticky-tape",
-      "text": "Sticky tape",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "everyday-items-glue-stick",
-      "text": "Glue stick",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "everyday-items-envelope",
-      "text": "Envelope",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "everyday-items-coin",
       "text": "Coin",
       "tier": "normal",
@@ -718,46 +658,6 @@
     {
       "id": "everyday-items-paintbrush",
       "text": "Paintbrush",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "everyday-items-vase",
-      "text": "Vase",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "everyday-items-curtain",
-      "text": "Curtain",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "everyday-items-doormat",
-      "text": "Doormat",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "everyday-items-coat-hanger",
-      "text": "Coat hanger",
       "tier": "normal",
       "regions": [
         "*"
@@ -1038,16 +938,6 @@
       "familySafe": true
     },
     {
-      "id": "everyday-items-a-single-sock",
-      "text": "A single sock",
-      "tier": "wild",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "everyday-items-nokia-3310",
       "text": "Nokia 3310",
       "tier": "wild",
@@ -1070,16 +960,6 @@
     {
       "id": "everyday-items-tiger-balm",
       "text": "Tiger Balm",
-      "tier": "wild",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "everyday-items-a-broken-charger",
-      "text": "A broken charger",
       "tier": "wild",
       "regions": [
         "*"
@@ -1120,16 +1000,6 @@
       "familySafe": true
     },
     {
-      "id": "everyday-items-the-tv-remote",
-      "text": "The TV remote",
-      "tier": "wild",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "everyday-items-ps5-controller",
       "text": "PS5 controller",
       "tier": "wild",
@@ -1162,16 +1032,6 @@
     {
       "id": "everyday-items-rubik-s-cube",
       "text": "Rubik's cube",
-      "tier": "wild",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "everyday-items-mouse",
-      "text": "Mouse",
       "tier": "wild",
       "regions": [
         "*"
@@ -1263,6 +1123,149 @@
       "id": "everyday-items-a-nimbus-2000",
       "text": "A Nimbus 2000",
       "tier": "chaos",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-ti-84-calculator",
+      "text": "TI-84 calculator",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-cricket-bat",
+      "text": "Cricket bat",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-football",
+      "text": "Football",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-playing-cards",
+      "text": "Playing cards",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-selfie-stick",
+      "text": "Selfie stick",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-bluetooth-speaker",
+      "text": "Bluetooth speaker",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-prayer-mat",
+      "text": "Prayer mat",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-tasbeeh",
+      "text": "Tasbeeh",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-mosquito-bat",
+      "text": "Mosquito bat",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-ups-battery",
+      "text": "UPS battery",
+      "tier": "normal",
+      "regions": [
+        "PK"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-hand-fan",
+      "text": "Hand fan",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-hot-water-bottle",
+      "text": "Hot water bottle",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-duct-tape",
+      "text": "Duct tape",
+      "tier": "wild",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "everyday-items-bubble-wrap",
+      "text": "Bubble wrap",
+      "tier": "wild",
       "regions": [
         "*"
       ],
