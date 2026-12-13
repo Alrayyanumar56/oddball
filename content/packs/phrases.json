@@ -1,19 +1,9 @@
 {
-  "version": 1,
+  "version": 2,
   "phrases": [
     {
       "id": "phrase-pineapple-pizza",
       "text": "Pineapple pizza",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-banana-phone",
-      "text": "Banana phone",
       "tier": "normal",
       "regions": [
         "*"
@@ -42,16 +32,6 @@
       "familySafe": true
     },
     {
-      "id": "phrase-happy-birthday-to-you",
-      "text": "Happy birthday to you",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "phrase-chicken-nuggets",
       "text": "Chicken nuggets",
       "tier": "normal",
@@ -64,16 +44,6 @@
     {
       "id": "phrase-bubble-gum",
       "text": "Bubble gum",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-hello-my-friend",
-      "text": "Hello my friend",
       "tier": "normal",
       "regions": [
         "*"
@@ -112,38 +82,8 @@
       "familySafe": true
     },
     {
-      "id": "phrase-big-potato",
-      "text": "Big potato",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-purple-elephant",
-      "text": "Purple elephant",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "phrase-let-s-go",
       "text": "Let's go",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-good-morning-sunshine",
-      "text": "Good morning sunshine",
       "tier": "normal",
       "regions": [
         "*"
@@ -202,26 +142,6 @@
       "familySafe": true
     },
     {
-      "id": "phrase-cheeseburger",
-      "text": "Cheeseburger",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-jelly-beans",
-      "text": "Jelly beans",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "phrase-flying-monkey",
       "text": "Flying monkey",
       "tier": "normal",
@@ -234,16 +154,6 @@
     {
       "id": "phrase-disco-party",
       "text": "Disco party",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-rocket-science",
-      "text": "Rocket science",
       "tier": "normal",
       "regions": [
         "*"
@@ -294,16 +204,6 @@
     {
       "id": "phrase-grandma-s-cookies",
       "text": "Grandma's cookies",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-sneaky-ninja",
-      "text": "Sneaky ninja",
       "tier": "normal",
       "regions": [
         "*"
@@ -432,26 +332,6 @@
       "familySafe": true
     },
     {
-      "id": "phrase-penguin-dance",
-      "text": "Penguin dance",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-hot-dog-stand",
-      "text": "Hot dog stand",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "phrase-bubble-bath",
       "text": "Bubble bath",
       "tier": "normal",
@@ -512,88 +392,8 @@
       "familySafe": true
     },
     {
-      "id": "phrase-monkey-business",
-      "text": "Monkey business",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-chicken-dinner",
-      "text": "Chicken dinner",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-silly-goose",
-      "text": "Silly goose",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-tiny-elephant",
-      "text": "Tiny elephant",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-happy-feet",
-      "text": "Happy feet",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-bear-hug",
-      "text": "Bear hug",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-rainbow-unicorn",
-      "text": "Rainbow unicorn",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "phrase-water-balloon",
       "text": "Water balloon",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-jumping-jacks",
-      "text": "Jumping jacks",
       "tier": "normal",
       "regions": [
         "*"
@@ -672,16 +472,6 @@
       "familySafe": true
     },
     {
-      "id": "phrase-laser-beam",
-      "text": "Laser beam",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "phrase-robot-dance",
       "text": "Robot dance",
       "tier": "normal",
@@ -742,26 +532,6 @@
       "familySafe": true
     },
     {
-      "id": "phrase-roller-coaster",
-      "text": "Roller coaster",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-cupcake-queen",
-      "text": "Cupcake queen",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "phrase-thunderstorm",
       "text": "Thunderstorm",
       "tier": "normal",
@@ -772,28 +542,8 @@
       "familySafe": true
     },
     {
-      "id": "phrase-pancake-tuesday",
-      "text": "Pancake Tuesday",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "phrase-ninja-turtle",
       "text": "Ninja turtle",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-lollipop",
-      "text": "Lollipop",
       "tier": "normal",
       "regions": [
         "*"
@@ -862,38 +612,8 @@
       "familySafe": true
     },
     {
-      "id": "phrase-gummy-worms",
-      "text": "Gummy worms",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
       "id": "phrase-fish-and-chips",
       "text": "Fish and chips",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-mind-blown",
-      "text": "Mind blown",
-      "tier": "normal",
-      "regions": [
-        "*"
-      ],
-      "locale": "en",
-      "familySafe": true
-    },
-    {
-      "id": "phrase-snack-attack",
-      "text": "Snack attack",
       "tier": "normal",
       "regions": [
         "*"
@@ -1163,6 +883,294 @@
     {
       "id": "phrase-garam-garam-samosay",
       "text": "Garam garam samosay",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-taylor-swift",
+      "text": "Taylor Swift",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-cristiano-ronaldo",
+      "text": "Cristiano Ronaldo",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-tom-holland",
+      "text": "Tom Holland",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-margot-robbie",
+      "text": "Margot Robbie",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-spider-man",
+      "text": "Spider-Man",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-gordon-ramsay",
+      "text": "Gordon Ramsay",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-baby-shark",
+      "text": "Baby Shark",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-mango-milkshake",
+      "text": "Mango milkshake",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-zinger-burger",
+      "text": "Zinger burger",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-chicken-karahi",
+      "text": "Chicken karahi",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-cheesecake-factory",
+      "text": "Cheesecake Factory",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-mango-lassi",
+      "text": "Mango lassi",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-aloo-paratha",
+      "text": "Aloo paratha",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-my-phone-is-at-one-percent",
+      "text": "My phone is at one percent",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-who-ate-my-leftovers",
+      "text": "Who ate my leftovers",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-wi-fi-password-please",
+      "text": "Wi-Fi password please",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-i-am-not-mad",
+      "text": "I am not mad",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-just-five-more-minutes",
+      "text": "Just five more minutes",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-reply-to-my-message",
+      "text": "Reply to my message",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-group-project-nightmare",
+      "text": "Group project nightmare",
+      "tier": "normal",
+      "regions": [
+        "*"
+      ],
+      "locale": "en",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-bijli-chali-gayi",
+      "text": "Bijli chali gayi",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-wifi-nahi-chal-raha",
+      "text": "Wifi nahi chal raha",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-paper-kal-hai",
+      "text": "Paper kal hai",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-ek-chai-aur",
+      "text": "Ek chai aur",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-traffic-bohat-hai",
+      "text": "Traffic bohat hai",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-maggi-bana-do",
+      "text": "Maggi bana do",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-kitna-hua-bhai",
+      "text": "Kitna hua bhai",
+      "tier": "normal",
+      "regions": [
+        "PK",
+        "IN"
+      ],
+      "locale": "ur-Latn",
+      "familySafe": true
+    },
+    {
+      "id": "phrase-assignment-kab-jama-karna-hai",
+      "text": "Assignment kab jama karna hai",
       "tier": "normal",
       "regions": [
         "PK",
