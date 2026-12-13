@@ -160,7 +160,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
-                sliver: SliverToBoxAdapter(child: _SyncLine(status: sync.status.value)),
+                sliver: SliverToBoxAdapter(
+                  child: sync.status.value.contains('downloaded') ? _SyncLine(status: sync.status.value) : const SizedBox(height: 4),
+                ),
               ),
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
@@ -223,7 +225,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   itemCount: GameCatalog.all.length,
                   itemBuilder: (context, i) {
                     final game = GameCatalog.all[i];
-                    return _GameTile(game: game, onTap: () => _playGame(game));
+                    final count = nightOn ? _night.players.length : selected?.players.length;
+                    return _GameTile(game: game, fits: count == null || game.fits(count), onTap: () => _playGame(game));
                   },
                 ),
               ),
@@ -374,58 +377,67 @@ class _NewGroupChip extends StatelessWidget {
 /// One game: its square illustration, shown whole, then a band in the game's
 /// colour with the name and player count. One even outline frames both.
 class _GameTile extends StatelessWidget {
-  const _GameTile({required this.game, required this.onTap});
+  const _GameTile({required this.game, required this.onTap, this.fits = true});
 
   final GameInfo game;
+
+  /// False when the chosen group is the wrong size: the tile fades and says why.
+  final bool fits;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final style = GameStyle.of(game.key);
-    final players = game.isDuo ? '2 players' : '${game.minPlayers}–${game.maxPlayers} players';
+    final range = game.isDuo ? '2 players' : '${game.minPlayers}–${game.maxPlayers} players';
+    final players = fits ? range : 'Needs $range';
     return PressScale(
       onTap: onTap,
       semanticsLabel: '${game.name}, $players',
-      child: InkFrame(
-        radius: 24,
-        child: ColoredBox(
-          color: style.color,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              AspectRatio(
-                aspectRatio: 1,
-                child: Image.asset(GameStyle.tileArt(game.key), fit: BoxFit.cover, cacheWidth: 400),
-              ),
-              Container(height: 2.5, color: AppColors.ink),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 10, 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        game.name.toUpperCase(),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontFamily: AppTheme.font, fontSize: 14, height: 1.05, fontWeight: FontWeight.w800, color: style.ink),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        players,
-                        style: TextStyle(
-                          fontFamily: AppTheme.font,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: style.ink.withValues(alpha: 0.8),
+      child: AnimatedOpacity(
+        duration: Motion.of(context, Motion.quick),
+        opacity: fits ? 1 : 0.55,
+        child: InkFrame(
+          radius: 24,
+          child: ColoredBox(
+            color: style.color,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AspectRatio(
+                  aspectRatio: 1,
+                  child: Image.asset(GameStyle.tileArt(game.key), fit: BoxFit.cover, cacheWidth: 400),
+                ),
+                Container(height: 2.5, color: AppColors.ink),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 8, 10, 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          game.name.toUpperCase(),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontFamily: AppTheme.font, fontSize: 14, height: 1.05, fontWeight: FontWeight.w800, color: style.ink),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 3),
+                        Text(
+                          players,
+                          style: TextStyle(
+                            fontFamily: AppTheme.font,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: style.ink.withValues(alpha: 0.8),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
