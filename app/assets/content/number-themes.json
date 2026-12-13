@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "themes": [
     {
       "key": "money",
@@ -57,7 +57,7 @@
           "id": "chaos-money-0",
           "value": 0,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Not even a chai.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -65,7 +65,7 @@
           "id": "chaos-money-1",
           "value": 1,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "One. A single unit.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -73,7 +73,7 @@
           "id": "chaos-money-2-point-5",
           "value": 2.5,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Half a samosa, on a good day.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -81,7 +81,7 @@
           "id": "chaos-money-67",
           "value": 67,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Six seven.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -89,7 +89,7 @@
           "id": "chaos-money-69",
           "value": 69,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Nice.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -97,7 +97,7 @@
           "id": "chaos-money-minus-500",
           "value": -500,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "You are in debt. Everyone is looking at you.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -105,7 +105,7 @@
           "id": "chaos-money-1000000000",
           "value": 1000000000,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "A billion. Buy the football club.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -113,7 +113,7 @@
           "id": "chaos-money-10000000000",
           "value": 10000000000,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "You are the sponsor now.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -121,7 +121,7 @@
           "id": "chaos-money-0-point-5",
           "value": 0.5,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Half a coin. Who gives half a coin?",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -129,7 +129,31 @@
           "id": "chaos-money-999999",
           "value": 999999,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "One short of a million. So close.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-money-0-point-01",
+          "value": 0.01,
+          "relativeTo": null,
+          "flavour": "One cent. Frame it.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-money-minus-1000000",
+          "value": -1000000,
+          "relativeTo": null,
+          "flavour": "You owe everyone you know.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-money-100",
+          "value": 100,
+          "relativeTo": null,
+          "flavour": "Exactly a distant relative's wedding gift.",
           "familySafe": true,
           "tier": "chaos"
         }
@@ -192,7 +216,7 @@
           "id": "chaos-salary-0",
           "value": 0,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Unpaid intern. Exposure only.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -200,7 +224,7 @@
           "id": "chaos-salary-1",
           "value": 1,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "One a year. Enjoy it slowly.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -208,7 +232,7 @@
           "id": "chaos-salary-2-point-5",
           "value": 2.5,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Paid in loose change.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -216,7 +240,7 @@
           "id": "chaos-salary-69",
           "value": 69,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Nice. Not a lot, but nice.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -224,7 +248,7 @@
           "id": "chaos-salary-minus-2000",
           "value": -2000,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "You pay them to work there.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -232,7 +256,7 @@
           "id": "chaos-salary-10000000",
           "value": 10000000,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Nice job. Is it legal?",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -240,7 +264,7 @@
           "id": "chaos-salary-1000000000",
           "value": 1000000000,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Bigger than a football club.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -248,7 +272,31 @@
           "id": "chaos-salary-67",
           "value": 67,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Six seven, per year.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-salary-12",
+          "value": 12,
+          "relativeTo": null,
+          "flavour": "A summer internship, apparently.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-salary-minus-50000",
+          "value": -50000,
+          "relativeTo": null,
+          "flavour": "You pay to be employed.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-salary-300000000",
+          "value": 300000000,
+          "relativeTo": null,
+          "flavour": "A Saudi league contract.",
           "familySafe": true,
           "tier": "chaos"
         }
@@ -275,7 +323,7 @@
           "id": "chaos-age-minus-1",
           "value": -1,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Not born yet. Wait your turn.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -283,7 +331,7 @@
           "id": "chaos-age-0",
           "value": 0,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Just arrived.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -291,7 +339,7 @@
           "id": "chaos-age-0-point-5",
           "value": 0.5,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Six months. Crawling energy.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -299,7 +347,7 @@
           "id": "chaos-age-67",
           "value": 67,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Six seven.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -307,7 +355,7 @@
           "id": "chaos-age-69",
           "value": 69,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Nice.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -315,7 +363,7 @@
           "id": "chaos-age-112",
           "value": 112,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Older than anyone you know.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -323,7 +371,7 @@
           "id": "chaos-age-250",
           "value": 250,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Fought in a few wars, forgot which.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -331,7 +379,7 @@
           "id": "chaos-age-4500",
           "value": 4500,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "You built the pyramids. Or watched.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -339,7 +387,7 @@
           "id": "chaos-age-1000000",
           "value": 1000000,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Met the first fire.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -347,7 +395,31 @@
           "id": "chaos-age-13700000000",
           "value": 13700000000,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "As old as the universe. Respect.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-3",
+          "value": 3,
+          "relativeTo": null,
+          "flavour": "Still thinks the moon follows you.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-100",
+          "value": 100,
+          "relativeTo": null,
+          "flavour": "Got a letter from the King.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-age-999",
+          "value": 999,
+          "relativeTo": null,
+          "flavour": "Methuselah called, he wants his age back.",
           "familySafe": true,
           "tier": "chaos"
         }
@@ -374,7 +446,7 @@
           "id": "chaos-weight-minus-1",
           "value": -1,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Anti-gravity. Hold on to something.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -382,7 +454,7 @@
           "id": "chaos-weight-0",
           "value": 0,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "You are a rumour.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -390,7 +462,7 @@
           "id": "chaos-weight-0-point-003",
           "value": 0.003,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Three paperclips.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -398,7 +470,7 @@
           "id": "chaos-weight-1",
           "value": 1,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "A bag of sugar.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -406,7 +478,7 @@
           "id": "chaos-weight-69",
           "value": 69,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Nice.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -414,7 +486,7 @@
           "id": "chaos-weight-4536",
           "value": 4536,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "Two pickup trucks, give or take.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -422,7 +494,7 @@
           "id": "chaos-weight-1000000000",
           "value": 1000000000,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "A hundred Eiffel Towers.",
           "familySafe": true,
           "tier": "chaos"
         },
@@ -430,7 +502,31 @@
           "id": "chaos-weight-0-point-5",
           "value": 0.5,
           "relativeTo": null,
-          "flavour": "",
+          "flavour": "A very serious bird.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-weight-3-point-5",
+          "value": 3.5,
+          "relativeTo": null,
+          "flavour": "A newborn baby.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-weight-6000",
+          "value": 6000,
+          "relativeTo": null,
+          "flavour": "One African elephant.",
+          "familySafe": true,
+          "tier": "chaos"
+        },
+        {
+          "id": "chaos-weight-150000",
+          "value": 150000,
+          "relativeTo": null,
+          "flavour": "A blue whale.",
           "familySafe": true,
           "tier": "chaos"
         }
