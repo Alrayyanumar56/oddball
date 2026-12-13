@@ -19,12 +19,34 @@ class AudioService {
 
   Future<String> _path(String name) async => '${(await getTemporaryDirectory()).path}/$name.wav';
 
+  /// 16 kHz mono WAV, recorded on the phone's own microphone.
+  ///
+  /// A party is noisy: a notification, a call screen or another app taking audio
+  /// focus must not silently pause the take (the plugin's default), and a Bluetooth
+  /// headset or a route change must not leave the recorder waiting or paused.
+  static const RecordConfig _config = RecordConfig(
+    encoder: AudioEncoder.wav,
+    sampleRate: 16000,
+    numChannels: 1,
+    audioInterruption: AudioInterruptionMode.none,
+    audioRouteChange: AudioRouteChangeMode.follow,
+    androidConfig: AndroidRecordConfig(manageBluetooth: false),
+  );
+
+  /// Starts recording to a temporary WAV file.
+  ///
+  /// Throws if the microphone cannot start, or does not start within a few seconds,
+  /// so the game can tell the player instead of sitting there doing nothing.
   Future<void> startRecording(String name) async {
     if (await _recorder.isRecording()) await _recorder.stop();
-    await _recorder.start(
-      const RecordConfig(encoder: AudioEncoder.wav, sampleRate: 16000, numChannels: 1),
-      path: await _path(name),
-    );
+    await _recorder.start(_config, path: await _path(name)).timeout(const Duration(seconds: 6));
+  }
+
+  /// Drops a take that failed to start or is no longer wanted. Never throws.
+  Future<void> cancelRecording() async {
+    try {
+      await _recorder.cancel();
+    } catch (_) {}
   }
 
   /// Stops recording and returns the file path, or null if nothing was recorded.

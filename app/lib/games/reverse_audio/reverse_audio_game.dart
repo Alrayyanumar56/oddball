@@ -55,6 +55,9 @@ class _ReverseAudioGameState extends State<ReverseAudioGame> {
   Duration _elapsed = Duration.zero;
   Timer? _ticker;
 
+  /// Wall-clock time of the take; the 100 ms ticker only repaints it.
+  final Stopwatch _clock = Stopwatch();
+
   @override
   void initState() {
     super.initState();
@@ -65,8 +68,17 @@ class _ReverseAudioGameState extends State<ReverseAudioGame> {
   void dispose() {
     _autoStop?.cancel();
     _ticker?.cancel();
+    // Leaving mid-take (game menu, back gesture) must not leave the mic on.
+    if (_recording) _audio.cancelRecording();
     _audio.stopPlayback();
     super.dispose();
+  }
+
+  void _say(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _checkMic() async {
@@ -97,25 +109,51 @@ class _ReverseAudioGameState extends State<ReverseAudioGame> {
   Future<void> _toggleRecording(String name, Future<void> Function(String path) onDone) async {
     if (_busy) return;
     if (!_recording) {
-      await _audio.startRecording(name);
+      // Answer the tap at once: the button dims while the microphone opens.
+      setState(() => _busy = true);
+      try {
+        await _audio.startRecording(name);
+      } catch (e) {
+        // Before this was caught, a failed start did nothing at all on screen.
+        debugPrint('Reverse Audio could not start recording: $e');
+        unawaited(_audio.cancelRecording());
+        if (mounted) setState(() => _busy = false);
+        _say("The microphone didn't start. Tap the mic to try again.");
+        return;
+      }
+      if (!mounted) {
+        unawaited(_audio.cancelRecording());
+        return;
+      }
       _elapsed = Duration.zero;
+      _clock
+        ..reset()
+        ..start();
       _ticker = Timer.periodic(const Duration(milliseconds: 100), (_) {
-        if (mounted) setState(() => _elapsed += const Duration(milliseconds: 100));
+        if (mounted) setState(() => _elapsed = _clock.elapsed);
       });
       _autoStop = Timer(AudioService.maxClip, () => _toggleRecording(name, onDone));
-      setState(() => _recording = true);
+      setState(() {
+        _recording = true;
+        _busy = false;
+      });
       revealHaptic();
       return;
     }
     _autoStop?.cancel();
     _ticker?.cancel();
+    _clock.stop();
     setState(() {
       _recording = false;
       _busy = true;
     });
     try {
       final path = await _audio.stopRecording();
-      if (path != null) await onDone(path);
+      if (path == null) {
+        _say('Nothing was recorded. Tap the mic and speak again.');
+      } else {
+        await onDone(path);
+      }
     } catch (e) {
       debugPrint('Reverse Audio recording failed: $e');
       if (mounted) {
@@ -174,28 +212,60 @@ class _ReverseAudioGameState extends State<ReverseAudioGame> {
   }
 
   Widget _recordButton(String label, VoidCallback onTap) {
+    final String caption;
+    if (_recording) {
+      final left = (AudioService.maxClip - _elapsed).inMilliseconds.clamp(0, AudioService.maxClip.inMilliseconds) / 1000;
+      caption = 'Recording… ${left.toStringAsFixed(1)} s left. Tap to stop.';
+    } else if (_busy) {
+      caption = 'One moment…';
+    } else {
+      caption = label;
+    }
     return Column(
       children: [
-        PressScale(
-          onTap: _busy ? null : onTap,
-          semanticsLabel: _recording ? 'Stop recording' : label,
-          child: AnimatedContainer(
-            duration: Motion.of(context, Motion.quick),
-            curve: Motion.easeOut,
-            width: 140,
-            height: 140,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: _recording ? AppColors.danger : AppColors.surfaceHigh,
-              border: Border.all(color: _recording ? AppColors.danger : AppColors.primary, width: 4),
-            ),
-            child: Icon(_recording ? Icons.stop_rounded : Icons.mic_rounded, size: 64, color: AppColors.ivory),
+        SizedBox(
+          width: 200,
+          height: 200,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              if (_recording) const _RecordingPulse(size: 140),
+              PressScale(
+                onTap: _busy ? null : onTap,
+                semanticsLabel: _recording ? 'Stop recording' : label,
+                child: AnimatedContainer(
+                  duration: Motion.of(context, Motion.quick),
+                  curve: Motion.easeOut,
+                  width: 140,
+                  height: 140,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    // Idle: the game's colour with its own ink, so the mic always reads
+                    // (white on cream was close to invisible). Recording: red with white.
+                    color: _recording ? AppColors.danger : AppColors.primary,
+                    border: Border.all(color: _recording ? AppColors.danger : AppColors.primaryShade, width: 4),
+                  ),
+                  child: AnimatedSwitcher(
+                    duration: Motion.of(context, Motion.quick),
+                    switchInCurve: Motion.easeOut,
+                    transitionBuilder: (child, anim) => ScaleTransition(scale: Tween(begin: 0.6, end: 1.0).animate(anim), child: FadeTransition(opacity: anim, child: child)),
+                    child: Icon(
+                      _recording ? Icons.stop_rounded : Icons.mic_rounded,
+                      key: ValueKey(_recording),
+                      size: 64,
+                      color: _recording ? AppColors.ivory : AppColors.onPrimary,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 4),
         Text(
-          _recording ? 'Recording ${(_elapsed.inMilliseconds / 1000).toStringAsFixed(1)} s (tap to stop)' : label,
-          style: Theme.of(context).textTheme.titleMedium,
+          caption,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
         ),
       ],
     );
@@ -369,5 +439,63 @@ class _ReverseAudioGameState extends State<ReverseAudioGame> {
           ),
         );
     }
+  }
+}
+
+/// A soft red ring that breathes out from the record button while the mic is live,
+/// so everyone around the table can see the phone is listening. With reduced
+/// motion on it is a still ring.
+class _RecordingPulse extends StatefulWidget {
+  const _RecordingPulse({required this.size});
+
+  final double size;
+
+  @override
+  State<_RecordingPulse> createState() => _RecordingPulseState();
+}
+
+class _RecordingPulseState extends State<_RecordingPulse> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final still = MediaQuery.maybeDisableAnimationsOf(context) == true;
+    if (still) {
+      _controller.stop();
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.maybeDisableAnimationsOf(context) == true;
+    return IgnorePointer(
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, _) {
+          // Ease out so the ring leaves quickly and fades as it settles.
+          final t = still ? 0.35 : Curves.easeOutCubic.transform(_controller.value);
+          return Transform.scale(
+            scale: 1 + 0.4 * t,
+            child: Container(
+              width: widget.size,
+              height: widget.size,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.danger.withValues(alpha: 0.28 * (1 - t)),
+              ),
+            ),
+          );
+        },
+      ),
+    );
   }
 }
