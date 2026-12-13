@@ -1,0 +1,22 @@
+# Azure App Service Free (F1) has no "Always On": the API sleeps after ~20 minutes
+# idle and the first request then takes 20-40 s. Aiven's free Postgres also powers
+# off after a long idle spell. Pinging /health (app) and /api/v1/catalog (app + DB)
+# every 10 minutes keeps both awake, so the phone's first sync answers quickly.
+name: Keep API warm
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping health and catalog
+        env:
+          API: https://oddball-api-hma0cwarcyf5dtbg.uaenorth-01.azurewebsites.net
+        run: |
+          curl -fsS --max-time 90 "$API/health" -o /dev/null && echo "health ok"
+          curl -fsS --max-time 90 "$API/api/v1/catalog" -o /dev/null && echo "catalog ok"
