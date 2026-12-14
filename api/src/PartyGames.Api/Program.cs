@@ -46,6 +46,13 @@ app.MapControllers();
 // API description at /openapi/v1.json and a browsable reference at /docs.
 app.MapOpenApi();
 app.MapScalarApiReference("/docs");
+// The same description in Swagger UI, at /swagger.
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/openapi/v1.json", "Oddball API v1");
+    options.RoutePrefix = "swagger";
+    options.DocumentTitle = "Oddball API";
+});
 #endif
 
 app.Run();
