@@ -161,7 +161,8 @@ class _HomeScreenState extends State<HomeScreen> {
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
                 sliver: SliverToBoxAdapter(
-                  child: sync.status.value.contains('downloaded') ? _SyncLine(status: sync.status.value) : const SizedBox(height: 4),
+                  // Only speaks up when the server can't be reached; online, the home screen stays clean.
+                  child: sync.status.value.startsWith('Using saved') ? _SyncLine(status: sync.status.value) : const SizedBox(height: 4),
                 ),
               ),
               SliverPadding(
