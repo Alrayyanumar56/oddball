@@ -5,6 +5,25 @@
   <br><sub>Android phones · open the file and allow “Install unknown apps”</sub>
 </p>
 
+<p align="center">
+  <a href="app/"><img alt="Flutter and Dart" src="https://img.shields.io/badge/Flutter-Dart%203.14-FF5A36?style=for-the-badge&logo=dart&logoColor=white&labelColor=1E2140"></a>
+  &nbsp;
+  <a href="https://oddball-api-hma0cwarcyf5dtbg.uaenorth-01.azurewebsites.net/swagger/index.html"><img alt="Live API (Swagger)" src="https://img.shields.io/badge/API-Live%20Swagger-FF5A36?style=for-the-badge&logo=swagger&logoColor=white&labelColor=1E2140"></a>
+  &nbsp;
+  <a href="docs/study/03-api-and-database.md#the-database-14-tables-dataefappdbcontextcs"><img alt="Database: PostgreSQL on Aiven" src="https://img.shields.io/badge/Database-PostgreSQL%20(Aiven)-FF5A36?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=1E2140"></a>
+</p>
+
+<p align="center"><a href="docs/trailer.mp4"><img src="docs/screenshots/trailer-poster.jpg" alt="Oddball trailer: party games for one phone" width="720"></a><br><a href="docs/trailer.mp4"><b>▶ Watch the 20-second trailer</b></a></p>
+
+| Link | Where |
+| --- | --- |
+| 🎬 Trailer | [`docs/trailer.mp4`](docs/trailer.mp4) |
+| 🎯 Dart / Flutter app | [`app/`](app/) (entry point [`app/lib/main.dart`](app/lib/main.dart)) |
+| 🌐 Live API | [Swagger UI](https://oddball-api-hma0cwarcyf5dtbg.uaenorth-01.azurewebsites.net/swagger/index.html) · [Scalar docs](https://oddball-api-hma0cwarcyf5dtbg.uaenorth-01.azurewebsites.net/docs) · [health check](https://oddball-api-hma0cwarcyf5dtbg.uaenorth-01.azurewebsites.net/health) |
+| 🗄️ Database | PostgreSQL on [Aiven](https://aiven.io/postgresql) (private; connection string lives only in Azure app settings). Schema: [14 tables](docs/study/03-api-and-database.md#the-database-14-tables-dataefappdbcontextcs) |
+
+<sub>The API runs on Azure's free tier, so the first request after a quiet spell can take about 30 seconds to wake it.</sub>
+
 Party games for one phone. Add your friends, tap **Start a game night**, and pass the phone round: Oddball deals the secrets, runs the turns, judges the guesses, keeps the score and picks the next game.
 
 > Mobile Application Development, Project 2 (Fall 2026), Riphah International University. Flutter Android app + ASP.NET Core Web API + PostgreSQL.
