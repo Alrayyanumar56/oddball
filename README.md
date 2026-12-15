@@ -13,11 +13,11 @@
   <a href="docs/study/03-api-and-database.md#the-database-14-tables-dataefappdbcontextcs"><img alt="Database: PostgreSQL on Aiven" src="https://img.shields.io/badge/Database-PostgreSQL%20(Aiven)-FF5A36?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=1E2140"></a>
 </p>
 
-<p align="center"><a href="docs/trailer.mp4"><img src="docs/screenshots/trailer-poster.jpg" alt="Oddball trailer: party games for one phone" width="720"></a><br><a href="docs/trailer.mp4"><b>▶ Watch the 20-second trailer</b></a></p>
+<p align="center"><img src="docs/trailer.gif" alt="Oddball 20-second trailer: party games for one phone" width="720"><br><a href="https://raw.githubusercontent.com/Alrayyanumar56/oddball/main/docs/trailer.mp4"><b>⬇ Download the trailer with sound (MP4, 4 MB)</b></a></p>
 
 | Link | Where |
 | --- | --- |
-| 🎬 Trailer | [`docs/trailer.mp4`](docs/trailer.mp4) |
+| 🎬 Trailer | [`docs/trailer.gif`](docs/trailer.gif) (plays here) · [MP4 with sound](https://raw.githubusercontent.com/Alrayyanumar56/oddball/main/docs/trailer.mp4) |
 | 🎯 Dart / Flutter app | [`app/`](app/) (entry point [`app/lib/main.dart`](app/lib/main.dart)) |
 | 🌐 Live API | [Swagger UI](https://oddball-api-hma0cwarcyf5dtbg.uaenorth-01.azurewebsites.net/swagger/index.html) · [Scalar docs](https://oddball-api-hma0cwarcyf5dtbg.uaenorth-01.azurewebsites.net/docs) · [health check](https://oddball-api-hma0cwarcyf5dtbg.uaenorth-01.azurewebsites.net/health) |
 | 🗄️ Database | PostgreSQL on [Aiven](https://aiven.io/postgresql) (private; connection string lives only in Azure app settings). Schema: [14 tables](docs/study/03-api-and-database.md#the-database-14-tables-dataefappdbcontextcs) |
