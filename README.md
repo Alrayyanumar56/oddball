@@ -15,9 +15,16 @@
 
 <p align="center"><img src="docs/trailer.gif" alt="Oddball 20-second trailer: party games for one phone" width="720"><br><a href="https://raw.githubusercontent.com/Alrayyanumar56/oddball/main/docs/trailer.mp4"><b>⬇ Download the trailer with sound (MP4, 4 MB)</b></a></p>
 
+### 40-second demo
+
+A full round of Odd One Out, tapped through on the phone: start a night, deal the secrets, vote, score.
+
+<p align="center"><a href="https://raw.githubusercontent.com/Alrayyanumar56/oddball/main/docs/demo.mp4"><img src="docs/screenshots/demo-poster.jpg" alt="Oddball 40-second demo: It deals the secrets" width="720"></a><br><a href="https://raw.githubusercontent.com/Alrayyanumar56/oddball/main/docs/demo.mp4"><b>⬇ Download the 40-second demo (MP4, 13 MB)</b></a></p>
+
 | Link | Where |
 | --- | --- |
 | 🎬 Trailer | [`docs/trailer.gif`](docs/trailer.gif) (plays here) · [MP4 with sound](https://raw.githubusercontent.com/Alrayyanumar56/oddball/main/docs/trailer.mp4) |
+| 🎥 40-second demo | [MP4 with sound](https://raw.githubusercontent.com/Alrayyanumar56/oddball/main/docs/demo.mp4) |
 | 🎯 Dart / Flutter app | [`app/`](app/) (entry point [`app/lib/main.dart`](app/lib/main.dart)) |
 | 🌐 Live API | [Swagger UI](https://oddball-api-hma0cwarcyf5dtbg.uaenorth-01.azurewebsites.net/swagger/index.html) · [Scalar docs](https://oddball-api-hma0cwarcyf5dtbg.uaenorth-01.azurewebsites.net/docs) · [health check](https://oddball-api-hma0cwarcyf5dtbg.uaenorth-01.azurewebsites.net/health) |
 | 🗄️ Database | PostgreSQL on [Aiven](https://aiven.io/postgresql) (private; connection string lives only in Azure app settings). Schema: [14 tables](docs/study/03-api-and-database.md#the-database-14-tables-dataefappdbcontextcs) |

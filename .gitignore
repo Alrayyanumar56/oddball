@@ -36,3 +36,6 @@ Thumbs.db
 graphify-out/.graphify_*
 graphify-out/label.py
 graphify-out/cache/
+
+# Video build workspace (the finished demo lives in docs/demo.mp4)
+brag-output/
